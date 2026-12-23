@@ -1,6 +1,6 @@
 /* ================= 存檔 ================= */
 function fresh(){
-  G={v:1,day:1,ch:1,res:{food:24,water:24,med:6,parts:14,ammo:12,bat:1000,core:0,serum:0},fort:55,fac:{wall:1,beds:0,kitchen:0,clinic:0,rain:1,garden:0,radio:0},base:'store',clear:{},chDay:{1:1},dun:{},gpity:0,inv:{bat:1,cleaver:1,armguard:1},stash:{pill:0,manual:0},proj:'fort',prog:{},loc:'market',dep:{},units:[],dex:{},gone:{},log:[],flags:{},pulls:0,pity:0,queue:[],warn:1,research:0,kills:0,obj:{},over:null};
+  G={v:1,day:1,ch:1,res:{food:24,water:24,med:6,parts:14,ammo:12,bat:1000,core:0,serum:0},fort:55,fac:{wall:1,beds:0,kitchen:0,clinic:0,rain:1,garden:0,radio:0},base:'store',clear:{},chDay:{1:1},dun:{},gpity:0,inv:{bat:1,cleaver:1,armguard:1},stash:{pill:0},proj:'fort',prog:{},loc:'market',dep:{},units:[],dex:{},gone:{},log:[],flags:{},pulls:0,pity:0,queue:[],warn:1,research:0,kills:0,obj:{},over:null};
   ['c_chan','c_keung','c_cheung'].forEach(id=>addUnit(G,id));
   G.units.forEach(u=>u.job=bestJob(u));
   G.queue.push({id:'s_intro'});
@@ -97,17 +97,6 @@ function renderHead(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(MORE[VIEW]?'more':VIEW)));
 }
 /* ---------- 據點 ---------- */
-function uRow(u){
-  const c=CH[u.id];
-  return `<div class="urow ${u.iso?'off':''}">
-    <button data-open="${u.id}" aria-label="睇${esc(c.n)}資料">${av(u.id)}</button>
-    <div style="min-width:0">
-      <div class="who"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<span class="muted" style="font-size:12px">${esc(c.o)} · ${esc(c.job)}</span><div class="chips">${statusChips(u)}</div></div>
-      <div class="bars">${bar('HP',u.hp,maxHp(u),u.hp<maxHp(u)*.35?'var(--blood)':'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-    </div>
-    <div class="jobs">${JK.map(j=>{const a=apt(u,j),ok=canWork(u,j);const g=j==='rest'?'':grade(a*(fxOf(u).job[j]||1));return `<button class="jb" data-u="${u.id}" data-j="${j}" aria-pressed="${u.job===j}" ${ok?'':'disabled'} title="${esc(JOBS[j].d)}${g==='S'?' · S 級能力【'+SPERK[j].n+'】'+SPERK[j].d:''}">${JOBS[j].n}<em class="g${g}">${j==='rest'?'—':g==='S'?'S★':g}</em></button>`}).join('')}</div>
-  </div>`;
-}
 /* ---------- 結算 ---------- */
 function doEnd(){
   const A=act(G);if(!A.length){toast('據點冇人');return}
@@ -253,20 +242,3 @@ function openMove(){
   });
 }
 
-function peek(u){
-  const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest';
-  return `<div class="peek">
-    <div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap">
-      ${av(u.id)}
-      <div style="min-width:0;flex:1">
-        <div class="who row" style="gap:6px"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<span class="muted" style="font-size:12px">${esc(c.job)} · 而家：${JOBS[j].n}${isS(u,j)?`【${SPERK[j].n}】`:''}</span></div>
-        <div class="chips" style="margin:3px 0">${statusChips(u)||'<span class="chip good">狀態正常</span>'}</div>
-        <div class="bars">${bar('HP',u.hp,maxHp(u),u.hp<maxHp(u)*.35?'var(--blood)':'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-      </div>
-      <button class="btn sm" id="pkmore">詳細</button>
-    </div>
-    <div class="pkst">${ST.map(k=>`<div><span>${STN[k]}</span><b>${stat(u,k)}</b></div>`).join('')}</div>
-    <div class="pkst">${JK.filter(x=>x!=='rest').map(x=>{const g=canWork({...u,crit:0,iso:0},x)?grade(apt(u,x)*(fxOf(u).job[x]||1)):'—';return `<div><span>${JOBS[x].n}</span><b class="g${g}">${g}</b></div>`}).join('')}</div>
-    <div class="muted" style="font-size:12px">專長【${esc(c.sk.n)}】${esc(c.sk.d)} · 撳區域派佢去，或者再撳頭像取消。</div>
-  </div>`;
-}

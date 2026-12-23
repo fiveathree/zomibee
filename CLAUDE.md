@@ -37,8 +37,8 @@ README.md       ← 玩家介紹
 | `8_ach.js` | 獎章 `ACH`、致敬劇本 `SCRIPTS`、`render` 覆寫（加入 ach 頁） |
 | `8b_layout.js` | 據點頁 `rBase`、平面圖拖人 `startDrag`、`fitPlan`（電腦版一版睇晒）。右邊 `sideBase`：撳人顯示狀態，冇揀人就列出 `todoList()`「今日要處理」。`openStory`、`openBaseInfo` 放次要資料 |
 | `8c_outpost.js` | 分部基本：`opMembers`、`reserveFree`、`opRoles`，同 `op_trade`/`op_help`/`op_raid`/`op_rebel` 事件 |
-| `9a_char.js` | Diablo 式角色面板 `openUnit`、槍械精通 `GUNNERS`、綁定裝備 `BOUND`、個人背包 `BITEMS`、修仙 |
-| `9b_crew.js` | 倖存者頁 `rCrew`：三國志式大地圖，只有地點標記（`.mnode.mk`，`mkHTML`，種類由 `locKind` 判斷：main／op／sq／cand／uncl／site／fog）。撳標記揀地點（`SELLOC`），右邊 `locSide` 顯示詳情同駐守嘅人；後備名單喺地圖下面。拖人 `crewDrag`/`crewMove`、標記排位 `fitNodes`（行兩次）、拖標記 `nodeDrag`、成頁高度 `fitCrew`、右邊闊度 `SIDEW`（`resDrag`）。裝備背包同離開咗嘅人用 `openInv`／`openGone` 彈窗 |
+| `9a_char.js` | Diablo 式角色面板 `openUnit`（「調去」用 `crewMove`，可以設立新分部）、槍械精通 `GUNNERS`、綁定裝備 `BOUND`、修仙 `cultDaily`、舊存檔背包轉換 `unpackBags` |
+| `9b_crew.js` | 地圖頁 `rCrew`：地點標記 `mkHTML`（種類由 `locKind` 判斷：main／op／sq／cand／uncl／site／fog），位置固定喺 `MAPPOS`，`fitNodes` 避開重疊（行兩次）。撳標記揀地點（`SELLOC`），右邊 `locSide`；後備名單喺下面。拖人 `crewDrag`/`crewMove`、頁高 `fitCrew`、右邊闊度 `SIDEW` |
 | `9c_reveal.js` | 抽到新角色或新裝備時嘅 3D 旋轉登場 `reveal()` |
 | `9d_net.js` | 據點網絡，見下面「據點網絡」 |
 | `9e_newgame.js` | 多周目：永久記錄 `meta()`（localStorage `zomibee_meta`：`ach` 永久獎章、`wins` 通關次數，`save` 時 `syncMeta` 同步）；`openNewGame` 開局畫面；`fresh(o)` 支援 `o.start`（`normal`／`ur`／`trio`／`rand`／`pets`／`lone`）、`o.shuffle`、`o.diff`（`DIFF`，寫入 `G.hmul` 乘屍潮）、`o.rich`；`meta().unlock`（兌換碼 `ZOMIPLAY`）等同通關咁解鎖全部開局玩法；兌換碼 `ZOMI86` 補返用家舊局獎章；天崩開局專屬角色 `LONE`／`LONEDOG`（唔入抽卡池）；天崩開局規則：`loneLock` 期間 `addUnit`／`randomRecruit`／`recruitText`／`pull` 全部擋住，`leaveUnit` 擋住一人一狗（遣散、趕走除外），第十三章 `s_lone_end` 先開放；屍潮 `loneMul`（`LONE_K`，改之前用模擬試，好敏感）；過場畫面 `chapCard`（`ch_card` 同 `script_open` 喺 `showQueue` 前攔截） |
@@ -71,13 +71,11 @@ README.md       ← 玩家介紹
 | `clear[id]` | 清場度。100 先可以搬去或者開分部 |
 | `units[]` | `{id,act,job,hp,sta,san,inj,crit,inf,iso,sick,star,eq:{weapon,armor,tool},bag,mut,cult,op}`。`act` 表示喺主據點；`op` 係分部 id 或者 `'squad'`（游擊隊） |
 | `outposts[id]` | `{loy,last,stock}`（stock 係未連主據點時暫存嘅物資） |
-| `lines[]` | 補給線，格式 `'base|market'`，`'base'` 永遠代表而家嘅主據點 |
 | `cap{}` | 隊長：`{base:uid, market:uid, squad:uid}` |
 | `sqT`、`sqAt`、`sqLast` | 游擊隊：協防目標（auto 或據點 key）、昨晚去咗邊、報告 |
 | `idle{id}` | 已清場但無人駐守嘅日數，夠 7 日會被重新佔據 |
-| `mapPos{}`、`mapFix{}` | 地圖方塊位置（%）、用家手動拖過嘅方塊 |
 | `dex`、`gdex` | 角色圖鑑、裝備圖鑑（`gdex` 用嚟判斷係咪新裝備） |
-| `inv`、`stash`、`ach`、`dun`、`queue`、`pity`、`gpity` | 背包、倉庫、獎章、副本、事件隊列、抽卡保底 |
+| `inv`、`stash.pill`、`ach`、`dun`、`queue`、`pity`、`gpity` | 裝備、仙丹、獎章、副本、事件隊列、抽卡保底 |
 
 ## `endDay` 流程
 
@@ -92,7 +90,7 @@ README.md       ← 玩家介紹
    - 分部夜晚，人手唔夠或者淪陷
    - 運物資返主據點
    - 無人地點 `siteDecay`
-   - `bondDaily`（同陣形友好、適合據點）
+   - `bondDaily`（同陣營友好、適合據點）
    - 回傳主據點收到嘅援兵防禦
 5. **夜晚**：屍潮對防禦
 6. **狀態**、感染同變種
@@ -101,7 +99,7 @@ README.md       ← 玩家介紹
 
 ## 據點網絡（`9d_net.js`）
 
-- **補給線**：分部唔夠食物或者水，會沿線由近到遠向其他分部或主據點攞。每段路有 4% 機會被截。隊長有 `line` 技能嘅話唔會被截，條線會變綠色。
+- **補給線**：自動，每個分部固定連住主據點（`nbrs`、`hops`），唔夠食物或者水會互相補給，每段路有 4% 機會被截；隊長有 `line` 技能就唔會。玩家唔使管理。
 - **未連主據點**：分部嘅剩餘物資會存入 `o.stock`。
 - **援兵**：防守有餘嘅鄰近據點，會派一半餘力去協防唔夠嘅據點。
 - **游擊隊**：`op='squad'`，最多 6 人。每晚去 `sqT` 或者自動去最危險嘅據點，會食主據點嘅糧。
@@ -109,13 +107,12 @@ README.md       ← 玩家介紹
   - 一般隊長（`capGen`）：每點意志防禦 +0.5%。
   - 隊長效果讀 `capFx(k,key)`。
   - 隊員加能力寫入 `CAPB`，喺 `render`、`save`、`endDay` 時用 `capCache()` 重算。
-- **陣形**：`BASE_FA` 定義每個據點適合嘅陣營。合適嘅人效率 ×1.15、意志 +1。同陣形嘅朋友會：
+- **陣營**：`BASE_FA` 定義每個據點適合嘅陣營。合適嘅人效率 ×1.15、意志 +1。同陣營嘅朋友會：
   - 減少爭執
   - 令反骨角色唔背叛
   - 令分部唔容易叛變
 - **人手**：`opNeed`（大約床位 / 4）。人手唔夠會令屍群壓力增加；屍群大過防守 1.5 倍時，有 45% 機會淪陷（`opFall`）。
 - **一鍵分配**：`autoDistribute(mode)`，四個 mode：`bal`、`main`、`def`、`fa`。
-- **還原位置**：`arrangeMap()` 清空 `G.mapPos`，全部地點返去 `MAPPOS` 原位。
 - **其他**：
   - 水車商人事件 `EV.water_trade`
   - 有人駐守嘅分部每日 +2 水

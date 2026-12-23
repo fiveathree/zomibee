@@ -1,4 +1,4 @@
-/* ================= 角色面板（Diablo 式）、個人背包、綁定裝備、槍械精通 ================= */
+/* ================= 角色面板（Diablo 式）、修仙、綁定裝備、槍械精通 ================= */
 /* ---------- 槍械精通 ---------- */
 const GUNNERS=['u_shen','s_hawk','r_dale','c_david','c_frank'];
 ['pistol','rifle','assault','shotgun'].forEach(k=>ITEMS[k].gun=1);
@@ -24,56 +24,33 @@ const BOUND={
 };
 Object.keys(BOUND).forEach(id=>{for(const sl in BOUND[id]){const k=`b_${id}_${sl}`;ITEMS[k]={...BOUND[id][sl],slot:sl,bind:id,aff:[id],d:`${CH[id].n}專屬，唔會離身`}}});
 const isBound=k=>!!(k&&ITEMS[k]&&ITEMS[k].bind);
-/* ---------- 個人背包 ---------- */
-const BITEMS={
- can:{n:'罐頭',src:'food',per:1,d:'據點冇食物時自動食'},
- bottle:{n:'水樽',src:'water',per:1,d:'冇水時自動飲'},
- bandage:{n:'繃帶',src:'med',per:1,d:'受傷時即場包紮（清除受傷）'},
- mag:{n:'彈匣',src:'ammo',per:3,d:'守夜時用自己彈藥，唔使用倉庫'},
- serumv:{n:'血清',src:'serum',per:1,d:'被咬時自動注射'},
- core:{n:'晶核',src:'core',per:1,d:'隨身攜帶'},
- pill:{n:'仙丹',src:'stash',per:1,d:'HP 低過七成或者意志低過一半時自動服：HP +25、意志 +15'},
- manual:{n:'功法秘笈',src:'stash',per:1,d:'修仙者修煉：修為 +1 層（全能力 +1，最多 3 層）'}
-};
+/* ---------- 修仙者：入隊自帶功法（修為 +1）同仙丹；仙丹放倉庫，邊個有需要就自動服 ---------- */
 const MANUALS={u_chenmo:'《吞天魔功》殘卷',u_liu:'《冰心訣》',r_su:'《御劍術》',r_linfan:'《苟道長生訣》'};
 const isCult=u=>CH[u.id].fa.includes('仙');
-function bagCap(u){
-  if(isAnimal(u))return 0;if(isCult(u))return Infinity;
-  let c=3+Math.floor(statB(u,'str')/5);const t=u.eq&&u.eq.tool&&ITEMS[u.eq.tool];
-  if(t&&(t.k==='pack'||t.k==='cloud'))c+=4;return c;
-}
-const bagN=u=>Object.values(u.bag||{}).reduce((a,b)=>a+b,0);
-function stashOf(k){const b=BITEMS[k];return b.src==='stash'?(G.stash[k]||0):Math.floor((G.res[b.src]||0)/b.per)}
-function bagTake(u,k){
-  const b=BITEMS[k];u.bag=u.bag||{};if(bagN(u)>=bagCap(u)||stashOf(k)<1)return false;
-  if(b.src==='stash')G.stash[k]--;else G.res[b.src]-=b.per;
-  u.bag[k]=(u.bag[k]||0)+1;return true;
-}
-function bagPut(u,k){
-  if(!u.bag||!u.bag[k])return;const b=BITEMS[k];u.bag[k]--;if(!u.bag[k])delete u.bag[k];
-  if(b.src==='stash')G.stash[k]=(G.stash[k]||0)+1;else G.res[b.src]+=b.per;
-}
-function bagEmpty(u){Object.keys(u.bag||{}).forEach(k=>{while(u.bag&&u.bag[k])bagPut(u,k)})}
-function autoPack(u){
-  if(isAnimal(u))return;
-  ['can','bottle','bandage','mag','serumv'].forEach(k=>{while(u.bag&&u.bag[k])bagPut(u,k)});
-  const plan={scav:['can','bottle','bandage','bandage'],patrol:['can','bottle','bandage'],guard:['mag','mag','bandage','can'],repair:['can','bottle'],cook:['can'],medic:['bandage','can'],rest:[]}[u.job]||[];
-  plan.forEach(k=>bagTake(u,k));
-  if((u.job==='scav'||u.job==='patrol')&&G.res.serum>=2)bagTake(u,'serumv');
-}
-function bagDaily(g,A,L){
-  A.forEach(u=>{
-    if(!u.bag)return;
-    if(u.bag.pill>0&&(u.hp<maxHp(u)*.7||u.san<50)){u.bag.pill--;if(!u.bag.pill)delete u.bag.pill;u.hp=Math.min(maxHp(u),u.hp+25);sanD(u,15);L(`${nm(u)} 服咗一粒仙丹（HP +25、意志 +15）`,'g')}
-  });
-  A.filter(u=>isCult(u)&&stat(u,'med')>=12).forEach(u=>{if(g.day%4===0){u.bag=u.bag||{};u.bag.pill=(u.bag.pill||0)+1;L(`${nm(u)} 煉成一粒仙丹`,'g')}});
+function cultDaily(g,A,L){
+  A.filter(u=>u.hp<maxHp(u)*.7||u.san<50).sort((a,b)=>a.hp/maxHp(a)-b.hp/maxHp(b)).slice(0,g.stash.pill).forEach(u=>{
+    g.stash.pill--;u.hp=Math.min(maxHp(u),u.hp+25);sanD(u,15);L(`${nm(u)} 服咗一粒仙丹（HP +25、意志 +15）`,'g')});
+  if(g.day%4===0)A.filter(u=>isCult(u)&&stat(u,'med')>=12).forEach(u=>{g.stash.pill++;L(`${nm(u)} 煉成一粒仙丹`,'g')});
 }
 /* 招募時派綁定裝備同修仙者行裝 */
 function giveKit(g,id){
-  const u=g.units.find(x=>x.id===id);if(!u)return;u.eq=u.eq||{};u.bag=u.bag||{};
+  const u=g.units.find(x=>x.id===id);if(!u)return;u.eq=u.eq||{};
   if(BOUND[id])for(const sl in BOUND[id]){const k=`b_${id}_${sl}`;if(u.eq[sl]===k)continue;if(u.eq[sl])addItem(u.eq[sl]);u.eq[sl]=k}
-  if(isCult(u)&&!u.kit){u.kit=1;u.bag.pill=(u.bag.pill||0)+3;u.bag.manual=(u.bag.manual||0)+1}
-  if(!isCult(u)&&!u.kit){u.kit=1}
+  if(u.kit)return;u.kit=1;
+  if(isCult(u)){g.stash.pill+=3;u.cult=1;addLog(`${nm(u)} 修煉${MANUALS[id]||'功法'}，修為第 1 層，全能力 +1。`)}
+}
+/* 舊存檔：個人背包嘅物品放返倉庫，秘笈當修煉咗 */
+function unpackBags(g){
+  const to={can:['food',1],bottle:['water',1],bandage:['med',1],mag:['ammo',3],serumv:['serum',1],core:['core',1]};
+  g.stash={pill:(g.stash&&g.stash.pill)||0,manual:(g.stash&&g.stash.manual)||0};
+  g.units.forEach(u=>{
+    const b=u.bag;if(!b)return;delete u.bag;
+    for(const k in to)if(b[k]>0)g.res[to[k][0]]+=b[k]*to[k][1];
+    g.stash.pill+=b.pill||0;
+    if(b.manual>0){if(isCult(u))u.cult=Math.min(3,(u.cult||0)+b.manual);else g.stash.manual+=b.manual}
+  });
+  g.units.filter(u=>isCult(u)).forEach(u=>{while(g.stash.manual>0&&(u.cult||0)<3){g.stash.manual--;u.cult=(u.cult||0)+1}});
+  delete g.stash.manual;
 }
 {const _or=onRecruit;onRecruit=function(g,id){_or(g,id);giveKit(g,id)}}
 /* ---------- 覆寫裝備規則 ---------- */
@@ -88,8 +65,6 @@ function equip(u,slot,id){
 }
 function unequipAll(u){if(!u.eq)return;for(const sl in u.eq)if(u.eq[sl]&&!isBound(u.eq[sl])){addItem(u.eq[sl]);u.eq[sl]=null}}
 {const _es=eqScore;eqScore=function(u,it,j){if(it.gun&&!canGun(u))return -99;if(it.bind)return -99;return _es(u,it,j)}}
-{const _kill=killUnit;killUnit=function(u,why){bagEmpty(u);return _kill(u,why)}}
-{const _leave=leaveUnit;leaveUnit=function(u,why){bagEmpty(u);return _leave(u,why)}}
 
 /* ---------- 圖示 ---------- */
 const RCOL={UR:'#ffb8f5',SSR:'#f2c552',SR:'#b993ff',R:'#7eaaf0',C:'#a59e93'};
@@ -119,15 +94,6 @@ function itemIcon(k,c){
     case 'book':return S(`<rect x="7" y="4" width="18" height="24" rx="1.5" fill="#b8962a"/><rect x="10" y="8" width="12" height="2" fill="#5a3a06"/><rect x="10" y="12" width="12" height="2" fill="#5a3a06"/>`);
     case 'fan':return S(`<path d="M16 28 L4 8 Q16 0 28 8Z" fill="#f4f2ea" stroke="#bbb"/>`);
     case 'apron':return S(`<path d="M9 6 L23 6 L25 28 L7 28Z" fill="#f2efe6"/>`);
-    /* 背包消耗品 */
-    case 'can':return S(`<rect x="8" y="6" width="16" height="22" rx="3" fill="#a8adb4"/><rect x="8" y="12" width="16" height="10" fill="#c6352b"/>`);
-    case 'bottle':return S(`<rect x="12" y="3" width="8" height="5" fill="#2a6ab0"/><rect x="9" y="8" width="14" height="21" rx="4" fill="#86afcf" opacity=".85"/>`);
-    case 'bandage':return S(`<rect x="5" y="11" width="22" height="10" rx="5" fill="#f2ead8" transform="rotate(-30 16 16)"/><circle cx="16" cy="16" r="2" fill="#d33"/>`);
-    case 'mag':return S(`<rect x="11" y="4" width="10" height="24" rx="2" fill="#3a3a3a"/><rect x="13" y="6" width="6" height="3" fill="#c9b458"/>`);
-    case 'serumv':return S(`<rect x="8" y="13" width="16" height="6" rx="1" fill="#a6c94e"/><line x1="24" y1="16" x2="30" y2="16" stroke="#ccc" stroke-width="1.5"/><rect x="3" y="12" width="5" height="8" fill="#888"/>`);
-    case 'core':return S(`<path d="M16 3 L26 13 L16 29 L6 13Z" fill="#b993ff"/><path d="M16 3 L20 13 L16 29 L12 13Z" fill="#d8c4ff"/>`);
-    case 'pill':return S(`<circle cx="16" cy="16" r="9" fill="#e8b23a"/><circle cx="13" cy="13" r="3" fill="#fff3c4"/>`);
-    case 'manual':return S(`<rect x="7" y="4" width="18" height="24" rx="1.5" fill="#2a3a6a"/><rect x="13" y="7" width="6" height="18" fill="#f2ead8"/>`);
   }
   return S(`<rect x="8" y="8" width="16" height="16" rx="3" fill="${c}"/>`);
 }
@@ -143,13 +109,10 @@ function slotHTML(u,sl){
     ${it?`<span class="slname">${esc(it.n)}</span>`:''}${isBound(k)?'<span class="lock">綁定</span>':''}</button>`;
 }
 function openUnit(id){
-  const u=uOf(id);if(!u)return;const c=CH[id];u.bag=u.bag||{};
+  const u=uOf(id);if(!u)return;const c=CH[id];
   const coreCost=Math.ceil((2+u.star)*(fxOf(u).coreHalf?.5:1));let armed=false;const es=eqS(u),j=canWork(u,u.job)?u.job:'rest';
-  const cap=bagCap(u),n=bagN(u),inf=cap===Infinity;
   const S=Object.values(SETS).find(x=>x.owner===id);
   const H=!u.act&&!isAnimal(u)?act(G).filter(x=>!isAnimal(x)&&!x.inf&&!x.iso):[];
-  const cells=[];Object.keys(BITEMS).forEach(k=>{if(u.bag[k])cells.push(k)});
-  const nCells=inf?Math.max(8,cells.length+4):Math.max(cap,0);
   modal(`<div class="modal dismiss sheet">
     <div class="sh-head">
       <div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="rk ${c.g}">${c.g}</span><h2 class="rn ${c.g}">${esc(c.n)}</h2>${stars(u.star)}${u.cult?`<span class="chip good">修為第${u.cult}層</span>`:''}</div>
@@ -157,7 +120,7 @@ function openUnit(id){
       <div class="chips" style="margin-top:3px">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}${canGun(u)?'<span class="chip warn">槍械精通</span>':''}${statusChips(u)}</div></div>
       <button class="pop-x" id="cx" aria-label="關閉">×</button>
     </div>
-    <div class="sh-tabs" role="tablist">${[['doll','裝備'],['stat','能力'],['bag','背包']].map(([k,l])=>`<button data-sht="${k}" aria-selected="${SHTAB===k}">${l}</button>`).join('')}</div>
+    <div class="sh-tabs" role="tablist">${[['doll','裝備'],['stat','能力']].map(([k,l])=>`<button data-sht="${k}" aria-selected="${SHTAB===k}">${l}</button>`).join('')}</div>
     <div class="sh-body" data-tab="${SHTAB}">
       <section class="sh-doll">
         <div class="doll">
@@ -177,18 +140,11 @@ function openUnit(id){
           ${JK.filter(x=>isS(u,x)).map(x=>`<div style="margin-top:3px"><span class="rk UR">S</span> ${JOBS[x].n}【${SPERK[x].n}】<span class="muted">${esc(SPERK[x].d)}</span></div>`).join('')}${typeof CAPSK!=='undefined'&&CAPSK[u.id]?`<div style="margin-top:3px"><span class="rk SSR">♛</span> 隊長技能【${esc(CAPSK[u.id].n)}】<span class="muted">${esc(CAPSK[u.id].d)}</span></div>`:''}</div>
         <p class="bio">${esc(c.bio)}</p>
       </section>
-      <section class="sh-bag">
-        <div class="row" style="justify-content:space-between"><b class="bagt">${inf?'乾坤袋':'背包'}</b><span class="muted type" style="font-size:12px">${isAnimal(u)?'動物冇背包':inf?`${n} / ∞`:`${n} / ${cap}`}</span></div>
-        ${isAnimal(u)?'':`<div class="baggrid">${Array.from({length:nCells},(_,i)=>{const k=cells[i];return k?`<button class="cell" data-put="${k}" title="${esc(BITEMS[k].n+'：'+BITEMS[k].d+'（撳一下放返倉庫）')}">${itemIcon(k)}<span class="cnt">${u.bag[k]}</span><span class="cn">${k==='manual'&&MANUALS[id]?esc(MANUALS[id]):BITEMS[k].n}</span></button>`:'<div class="cell empty"></div>'}).join('')}</div>
-        <div class="lbl" style="margin-top:6px">由倉庫攞（撳一下 +1）</div>
-        <div class="takes">${Object.keys(BITEMS).filter(k=>BITEMS[k].src!=='stash'||stashOf(k)>0).map(k=>`<button class="take" data-take="${k}" ${stashOf(k)<1||n>=cap?'disabled':''} title="${esc(BITEMS[k].d)}">${itemIcon(k)}<span>${BITEMS[k].n}</span><em>${stashOf(k)}</em></button>`).join('')}</div>
-        <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" id="pack">按工作收拾行裝</button>${isCult(u)&&u.bag.manual>0&&(u.cult||0)<3?`<button class="btn sm pri" id="cultv">修煉功法</button>`:''}</div>`}
-      </section>
     </div>
     <div class="sh-foot">
       ${H.length?`<div class="swaprow"><span class="lbl">同據點入面嘅人換位</span>${H.map(x=>`<button class="chip swapc" data-swap="${x.id}"><span class="rn ${CH[x.id].g}">${esc(nm(x))}</span> · ${JOBS[x.job].n}</button>`).join('')}</div>`:''}
       <div class="row">
-        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單']].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
+        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單'],...opCands(G).map(k=>['new:'+k,`設立分部：${BASES[k].n} · ${BASES[k].beds} 床`])].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
         <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
         <button class="btn sm" id="bye">遣散</button>
       </div>
@@ -197,14 +153,10 @@ function openUnit(id){
     const re=()=>{save();renderHead();openUnit(id)};
     $('#cx').onclick=closeOv;
     document.querySelectorAll('[data-sht]').forEach(b=>b.onclick=()=>{SHTAB=b.dataset.sht;openUnit(id)});
-    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
+    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,k.startsWith('new:')||['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
     $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);re()};
     $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
     document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{if(isBound(u.eq&&u.eq[b.dataset.eq])){toast(`${ITEMS[u.eq[b.dataset.eq]].n} 係 ${c.n} 嘅專屬裝備，唔會離身`);return}openEquip(id,b.dataset.eq)});
-    document.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{if(!bagTake(u,b.dataset.take))toast('背包滿咗或者倉庫冇貨');re()});
-    document.querySelectorAll('[data-put]').forEach(b=>b.onclick=()=>{bagPut(u,b.dataset.put);re()});
-    const pk=$('#pack');if(pk)pk.onclick=()=>{autoPack(u);toast('已按工作收拾行裝');re()};
-    const cv=$('#cultv');if(cv)cv.onclick=()=>{u.bag.manual--;if(!u.bag.manual)delete u.bag.manual;u.cult=(u.cult||0)+1;u.hp=Math.min(maxHp(u),u.hp+10);addLog(`${c.n} 修煉${MANUALS[id]||'功法'}，修為突破到第 ${u.cult} 層。`);toast(`${c.n} 修為突破到第 ${u.cult} 層，全能力 +1`);re()};
     document.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const o=uOf(b.dataset.swap);const op=u.op||null;const jj=o.job;o.act=false;unequipAll(o);o.op=op;o.job='rest';u.act=true;u.op=null;u.job=canWork(u,jj)?jj:bestJob(u);save();toast(`${nm(u)} 同 ${nm(o)} 換咗位`);closeOv();openUnit(id)});
   });
 }

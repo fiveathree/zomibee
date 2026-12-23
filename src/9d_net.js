@@ -52,18 +52,13 @@ function capDesc(u){const s=capSkOf(u),g=capGen(u);return `統率：防禦 +${Ma
 function netInit(g){
   g.outposts=g.outposts||{};
   if(!g.fl_ob){g.fl_ob=1;[...(g.oldBases||[]),...Object.keys(g.outposts)].forEach(k=>{g.clear[k]=Math.max(g.clear[k]||0,100)})}
-  if(!g.lines)g.lines=Object.keys(g.outposts).map(id=>'base|'+id);
   g.cap=g.cap||{};if(!g.sqT)g.sqT='auto';
   const ok=k=>k==='base'||!!g.outposts[k];
-  g.lines=g.lines.filter(l=>{const [a,b]=l.split('|');return ok(a)&&ok(b)&&a!==b});
   if(g.sqT!=='auto'&&!ok(g.sqT))g.sqT='auto';
 }
-const lineKey=(a,b)=>[a,b].sort((x,y)=>x==='base'?-1:y==='base'?1:x<y?-1:1).join('|');
-function hasLine(a,b){return (G.lines||[]).includes(lineKey(a,b))}
-function addLine(a,b){netInit(G);if(a===b)return false;const k=lineKey(a,b);if(G.lines.includes(k))return false;G.lines.push(k);return true}
-function delLine(a,b){const k=lineKey(a,b);G.lines=(G.lines||[]).filter(x=>x!==k)}
-function nbrs(g,k){return (g.lines||[]).map(l=>l.split('|')).filter(p=>p.includes(k)).map(p=>p[0]===k?p[1]:p[0])}
-function hops(g,from){const d={[from]:0},q=[from];while(q.length){const k=q.shift();nbrs(g,k).forEach(n=>{if(d[n]===undefined){d[n]=d[k]+1;q.push(n)}})}return d}
+/* 補給線係自動嘅：每個分部連住主據點，分部之間經主據點轉 */
+function nbrs(g,k){return k==='base'?Object.keys(g.outposts):['base']}
+function hops(g,from){const d={[from]:0};['base',...Object.keys(g.outposts)].forEach(k=>{if(k!==from)d[k]=from==='base'||k==='base'?1:2});return d}
 function nodeName(k){return k==='base'?BS(G).n:k==='squad'?'游擊隊':BASES[k]?BASES[k].n:k}
 function members(g,k){return k==='base'?act(g):opMembers(g,k)}
 function capU(g,k){const id=(g.cap||{})[k];if(!id)return null;const u=g.units.find(x=>x.id===id);if(!u||isAnimal(u)||!members(g,k).includes(u)){delete g.cap[k];return null}return u}
@@ -160,15 +155,13 @@ function simOutposts(g,H,L){
     else if(N[id].help&&s.hz>N[id].def)s.notes.push('靠援兵守住咗');
     const heal=3+md*.4+capFx(id,'heal'),sn=capFx(id,'san');
     M.forEach(u=>{u.hp=Math.min(maxHp(u),u.hp+heal);u.sta=cl(u.sta+8,0,100);if(u.inj&&R()<.15+md*.01)u.inj=0;if(u.crit&&md>=10)u.crit=0;sanD(u,(short?-6:1)+sn)});
-    if(short){o.loy=Math.max(0,o.loy-6);s.notes.push(nbrs(g,id).length?'補給線都運唔到夠嘢，分部捱餓':'冇補給線，冇人接濟，分部捱餓')}else o.loy=Math.min(100,o.loy+1);
+    if(short){o.loy=Math.max(0,o.loy-6);s.notes.push('補給線都運唔到夠嘢，分部捱餓')}else o.loy=Math.min(100,o.loy+1);
     o.loy=cl(o.loy+capFx(id,'loy'),0,100);
     if(o.loy<30)s.notes.push('忠誠度好低');
-    // 剩餘物資：連得返主據點就運返去，否則留喺分部
+    // 剩餘物資運返主據點
     const out={...got};if(net.food>0)out.food=net.food;if(net.water>0)out.water=net.water;
-    const toBase=hops(g,id).base!==undefined;
-    let stTxt='';
-    if(toBase){for(const r in o.stock)if(o.stock[r]>0){out[r]=(out[r]||0)+o.stock[r];o.stock[r]=0}stTxt=addRes(out);stTxt=stTxt?'運返 '+stTxt:'冇剩'}
-    else{for(const r in out)o.stock[r]=Math.min(60,(o.stock[r]||0)+out[r]);stTxt='未連到主據點，物資存喺分部'}
+    for(const r in o.stock)if(o.stock[r]>0){out[r]=(out[r]||0)+o.stock[r];o.stock[r]=0}
+    const sent=addRes(out),stTxt=sent?'運返 '+sent:'冇剩';
     const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
     o.last=`${who}。${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`;
     L(`${b.n}（${M.length} 人）：${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
@@ -229,60 +222,22 @@ function bondDaily(g,L){
 {const _so=simOutposts;simOutposts=function(g,H,L){const r=_so(g,H,L);bondDaily(g,L);return r}}
 {const _e=endDay;endDay=function(){capCache();return _e.apply(this,arguments)}}
 /* ================= 介面 ================= */
-let LINKFROM=null;
 function capBtn(k){const u=capU(G,k);const sk=u&&capSkOf(u);return `<button class="capb ${u?'':'none'}" data-cap="${k}" title="${u?esc(capDesc(u)):'揀一個隊長：高意志有統率加成，強角有隊長技能'}">♛ ${u?`<span class="rn ${CH[u.id].g}">${esc(nm(u).split(' ')[0])}</span>${sk?`<em>${esc(sk.n)}</em>`:''}`:'揀隊長'}</button>`}
-function linkBtn(k){return `<button class="lnkb ${LINKFROM===k?'on':''}" data-link="${k}" title="拉補給線：拖去另一個據點，或者撳一下再撳另一個據點">⛓</button>`}
-function linksRow(k){const n=nbrs(G,k);return `<div class="mn-links muted">補給線：${n.length?n.map(x=>esc(nodeName(x))).join('、'):'未有'}</div>`}
 function nodeChips(k){
   const s=suitFa(baseKeyId(k)),M=members(G,k),fit=M.filter(u=>suits(u,k)).length,co=cohesion(G,k);
   const isOp=k!=='base'&&G.outposts[k],need=isOp?opNeed(k):0,have=isOp?M.filter(u=>!isAnimal(u)).length:0,idle=(G.idle||{})[k];
   return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣營嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣營嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
 }
 function nodeCenter(city,k){const m=city.querySelector(`.mnode[data-key="${k}"]`);if(!m)return null;const n=m.querySelector('.mk-i')||m,r=n.getBoundingClientRect(),c=city.getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top]}
+/* 游擊隊昨晚去咗邊 */
 function drawNet(){
-  const city=document.querySelector('.city');if(!city)return;const svg=city.querySelector('.netsvg'),xl=city.querySelector('.netx');if(!svg)return;
-  const W=city.clientWidth,H=city.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  let h='',x='';
-  (G.lines||[]).forEach(l=>{const [a,b]=l.split('|'),p=nodeCenter(city,a),q=nodeCenter(city,b);if(!p||!q)return;
-    const safe=capFx(a,'line')>0||capFx(b,'line')>0;
-    h+=`<line class="lnbg" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><line class="ln ${safe?'safe':''}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
-    x+=`<button class="lnx" data-del="${l}" style="left:${(p[0]+q[0])/2}px;top:${(p[1]+q[1])/2}px" title="拆走 ${esc(nodeName(a))} ↔ ${esc(nodeName(b))} 補給線${safe?'（有隊長護送，唔會被截）':''}">✕</button>`});
-  if(G.sqAt&&opMembers(G,'squad').length){const p=nodeCenter(city,'squad'),q=nodeCenter(city,G.sqAt);if(p&&q)h+=`<line class="ln sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
-  svg.innerHTML=h+'<line class="ln tmp" id="lntmp" x1="0" y1="0" x2="0" y2="0" style="display:none"/>';xl.innerHTML=x;
-  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`,()=>{addLine(a,c);save();render()})});
-}
-function toggleLine(a,b){
-  if(a==='squad'||b==='squad'){toast('游擊隊唔使補給線，佢自己會去協防');return}
-  if(hasLine(a,b)){delLine(a,b);toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(b)} 補給線`)}else{addLine(a,b);toast(`拉咗補給線：${nodeName(a)} ↔ ${nodeName(b)}`)}
-  save();render();
+  const city=$('.city'),svg=$('.netsvg'),at=G.sqAt&&opMembers(G,'squad').length,p=at&&nodeCenter(city,'squad'),q=at&&nodeCenter(city,G.sqAt);
+  svg.innerHTML=p&&q?`<line class="sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:'';
 }
 function bindNet(){
-  const city=document.querySelector('.city');if(!city)return;
-  if(LINKFROM){city.classList.add('linking');const n=city.querySelector(`.mnode[data-key="${LINKFROM}"]`);if(n)n.classList.add('linksrc')}
-  city.addEventListener('click',e=>{
-    if(!LINKFROM)return;const n=e.target.closest('.mnode[data-key]');
-    e.stopPropagation();e.preventDefault();
-    const from=LINKFROM;LINKFROM=null;
-    if(n&&n.dataset.key!==from)toggleLine(from,n.dataset.key);else render();
-  },true);
-  document.querySelectorAll('[data-link]').forEach(b=>b.onpointerdown=e=>{
-    if(e.button>0)return;e.stopPropagation();e.preventDefault();
-    const from=b.dataset.link;if(LINKFROM){LINKFROM=null;render();return}
-    const p=nodeCenter(city,from),cr=city.getBoundingClientRect(),tl=city.querySelector('#lntmp');let moved=false,hov=null;
-    const sx=e.clientX,sy=e.clientY;
-    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;moved=true;ev.preventDefault();
-      if(tl&&p){tl.style.display='';tl.setAttribute('x1',p[0]);tl.setAttribute('y1',p[1]);tl.setAttribute('x2',ev.clientX-cr.left);tl.setAttribute('y2',ev.clientY-cr.top)}
-      const el=document.elementFromPoint(ev.clientX,ev.clientY),n=el&&el.closest('.mnode[data-key]');
-      if(hov&&hov!==n)hov.classList.remove('hover');hov=n&&n.dataset.key!==from?n:null;if(hov)hov.classList.add('hover')};
-    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-      if(hov)hov.classList.remove('hover');if(tl)tl.style.display='none';
-      if(moved){if(hov)toggleLine(from,hov.dataset.key);return}
-      LINKFROM=from;render();toast('撳另一個據點連接（或者拆走）補給線；再撳 ⛓ 取消')};
-    addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  });
-  document.querySelectorAll('[data-cap]').forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(LINKFROM)return;openCap(b.dataset.cap)}});
-  const ss=$('#sqsel');if(ss){ss.onpointerdown=e=>e.stopPropagation();ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)}}
-  const ja=$('#bulkjoin');if(ja)ja.onclick=()=>openBulk();
+  document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>openCap(b.dataset.cap));
+  const ss=$('#sqsel');if(ss)ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)};
+  $('#bulkjoin').onclick=openBulk;
 }
 function openCap(k){
   const M=members(G,k).filter(u=>!isAnimal(u)),cur=capU(G,k);
@@ -318,7 +273,7 @@ function openBulk(){
     let room=dd.free();const go=[];pool.forEach(u=>{if(skip.has(u.id))return;if(dest==='base'&&isAnimal(u)){go.push(u);return}if(room>0){go.push(u);room--}});
     modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>分配人手</h2><button class="btn sm" id="cx">關閉</button></div>
       <div class="subtabs"><button data-bt="auto" aria-pressed="${tab==='auto'}">自動分配全部人</button><button data-bt="pick" aria-pressed="${tab==='pick'}">自己揀人加入</button></div>
-      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備、隊長同補給線都會一齊搞掂。感染者會留喺主據點。</p>
+      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備同隊長都會一齊搞掂。感染者會留喺主據點。</p>
       <div class="distg">${Object.keys(DIST).map(k=>`<button class="distb" data-dist="${k}"><b>${DIST[k].n}</b><span>${DIST[k].d}</span></button>`).join('')}</div>
       <h3>全部人返後備</h3><p>所有據點、分部同游擊隊都會清空，等你由頭派過。</p><div><button class="btn sm" id="allres">全部放去後備</button></div></div>`:`<div class="mbody">
       <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣營</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
@@ -367,10 +322,6 @@ function siteDecay(g,L){
 function opCands(g){return Object.keys(BASES).filter(k=>k!==g.base&&!(g.outposts||{})[k]&&(g.clear[k]||0)>=100)}
 {const _rel=relocate;relocate=function(id){const prev=G.base;const r=_rel(id);G.clear[prev]=Math.max(G.clear[prev]||0,100);return r}}
 
-/* ================= 還原位置：全部地點放返地圖原本位置 ================= */
-function arrangeMap(){
-  netInit(G);G.mapPos={};G.mapFix={};
-}
 /* ================= 一鍵分配全部人 ================= */
 const DIST={
   bal:{n:'均衡分配',d:'主據點按工種揀齊人，分部守到一半以上，游擊隊 3 人，剩低嘅人全部派去分部'},
@@ -414,7 +365,6 @@ function autoDistribute(mode){
   // 隊長
   const capScore=u=>(capSkOf(u)?100:0)+stat(u,'wil');
   ['base',...ops,'squad'].forEach(k=>{const M=members(G,k).filter(u=>!isAnimal(u));if(M.length)G.cap[k]=M.reduce((a,b)=>capScore(b)>capScore(a)?b:a).id});
-  ops.forEach(id=>{if(hops(G,id).base===undefined)addLine('base',id)});
   capCache();
   autoAssign();const eqn=autoEquip();
   save();

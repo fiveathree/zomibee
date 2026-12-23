@@ -123,7 +123,7 @@ function todoList(){
   const on=j=>A.some(u=>u.job===j&&canWork(u,j)),miss=[['guard','保安'],['cook','煮飯'],['patrol','巡邏'],['repair','維修']].filter(([j])=>!on(j)).map(x=>x[1]);
   if(miss.length)add('w',`冇人${miss.join('、')}`,'撳「自動安排」或者自己派人');
   Object.keys(G.outposts||{}).forEach(k=>{
-    const o=G.outposts[k],h=opMembers(G,k).filter(u=>!isAnimal(u)).length,n=opNeed(k),w=[h<n?`人手 ${h}/${n}`:'',o.loy<35?`忠誠得返 ${o.loy}`:'',hops(G,k).base===undefined?'冇補給線':''].filter(Boolean);
+    const o=G.outposts[k],h=opMembers(G,k).filter(u=>!isAnimal(u)).length,n=opNeed(k),w=[h<n?`人手 ${h}/${n}`:'',o.loy<35?`忠誠得返 ${o.loy}`:''].filter(Boolean);
     if(w.length)add(h<n?'b':'w',`${BASES[k].n}分部有問題`,w.join('、'),map(k));
   });
   Object.entries(G.idle||{}).filter(([k,d])=>IDLE_LOST-d<=2&&opCands(G).includes(k)).forEach(([k,d])=>add('w',`${BASES[k].n}就快失守`,`再冇人駐守，${IDLE_LOST-d} 日後會被佔據`,map(k)));

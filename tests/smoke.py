@@ -53,7 +53,7 @@ with sync_playwright() as p:
         for m in ['bal', 'main', 'def', 'fa']:
             r = pg.evaluate(f"autoDistribute('{m}')")
             check(f'[{vw}] 一鍵分配 {m}', r['main'] > 0, r)
-        pg.evaluate("arrangeMap();save();render()"); pg.wait_for_timeout(200)
+        pg.evaluate("save();render()"); pg.wait_for_timeout(200)
         if vw > 760:
             ov = pg.evaluate("""(()=>{const n=[...document.querySelectorAll('.mnode')].map(n=>n.getBoundingClientRect());let c=0;
               for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const a=n[i],b=n[j];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)c++}return c})()""")
@@ -79,6 +79,14 @@ with sync_playwright() as p:
         r = pg.evaluate("""()=>{const id=Object.keys(G.outposts)[0],u=G.units.find(x=>!isAnimal(x)&&!x.inf&&!x.iso);if(!id)return null;
           opMembers(G,id).forEach(x=>x.op=null);u.act=false;u.op=null;openUnit(u.id);const m=$('#mv');m.value=id;m.dispatchEvent(new Event('change'));const ok=u.op===id;closeOv();return ok}""")
         check(f'[{vw}] 角色面板調去分部', r in (True, None), r)
+        # 角色面板可以喺新地點設立分部（手機唔使拖）
+        r = pg.evaluate("""()=>{const k=Object.keys(BASES).find(k=>k!==G.base&&!G.outposts[k]);G.clear[k]=100;const u=G.units.find(x=>!isAnimal(x)&&!x.inf&&!x.iso);
+          u.act=false;u.op=null;openUnit(u.id);const m=$('#mv');m.value='new:'+k;m.dispatchEvent(new Event('change'));const ok=!!G.outposts[k]&&u.op===k&&hops(G,k).base===1;closeOv();u.op=null;delete G.outposts[k];return ok}""")
+        check(f'[{vw}] 角色面板設立分部', r, r)
+        # 舊存檔嘅個人背包：物品要全部返倉庫，做兩次都唔會多計
+        r = pg.evaluate("""()=>{const cu=Object.keys(CH).filter(id=>CH[id].fa.includes('仙'));const g={res:{food:1,water:1,med:1,ammo:1,serum:1,core:1},stash:{pill:2,manual:1},units:[{id:'c_chan',bag:{can:2,bottle:1,bandage:3,mag:2,serumv:1,core:1}},{id:cu[0],bag:{pill:7,manual:1}},{id:cu[1],cult:3,bag:{}}]};
+          unpackBags(g);unpackBags(g);return JSON.stringify([g.res,g.stash,g.units.map(u=>[u.cult||0,'bag' in u])])}""")
+        check(f'[{vw}] 舊背包物品全部返倉庫', r == '[{"food":3,"water":2,"med":4,"ammo":7,"serum":2,"core":2},{"pill":9},[[0,false],[2,false],[3,false]]]', r)
         # 轉分頁唔可以郁：開局視窗、分配人手、角色面板
         r = pg.evaluate("""()=>{const pos=(open,tabs)=>{open();const n=document.querySelectorAll(tabs).length,o=new Set();
             for(let i=0;i<n;i++){document.querySelectorAll(tabs)[i].click();const t=document.querySelector(tabs).getBoundingClientRect(),m=$('#ovroot .modal').getBoundingClientRect();o.add([t.top,m.height].map(Math.round).join())}closeOv();return o.size};

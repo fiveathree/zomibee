@@ -358,13 +358,13 @@ details.panel summary{cursor:pointer}
 .rephead .night b{font-size:28px}
 .repsec .b{color:var(--blood)}.repsec .g{color:var(--calm)}.repsec .y{color:var(--bile)}
 /* character sheet */
-.modal.sheet{width:min(1120px,100%);max-height:calc(100vh - 32px);padding:14px 16px;gap:8px;background:linear-gradient(180deg,#221c16,#17130f);border-color:#5a4a36}
+.modal.sheet{width:min(860px,100%);max-height:calc(100vh - 32px);padding:14px 16px;gap:8px;background:linear-gradient(180deg,#221c16,#17130f);border-color:#5a4a36}
 .sh-head{display:flex;gap:10px;align-items:flex-start}
 .sh-head h2{font-size:20px}
 .sh-tabs{display:none;gap:4px}
 .sh-tabs button{flex:1;padding:6px;border-radius:5px;border:1px solid var(--line2);color:var(--dust);font-weight:700}
 .sh-tabs button[aria-selected="true"]{background:var(--slab2);color:var(--sodium2);border-color:var(--sodium)}
-.sh-body{display:grid;grid-template-columns:290px minmax(0,1fr) 300px;gap:14px;min-height:0;overflow:hidden}
+.sh-body{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;min-height:0;overflow:hidden}
 .sh-body section{min-width:0;display:flex;flex-direction:column;gap:8px}
 .doll{position:relative;height:330px;border-radius:10px;background:radial-gradient(ellipse at 50% 55%,rgba(255,162,58,.18),transparent 60%),repeating-linear-gradient(45deg,#1c1712 0 6px,#1a150f 6px 12px);border:1px solid #4a3c2c;box-shadow:inset 0 0 30px rgba(0,0,0,.7)}
 .dollfig{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:120px;height:168px}
@@ -389,23 +389,11 @@ details.panel summary{cursor:pointer}
 .skillbox{font-size:12px;background:var(--slab2);border-radius:6px;padding:7px 9px}
 .skillbox>b{color:var(--sodium2)}
 .bio{font-size:12px;color:var(--dust);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.bagt{font-family:var(--f-disp);font-size:16px;color:var(--sodium2)}
-.baggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.cell{aspect-ratio:1;border-radius:5px;background:linear-gradient(180deg,#221b14,#120e0a);border:1px solid #4a3c2c;box-shadow:inset 0 0 8px rgba(0,0,0,.8);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;min-width:0}
-.cell svg{width:58%;height:58%}
-.cell .cnt{position:absolute;right:3px;bottom:12px;font-family:var(--f-type);font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
-.cell .cn{font-size:12px;color:var(--dust);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-button.cell:hover{border-color:var(--sodium)}
-.takes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.take{display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 2px;border-radius:5px;border:1px solid var(--line);background:var(--slab2);font-size:12px;position:relative}
-.take svg{width:22px;height:22px}
-.take em{position:absolute;top:1px;right:3px;font-style:normal;font-family:var(--f-type);font-size:12px;color:var(--dust)}
-.take:disabled{opacity:.35}
 .sh-foot{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .swaprow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .eqico{width:30px;height:30px;border-radius:4px;border:1px solid var(--rc);background:#15110d;display:inline-flex}
 .eqico svg{width:100%;height:100%}
-@media (max-width:860px){.sh-tabs{display:flex}.sh-body{grid-template-columns:minmax(0,1fr);overflow:auto}.sh-body section{display:none}.sh-body[data-tab="doll"] .sh-doll,.sh-body[data-tab="stat"] .sh-stat,.sh-body[data-tab="bag"] .sh-bag{display:flex}.modal.sheet{max-height:calc(100vh - 24px)}}
+@media (max-width:860px){.sh-tabs{display:flex}.sh-body{grid-template-columns:minmax(0,1fr);overflow:auto}.sh-body section{display:none}.sh-body[data-tab="doll"] .sh-doll,.sh-body[data-tab="stat"] .sh-stat{display:flex}.modal.sheet{max-height:calc(100vh - 24px)}}
 /* base layout v2 */
 @media (max-width:900px){.basegrid{grid-template-columns:minmax(0,1fr)}}
 .side{gap:10px}.side .panel{padding:12px}
@@ -456,31 +444,16 @@ button.cell:hover{border-color:var(--sodium)}
 .dexh{display:flex;align-items:center;gap:8px;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
 /* 據點網絡 */
 .netsvg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.netsvg .lnbg{stroke:rgba(0,0,0,.55);stroke-width:7;stroke-linecap:round}
-.netsvg .ln{stroke:var(--sodium);stroke-width:3;stroke-dasharray:9 7;stroke-linecap:round;animation:lnflow 1.2s linear infinite;opacity:.85}
-.netsvg .ln.safe{stroke:var(--calm)}
-.netsvg .ln.sql{stroke:#e0503b;stroke-dasharray:2 7;stroke-width:3.5;opacity:.9}
-.netsvg .ln.tmp{stroke:var(--sodium2);stroke-dasharray:4 4;animation:none}
-@keyframes lnflow{to{stroke-dashoffset:-32}}
-.netx{position:absolute;inset:0;pointer-events:none;z-index:1}
-.netx .lnx{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#2a2219;border:1px solid var(--sodium);color:var(--sodium2);font-size:12px;line-height:18px;padding:0;cursor:pointer;opacity:.75}
-.netx .lnx:hover{opacity:1;background:var(--blood);color:#fff}
-.lnkb{border:1px solid var(--line2);background:#1d1813;color:var(--sodium2);border-radius:4px;font-size:12px;line-height:1;padding:3px 5px;cursor:crosshair;touch-action:none}
-.lnkb.on,.lnkb:hover{background:var(--sodium);color:#1b1612}
 .capb{border:1px solid var(--line2);background:#1d1813;color:var(--bone);border-radius:10px;font-size:12px;padding:1px 7px;cursor:pointer;display:inline-flex;gap:4px;align-items:center;max-width:170px;overflow:hidden;white-space:nowrap}
 .capb em{font-style:normal;color:var(--sodium2);font-size:12px}
 .capb.none{border-style:dashed;color:var(--sodium2)}
 .mn-c{display:flex;gap:4px;flex-wrap:wrap}.mn-c .chip{font-size:12px;padding:0 6px}
-.mn-links{display:none;font-size:12px}
-.city.linking .mnode[data-key]{cursor:crosshair;outline:2px dashed var(--sodium2);outline-offset:2px}
-.mnode.linksrc{outline:2px solid var(--sodium)!important}
 .sqsel{font-size:12px;padding:2px 4px;background:#1d1813;color:var(--bone);border:1px solid var(--line2);border-radius:4px;max-width:220px}
 .ctok{position:relative}
 .ctok .crown{position:absolute;top:-7px;left:50%;transform:translateX(-50%);color:#f2c552;font-size:12px;font-style:normal;text-shadow:0 0 3px #000,0 0 3px #000;z-index:1}
 .chip.bad{border-color:var(--blood);color:#ff9a8a}
 .chip.fit{border-color:var(--calm)}
 .bpick{background:none;border:0;padding:0;cursor:pointer}.bpick.off{opacity:.3}
-@media (max-width:760px){.mn-links{display:block}.lnkb{cursor:pointer}}
 .chip.pk{background:var(--sodium);color:#1b1612;border-color:var(--sodium)}
 .bulkbar{display:grid;grid-template-columns:2fr 2fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--sodium);border-radius:8px;overflow:hidden}
 .bulkbar>div{background:#1d1813;padding:8px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
@@ -507,10 +480,10 @@ button.cell:hover{border-color:var(--sodium)}
 .crewside{position:relative;padding:0;min-height:0}
 .reservep{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow:auto;padding:8px 10px}.reservep h3{margin:0}
 .ls-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ls-h h3{margin:0;font-family:var(--f-disp);font-size:20px}
-.ls .mn-links{display:block}.ls .mn-t{gap:4px 6px}
+.ls .mn-t{gap:4px 6px}
 .ls-drop{border:2px dashed var(--sodium2);border-radius:8px;padding:18px 10px;text-align:center;color:var(--sodium2);display:flex;flex-direction:column;gap:2px}.ls-drop small{color:var(--dust);font-size:12px}
 .crewside .ls.drop{outline:2px dashed var(--sodium2);outline-offset:-4px}.crewside .ls.hover{background:rgba(242,197,82,.06)}
-.mnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.mnode{padding:0;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mk-i{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:#2a231b;border:2px solid var(--line2);color:var(--bone);box-shadow:0 3px 10px rgba(0,0,0,.6);font-family:var(--f-disp)}
 .mk-n{font-size:12px;white-space:nowrap;background:rgba(14,11,8,.85);padding:0 5px;border-radius:4px;color:var(--bone);line-height:1.5}
 .mk-b{position:absolute;right:-9px;top:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--sodium);color:#1b1612;font:700 12px/17px var(--f-body);text-align:center;padding:0 3px;font-style:normal}
@@ -527,7 +500,6 @@ button.cell:hover{border-color:var(--sodium)}
 .mnode.drop .mk-i{outline:2px dashed var(--sodium2);outline-offset:3px}.mnode.hover .mk-i{box-shadow:0 0 0 3px var(--sodium),0 0 18px var(--sodium)}
 .mklegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dust)}.mklegend span{display:inline-flex;align-items:center;gap:4px}
 .lg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-style:normal;font-size:12px;border:1px solid var(--line2);background:#2a231b}.lg.main{color:var(--sodium2);border-color:var(--sodium)}.lg.op{color:var(--calm);border-color:var(--calm)}.lg.sq{color:#ff7a5a;border-color:#b8402f}.lg.cand{color:var(--sodium2);border-style:dashed;border-color:var(--sodium2)}.lg.fog{opacity:.6;border-style:dotted}
-.mnode.moving{z-index:10}
 @media (max-width:760px){.crewgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.crewgrid>*{grid-column:1!important;grid-row:auto!important}.reszr{display:none}.citywrap .city{height:420px;flex:none}.mk-n{font-size:12px;padding:0 3px}.mk-i{width:24px;height:24px;font-size:12px}.mnode.main .mk-i{width:32px;height:32px;font-size:16px}.mnode.op .mk-i,.mnode.sq .mk-i{width:28px;height:28px;font-size:14px}.mnode.main .mk-n{font-size:12px}.crewside .sidein{position:static}.reservep{max-height:none}.cw-tip{display:none}}
 /* 據點頁 v4：第一行 章節｜搜括維修｜今晚；平面圖用頭像，桌面版高度定死唔使捲 */
 .toprow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}
@@ -600,7 +572,7 @@ body:has(.ov) #toasts{bottom:auto;top:12px}
 .fcmini .fcl{letter-spacing:0;white-space:nowrap}.fcmini b{font-weight:700}
 .tok,.planwrap .tok{width:58px}.tok .th{width:40px;height:40px}.tok small,.planwrap .tok small{font-size:12px;max-width:58px;margin-top:2px}.tok i{right:2px}
 .plan.many .tok{width:52px}.plan.many .tok .th{width:30px;height:30px}.plan.many .tok small{max-width:52px}
-.z-scav{background:#1c1a18}.bagt{color:var(--bone)!important}
+.z-scav{background:#1c1a18}
 .z-guard{border-image:none;border-top:1px solid var(--line)}
 .todos{display:flex;flex-direction:column;gap:6px}
 .todo{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:8px;border-radius:6px;background:var(--slab2);border:1px solid transparent;color:var(--bone);min-height:48px}
@@ -609,10 +581,10 @@ body:has(.ov) #toasts{bottom:auto;top:12px}
 .todo.b .chead{box-shadow:0 0 0 2px var(--blood)}
 .todo b{display:block;font-size:14px;font-weight:700}.todo small{color:var(--dust);font-size:12px}
 /* 地圖 */
+.netsvg .sql{stroke:var(--blood);stroke-dasharray:2 7;stroke-width:3.5;stroke-linecap:round}
 .mnode.cand .mk-i{border-color:var(--dust);color:var(--bone)}.lg.cand{border-color:var(--dust);color:var(--bone)}
 .mnode.mk:focus-visible{outline:none}.mnode.mk:focus-visible .mk-i{outline:2px solid var(--sodium);outline-offset:2px}
 .mk-b{background:var(--bone)}.ctok{width:54px}.ctok small{max-width:54px}.capb em{color:var(--dust)}.capb.none{color:var(--bone)}
-.lnx{min-width:24px;min-height:24px}
 .reservep{max-height:160px}
 /* 報告 */
 .modal.report{width:min(980px,100%);height:min(640px,calc(100vh - 48px));max-height:none}
@@ -1113,7 +1085,7 @@ function forecast(g){
   let horde=hordeBase(g)*(1-red)*(by.patrol.length?1:1.1);
   {const rd=raidTonight(g);if(rd)horde+=rd.add}
   let ammo=g.res.ammo,gp=0;
-  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if((u.bag&&u.bag.mag>0)||ammo>0){if(!(u.bag&&u.bag.mag>0))ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
+  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
   const def=(g.fort*.4+gp+(BS(g).def||0)+teamFx(g,'def','sum')+act(g).filter(u=>!u.crit).reduce((s,u)=>s+stat(u,'str')*.15,0))*(1+teamAdd('defPct')+(typeof capFx==='function'?capFx('base','def'):0));
   const A=act(g);
   const eat=A.reduce((s,u)=>s+fxOf(u).eat*(u.mut?1.5:1),0);
@@ -1139,10 +1111,9 @@ function addUnit(g,id){
   return{type:'new',u};
 }
 function bestJob(u){let b='rest',v=0;JK.forEach(j=>{if(j==='rest')return;const a=apt(u,j)*(fxOf(u).job[j]||1);if(a>v){v=a;b=j}});return b}
-function hurt(u,d){if(setFx(u,'noHurt'))return 0;d=Math.round(d*fxOf(u).tough);u.hp-=d;u.inj=1;if(u.hp<maxHp(u)*.25&&u.hp>0)u.crit=1;if(u.bag&&u.bag.bandage>0&&!u.crit){u.bag.bandage--;u.inj=0}return d}
+function hurt(u,d){if(setFx(u,'noHurt'))return 0;d=Math.round(d*fxOf(u).tough);u.hp-=d;u.inj=1;if(u.hp<maxHp(u)*.25&&u.hp>0)u.crit=1;return d}
 function infect(u,src){
   if(u.mut)return `${nm(u)} 被咬咗……佢已經係變種人，病毒對佢冇用。`;
-  if(u.bag&&u.bag.serumv>0&&!u.inf){u.bag.serumv--;return `${nm(u)} 被咬！佢即刻打咗背包入面嘅血清，冇事。`}
   if(fxOf(u).immune)return `${nm(u)} 被咬咗一啖……但傷口好快就埋口，佢對病毒免疫。`;
   if(u.inf>0)return '';
   u.inf=3;G.queue.push({id:'bitten',c:{u:u.id,src}});
@@ -1278,9 +1249,9 @@ function endDay(){
   else{L(`${by.cook.map(nm).join('、')} 煮咗晚飯（慳咗 ${Math.round(35*fc.ratio)}% 食物）${fc.ratio>=.6?'，大家食得開心，意志 +3':''}`,'g');if(fc.ratio>=.6)allSan(3);if(fc.sC){allSan(3);L('【盛宴】今晚嘅飯餸好似太平年代咁，意志再 +3','g')}}
   A.forEach(u=>u.hungry=0);
   if(g.res.food>=need)g.res.food-=need;
-  else{const short=need-g.res.food;g.res.food=0;const n=Math.min(A.length,Math.ceil(short));const v=[...A].sort(()=>R()-.5).slice(0,n);const bv=v.filter(u=>u.bag&&u.bag.can>0);bv.forEach(u=>u.bag.can--);const hv=v.filter(u=>!bv.includes(u));hv.forEach(u=>{u.hungry=1;u.hp-=8;sanD(u,-8)});if(bv.length)L(`${bv.map(nm).join('、')} 食咗背包入面嘅罐頭`);if(hv.length)L(`食物唔夠！${hv.map(nm).join('、')} 餓肚（-8 HP，意志 -8）`,'b')}
+  else{const short=need-g.res.food;g.res.food=0;const n=Math.min(A.length,Math.ceil(short));const v=[...A].sort(()=>R()-.5).slice(0,n);v.forEach(u=>{u.hungry=1;u.hp-=8;sanD(u,-8)});L(`食物唔夠！${v.map(nm).join('、')} 餓肚（-8 HP，意志 -8）`,'b')}
   if(g.res.water>=wneed)g.res.water-=wneed;
-  else{const short=wneed-g.res.water;g.res.water=0;const v=[...A].sort(()=>R()-.5).slice(0,short);v.forEach(u=>{if(u.bag&&u.bag.bottle>0){u.bag.bottle--;return}u.hp-=10;u.sta=Math.max(0,u.sta-15);sanD(u,-5);if(!fxOf(u).noSick&&R()<.3)u.sick=1});L(`食水唔夠！${v.map(nm).join('、')} 口渴（有水樽嘅人飲咗自己嗰支）`,'b')}
+  else{const short=wneed-g.res.water;g.res.water=0;const v=[...A].sort(()=>R()-.5).slice(0,short);v.forEach(u=>{u.hp-=10;u.sta=Math.max(0,u.sta-15);sanD(u,-5);if(!fxOf(u).noSick&&R()<.3)u.sick=1});L(`食水唔夠！${v.map(nm).join('、')} 口渴（-10 HP，體力 -15）`,'b')}
   if(!teamFx(g,'noRats','any')&&R()<.1&&g.res.food>5){const n=ri(2,4);g.res.food-=n;L(`老鼠偷咗 ${n} 份食物`,'b')}
   const opDef=simOutposts(g,H,L);
   // 夜晚
@@ -1292,7 +1263,7 @@ function endDay(){
   {const thc=by.guard.reduce((s,u)=>Math.max(s,(fxOf(u).thunder||0)+(setFx(u,'thunder')||0)),0);if(thc&&R()<thc){horde=Math.round(horde*.65);L('⚡ 雷霆劈落屍群，燒焦咗一大片！（屍潮 -35%）','g')}}
   {const gw=teamAdd('ghostwed');if(gw&&R()<gw){horde=Math.round(horde*.65);L('紅蓋頭下傳出笑聲，屍群開始自相殘殺（屍潮 -35%）','g')}}
   let ammo=g.res.ammo,gp=0;
-  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(u.bag&&u.bag.mag>0){u.bag.mag--;e*=1.5}else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
+  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
   const used=g.res.ammo-ammo;g.res.ammo=ammo;
   const def=Math.round((g.fort*.4+gp+(BS(g).def||0)+teamFx(g,'def','sum')+A.filter(u=>!u.crit).reduce((s,u)=>s+stat(u,'str')*.15,0))*(1+teamAdd('defPct')+(typeof capFx==='function'?capFx('base','def'):0))+opDef);
   const night={horde,def,raid,used};
@@ -1342,7 +1313,7 @@ function endDay(){
     if(u.inf)sanD(u,-4);
     if(calm)u.san=Math.max(u.san,1);
   });
-  bagDaily(g,A,L);
+  cultDaily(g,A,L);
   // 感染倒數
   [...A].forEach(u=>{
     if(!u.inf)return;u.inf--;
@@ -1793,7 +1764,7 @@ ${nm(u)} 抽搐咗成晚，皮膚變成灰綠色，血管發紫。但天光嗰�
   {l:'趕佢走',fx:c=>{const u=uOf(c.u);leaveUnit(u,'變成變種人之後被趕走。');allSan(-6);return `${nm(u)} 望住你哋關門，冇講一句說話。\n全隊意志 -6`}}]};
 /* ================= 存檔 ================= */
 function fresh(){
-  G={v:1,day:1,ch:1,res:{food:24,water:24,med:6,parts:14,ammo:12,bat:1000,core:0,serum:0},fort:55,fac:{wall:1,beds:0,kitchen:0,clinic:0,rain:1,garden:0,radio:0},base:'store',clear:{},chDay:{1:1},dun:{},gpity:0,inv:{bat:1,cleaver:1,armguard:1},stash:{pill:0,manual:0},proj:'fort',prog:{},loc:'market',dep:{},units:[],dex:{},gone:{},log:[],flags:{},pulls:0,pity:0,queue:[],warn:1,research:0,kills:0,obj:{},over:null};
+  G={v:1,day:1,ch:1,res:{food:24,water:24,med:6,parts:14,ammo:12,bat:1000,core:0,serum:0},fort:55,fac:{wall:1,beds:0,kitchen:0,clinic:0,rain:1,garden:0,radio:0},base:'store',clear:{},chDay:{1:1},dun:{},gpity:0,inv:{bat:1,cleaver:1,armguard:1},stash:{pill:0},proj:'fort',prog:{},loc:'market',dep:{},units:[],dex:{},gone:{},log:[],flags:{},pulls:0,pity:0,queue:[],warn:1,research:0,kills:0,obj:{},over:null};
   ['c_chan','c_keung','c_cheung'].forEach(id=>addUnit(G,id));
   G.units.forEach(u=>u.job=bestJob(u));
   G.queue.push({id:'s_intro'});
@@ -1890,17 +1861,6 @@ function renderHead(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(MORE[VIEW]?'more':VIEW)));
 }
 /* ---------- 據點 ---------- */
-function uRow(u){
-  const c=CH[u.id];
-  return `<div class="urow ${u.iso?'off':''}">
-    <button data-open="${u.id}" aria-label="睇${esc(c.n)}資料">${av(u.id)}</button>
-    <div style="min-width:0">
-      <div class="who"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<span class="muted" style="font-size:12px">${esc(c.o)} · ${esc(c.job)}</span><div class="chips">${statusChips(u)}</div></div>
-      <div class="bars">${bar('HP',u.hp,maxHp(u),u.hp<maxHp(u)*.35?'var(--blood)':'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-    </div>
-    <div class="jobs">${JK.map(j=>{const a=apt(u,j),ok=canWork(u,j);const g=j==='rest'?'':grade(a*(fxOf(u).job[j]||1));return `<button class="jb" data-u="${u.id}" data-j="${j}" aria-pressed="${u.job===j}" ${ok?'':'disabled'} title="${esc(JOBS[j].d)}${g==='S'?' · S 級能力【'+SPERK[j].n+'】'+SPERK[j].d:''}">${JOBS[j].n}<em class="g${g}">${j==='rest'?'—':g==='S'?'S★':g}</em></button>`}).join('')}</div>
-  </div>`;
-}
 /* ---------- 結算 ---------- */
 function doEnd(){
   const A=act(G);if(!A.length){toast('據點冇人');return}
@@ -2046,23 +2006,6 @@ function openMove(){
   });
 }
 
-function peek(u){
-  const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest';
-  return `<div class="peek">
-    <div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap">
-      ${av(u.id)}
-      <div style="min-width:0;flex:1">
-        <div class="who row" style="gap:6px"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<span class="muted" style="font-size:12px">${esc(c.job)} · 而家：${JOBS[j].n}${isS(u,j)?`【${SPERK[j].n}】`:''}</span></div>
-        <div class="chips" style="margin:3px 0">${statusChips(u)||'<span class="chip good">狀態正常</span>'}</div>
-        <div class="bars">${bar('HP',u.hp,maxHp(u),u.hp<maxHp(u)*.35?'var(--blood)':'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-      </div>
-      <button class="btn sm" id="pkmore">詳細</button>
-    </div>
-    <div class="pkst">${ST.map(k=>`<div><span>${STN[k]}</span><b>${stat(u,k)}</b></div>`).join('')}</div>
-    <div class="pkst">${JK.filter(x=>x!=='rest').map(x=>{const g=canWork({...u,crit:0,iso:0},x)?grade(apt(u,x)*(fxOf(u).job[x]||1)):'—';return `<div><span>${JOBS[x].n}</span><b class="g${g}">${g}</b></div>`}).join('')}</div>
-    <div class="muted" style="font-size:12px">專長【${esc(c.sk.n)}】${esc(c.sk.d)} · 撳區域派佢去，或者再撳頭像取消。</div>
-  </div>`;
-}
 /* ================= 人物繪圖 ================= */
 /* 髮型,髮色(或帽色),衫色,膚色,配件 */
 const SKIN={L:'#f2d3b6',T:'#e2b98f',M:'#c48d63',D:'#7a4b2f',P:'#f1e6df',F:'#efcb98',K:'#f2b8c6'};
@@ -2844,7 +2787,7 @@ function todoList(){
   const on=j=>A.some(u=>u.job===j&&canWork(u,j)),miss=[['guard','保安'],['cook','煮飯'],['patrol','巡邏'],['repair','維修']].filter(([j])=>!on(j)).map(x=>x[1]);
   if(miss.length)add('w',`冇人${miss.join('、')}`,'撳「自動安排」或者自己派人');
   Object.keys(G.outposts||{}).forEach(k=>{
-    const o=G.outposts[k],h=opMembers(G,k).filter(u=>!isAnimal(u)).length,n=opNeed(k),w=[h<n?`人手 ${h}/${n}`:'',o.loy<35?`忠誠得返 ${o.loy}`:'',hops(G,k).base===undefined?'冇補給線':''].filter(Boolean);
+    const o=G.outposts[k],h=opMembers(G,k).filter(u=>!isAnimal(u)).length,n=opNeed(k),w=[h<n?`人手 ${h}/${n}`:'',o.loy<35?`忠誠得返 ${o.loy}`:''].filter(Boolean);
     if(w.length)add(h<n?'b':'w',`${BASES[k].n}分部有問題`,w.join('、'),map(k));
   });
   Object.entries(G.idle||{}).filter(([k,d])=>IDLE_LOST-d<=2&&opCands(G).includes(k)).forEach(([k,d])=>add('w',`${BASES[k].n}就快失守`,`再冇人駐守，${IDLE_LOST-d} 日後會被佔據`,map(k)));
@@ -2967,37 +2910,7 @@ Object.assign(EV,{
   if(G.outposts&&G.outposts[id]){opMembers(G,id).forEach(u=>{u.op=null});delete G.outposts[id]}
   return _rel(id)}}
 /* ---------- 介面 ---------- */
-function opCard(id){
-  const o=G.outposts[id],b=BASES[id],M=opMembers(G,id);
-  return `<div class="opcard"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</span></div>
-    <div class="row" style="gap:6px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
-    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${M.map(u=>tag(u)).join('')||'<span class="muted" style="font-size:12px">冇人駐守</span>'}</div>
-    <div style="font-size:12px" class="muted">昨日：${esc(o.last||'未有紀錄')}</div>
-    <div class="row"><button class="btn sm" data-opadd="${id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds||!reserveFree(G).length?'disabled':''}>派後備過去</button><button class="btn sm" data-opclose="${id}">撤銷分部</button></div></div>`;
-}
-function openOpNew(){
-  const cand=opCands(G);
-  modal(`<div class="modal dismiss"><div class="eyebrow">設立分部</div><p class="muted" style="margin:0">揀一個地點。分部會自己分工搜括、守夜，每日將剩餘物資運返主據點。食唔飽或者冇人理，忠誠會跌，太低有機會叛變。</p>
-    <div class="stack" style="gap:6px">${cand.map(k=>{const b=BASES[k];return `<button class="eqpick" data-k="${k}"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${b.beds} 人 · 圍牆 ${b.wall}</span></div><div style="font-size:12px">${esc(b.pd)}</div></button>`}).join('')}</div>
-    <div class="row"><button class="btn pri sm" id="cx" style="margin-left:auto">取消</button></div></div>`,()=>{
-    $('#cx').onclick=closeOv;
-    document.querySelectorAll('.eqpick').forEach(b=>b.onclick=()=>{G.outposts=G.outposts||{};G.outposts[b.dataset.k]={loy:70,last:''};if(typeof addLine==='function')addLine('base',b.dataset.k);save();closeOv();openOpAdd(b.dataset.k)});
-  });
-}
-function openOpAdd(id){
-  const b=BASES[id];
-  const draw=()=>{const M=opMembers(G,id),Rs=reserveFree(G);
-    modal(`<div class="modal dismiss"><div class="eyebrow">${esc(b.n)}分部 · ${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</div><p class="muted" style="margin:0">撳後備人員派佢過去；撳分部入面嘅人召返後備。</p>
-      <div class="lbl">分部入面</div><div class="chips">${M.map(u=>`<button class="chip opm" data-back="${u.id}"><span class="rn ${CH[u.id].g}">${esc(nm(u))}</span> ✕</button>`).join('')||'<span class="muted">冇人</span>'}</div>
-      <div class="lbl">後備名單</div><div class="stack" style="gap:4px">${Rs.map(u=>{const best=OPJOB.reduce((a,j)=>apt(u,j)>apt(u,a)?j:a,'scav');return `<button class="eqpick" data-send="${u.id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds?'disabled':''}><div class="row" style="justify-content:space-between"><b class="rn ${CH[u.id].g}">${esc(nm(u))}</b><span class="muted" style="font-size:12px">${esc(CH[u.id].job)} · 擅長${JOBS[best].n}</span></div></button>`}).join('')||'<span class="muted">冇後備人員</span>'}</div>
-      <div class="row"><button class="btn pri sm" id="cx" style="margin-left:auto">完成</button></div></div>`,()=>{
-      $('#cx').onclick=closeOv;
-      document.querySelectorAll('[data-send]').forEach(x=>x.onclick=()=>{const u=uOf(x.dataset.send);u.op=id;u.job='rest';save();draw()});
-      document.querySelectorAll('[data-back]').forEach(x=>x.onclick=()=>{const u=uOf(x.dataset.back);u.op=null;save();draw()});
-    })};
-  draw();
-}
-/* ================= 角色面板（Diablo 式）、個人背包、綁定裝備、槍械精通 ================= */
+/* ================= 角色面板（Diablo 式）、修仙、綁定裝備、槍械精通 ================= */
 /* ---------- 槍械精通 ---------- */
 const GUNNERS=['u_shen','s_hawk','r_dale','c_david','c_frank'];
 ['pistol','rifle','assault','shotgun'].forEach(k=>ITEMS[k].gun=1);
@@ -3023,56 +2936,33 @@ const BOUND={
 };
 Object.keys(BOUND).forEach(id=>{for(const sl in BOUND[id]){const k=`b_${id}_${sl}`;ITEMS[k]={...BOUND[id][sl],slot:sl,bind:id,aff:[id],d:`${CH[id].n}專屬，唔會離身`}}});
 const isBound=k=>!!(k&&ITEMS[k]&&ITEMS[k].bind);
-/* ---------- 個人背包 ---------- */
-const BITEMS={
- can:{n:'罐頭',src:'food',per:1,d:'據點冇食物時自動食'},
- bottle:{n:'水樽',src:'water',per:1,d:'冇水時自動飲'},
- bandage:{n:'繃帶',src:'med',per:1,d:'受傷時即場包紮（清除受傷）'},
- mag:{n:'彈匣',src:'ammo',per:3,d:'守夜時用自己彈藥，唔使用倉庫'},
- serumv:{n:'血清',src:'serum',per:1,d:'被咬時自動注射'},
- core:{n:'晶核',src:'core',per:1,d:'隨身攜帶'},
- pill:{n:'仙丹',src:'stash',per:1,d:'HP 低過七成或者意志低過一半時自動服：HP +25、意志 +15'},
- manual:{n:'功法秘笈',src:'stash',per:1,d:'修仙者修煉：修為 +1 層（全能力 +1，最多 3 層）'}
-};
+/* ---------- 修仙者：入隊自帶功法（修為 +1）同仙丹；仙丹放倉庫，邊個有需要就自動服 ---------- */
 const MANUALS={u_chenmo:'《吞天魔功》殘卷',u_liu:'《冰心訣》',r_su:'《御劍術》',r_linfan:'《苟道長生訣》'};
 const isCult=u=>CH[u.id].fa.includes('仙');
-function bagCap(u){
-  if(isAnimal(u))return 0;if(isCult(u))return Infinity;
-  let c=3+Math.floor(statB(u,'str')/5);const t=u.eq&&u.eq.tool&&ITEMS[u.eq.tool];
-  if(t&&(t.k==='pack'||t.k==='cloud'))c+=4;return c;
-}
-const bagN=u=>Object.values(u.bag||{}).reduce((a,b)=>a+b,0);
-function stashOf(k){const b=BITEMS[k];return b.src==='stash'?(G.stash[k]||0):Math.floor((G.res[b.src]||0)/b.per)}
-function bagTake(u,k){
-  const b=BITEMS[k];u.bag=u.bag||{};if(bagN(u)>=bagCap(u)||stashOf(k)<1)return false;
-  if(b.src==='stash')G.stash[k]--;else G.res[b.src]-=b.per;
-  u.bag[k]=(u.bag[k]||0)+1;return true;
-}
-function bagPut(u,k){
-  if(!u.bag||!u.bag[k])return;const b=BITEMS[k];u.bag[k]--;if(!u.bag[k])delete u.bag[k];
-  if(b.src==='stash')G.stash[k]=(G.stash[k]||0)+1;else G.res[b.src]+=b.per;
-}
-function bagEmpty(u){Object.keys(u.bag||{}).forEach(k=>{while(u.bag&&u.bag[k])bagPut(u,k)})}
-function autoPack(u){
-  if(isAnimal(u))return;
-  ['can','bottle','bandage','mag','serumv'].forEach(k=>{while(u.bag&&u.bag[k])bagPut(u,k)});
-  const plan={scav:['can','bottle','bandage','bandage'],patrol:['can','bottle','bandage'],guard:['mag','mag','bandage','can'],repair:['can','bottle'],cook:['can'],medic:['bandage','can'],rest:[]}[u.job]||[];
-  plan.forEach(k=>bagTake(u,k));
-  if((u.job==='scav'||u.job==='patrol')&&G.res.serum>=2)bagTake(u,'serumv');
-}
-function bagDaily(g,A,L){
-  A.forEach(u=>{
-    if(!u.bag)return;
-    if(u.bag.pill>0&&(u.hp<maxHp(u)*.7||u.san<50)){u.bag.pill--;if(!u.bag.pill)delete u.bag.pill;u.hp=Math.min(maxHp(u),u.hp+25);sanD(u,15);L(`${nm(u)} 服咗一粒仙丹（HP +25、意志 +15）`,'g')}
-  });
-  A.filter(u=>isCult(u)&&stat(u,'med')>=12).forEach(u=>{if(g.day%4===0){u.bag=u.bag||{};u.bag.pill=(u.bag.pill||0)+1;L(`${nm(u)} 煉成一粒仙丹`,'g')}});
+function cultDaily(g,A,L){
+  A.filter(u=>u.hp<maxHp(u)*.7||u.san<50).sort((a,b)=>a.hp/maxHp(a)-b.hp/maxHp(b)).slice(0,g.stash.pill).forEach(u=>{
+    g.stash.pill--;u.hp=Math.min(maxHp(u),u.hp+25);sanD(u,15);L(`${nm(u)} 服咗一粒仙丹（HP +25、意志 +15）`,'g')});
+  if(g.day%4===0)A.filter(u=>isCult(u)&&stat(u,'med')>=12).forEach(u=>{g.stash.pill++;L(`${nm(u)} 煉成一粒仙丹`,'g')});
 }
 /* 招募時派綁定裝備同修仙者行裝 */
 function giveKit(g,id){
-  const u=g.units.find(x=>x.id===id);if(!u)return;u.eq=u.eq||{};u.bag=u.bag||{};
+  const u=g.units.find(x=>x.id===id);if(!u)return;u.eq=u.eq||{};
   if(BOUND[id])for(const sl in BOUND[id]){const k=`b_${id}_${sl}`;if(u.eq[sl]===k)continue;if(u.eq[sl])addItem(u.eq[sl]);u.eq[sl]=k}
-  if(isCult(u)&&!u.kit){u.kit=1;u.bag.pill=(u.bag.pill||0)+3;u.bag.manual=(u.bag.manual||0)+1}
-  if(!isCult(u)&&!u.kit){u.kit=1}
+  if(u.kit)return;u.kit=1;
+  if(isCult(u)){g.stash.pill+=3;u.cult=1;addLog(`${nm(u)} 修煉${MANUALS[id]||'功法'}，修為第 1 層，全能力 +1。`)}
+}
+/* 舊存檔：個人背包嘅物品放返倉庫，秘笈當修煉咗 */
+function unpackBags(g){
+  const to={can:['food',1],bottle:['water',1],bandage:['med',1],mag:['ammo',3],serumv:['serum',1],core:['core',1]};
+  g.stash={pill:(g.stash&&g.stash.pill)||0,manual:(g.stash&&g.stash.manual)||0};
+  g.units.forEach(u=>{
+    const b=u.bag;if(!b)return;delete u.bag;
+    for(const k in to)if(b[k]>0)g.res[to[k][0]]+=b[k]*to[k][1];
+    g.stash.pill+=b.pill||0;
+    if(b.manual>0){if(isCult(u))u.cult=Math.min(3,(u.cult||0)+b.manual);else g.stash.manual+=b.manual}
+  });
+  g.units.filter(u=>isCult(u)).forEach(u=>{while(g.stash.manual>0&&(u.cult||0)<3){g.stash.manual--;u.cult=(u.cult||0)+1}});
+  delete g.stash.manual;
 }
 {const _or=onRecruit;onRecruit=function(g,id){_or(g,id);giveKit(g,id)}}
 /* ---------- 覆寫裝備規則 ---------- */
@@ -3087,8 +2977,6 @@ function equip(u,slot,id){
 }
 function unequipAll(u){if(!u.eq)return;for(const sl in u.eq)if(u.eq[sl]&&!isBound(u.eq[sl])){addItem(u.eq[sl]);u.eq[sl]=null}}
 {const _es=eqScore;eqScore=function(u,it,j){if(it.gun&&!canGun(u))return -99;if(it.bind)return -99;return _es(u,it,j)}}
-{const _kill=killUnit;killUnit=function(u,why){bagEmpty(u);return _kill(u,why)}}
-{const _leave=leaveUnit;leaveUnit=function(u,why){bagEmpty(u);return _leave(u,why)}}
 
 /* ---------- 圖示 ---------- */
 const RCOL={UR:'#ffb8f5',SSR:'#f2c552',SR:'#b993ff',R:'#7eaaf0',C:'#a59e93'};
@@ -3118,15 +3006,6 @@ function itemIcon(k,c){
     case 'book':return S(`<rect x="7" y="4" width="18" height="24" rx="1.5" fill="#b8962a"/><rect x="10" y="8" width="12" height="2" fill="#5a3a06"/><rect x="10" y="12" width="12" height="2" fill="#5a3a06"/>`);
     case 'fan':return S(`<path d="M16 28 L4 8 Q16 0 28 8Z" fill="#f4f2ea" stroke="#bbb"/>`);
     case 'apron':return S(`<path d="M9 6 L23 6 L25 28 L7 28Z" fill="#f2efe6"/>`);
-    /* 背包消耗品 */
-    case 'can':return S(`<rect x="8" y="6" width="16" height="22" rx="3" fill="#a8adb4"/><rect x="8" y="12" width="16" height="10" fill="#c6352b"/>`);
-    case 'bottle':return S(`<rect x="12" y="3" width="8" height="5" fill="#2a6ab0"/><rect x="9" y="8" width="14" height="21" rx="4" fill="#86afcf" opacity=".85"/>`);
-    case 'bandage':return S(`<rect x="5" y="11" width="22" height="10" rx="5" fill="#f2ead8" transform="rotate(-30 16 16)"/><circle cx="16" cy="16" r="2" fill="#d33"/>`);
-    case 'mag':return S(`<rect x="11" y="4" width="10" height="24" rx="2" fill="#3a3a3a"/><rect x="13" y="6" width="6" height="3" fill="#c9b458"/>`);
-    case 'serumv':return S(`<rect x="8" y="13" width="16" height="6" rx="1" fill="#a6c94e"/><line x1="24" y1="16" x2="30" y2="16" stroke="#ccc" stroke-width="1.5"/><rect x="3" y="12" width="5" height="8" fill="#888"/>`);
-    case 'core':return S(`<path d="M16 3 L26 13 L16 29 L6 13Z" fill="#b993ff"/><path d="M16 3 L20 13 L16 29 L12 13Z" fill="#d8c4ff"/>`);
-    case 'pill':return S(`<circle cx="16" cy="16" r="9" fill="#e8b23a"/><circle cx="13" cy="13" r="3" fill="#fff3c4"/>`);
-    case 'manual':return S(`<rect x="7" y="4" width="18" height="24" rx="1.5" fill="#2a3a6a"/><rect x="13" y="7" width="6" height="18" fill="#f2ead8"/>`);
   }
   return S(`<rect x="8" y="8" width="16" height="16" rx="3" fill="${c}"/>`);
 }
@@ -3142,13 +3021,10 @@ function slotHTML(u,sl){
     ${it?`<span class="slname">${esc(it.n)}</span>`:''}${isBound(k)?'<span class="lock">綁定</span>':''}</button>`;
 }
 function openUnit(id){
-  const u=uOf(id);if(!u)return;const c=CH[id];u.bag=u.bag||{};
+  const u=uOf(id);if(!u)return;const c=CH[id];
   const coreCost=Math.ceil((2+u.star)*(fxOf(u).coreHalf?.5:1));let armed=false;const es=eqS(u),j=canWork(u,u.job)?u.job:'rest';
-  const cap=bagCap(u),n=bagN(u),inf=cap===Infinity;
   const S=Object.values(SETS).find(x=>x.owner===id);
   const H=!u.act&&!isAnimal(u)?act(G).filter(x=>!isAnimal(x)&&!x.inf&&!x.iso):[];
-  const cells=[];Object.keys(BITEMS).forEach(k=>{if(u.bag[k])cells.push(k)});
-  const nCells=inf?Math.max(8,cells.length+4):Math.max(cap,0);
   modal(`<div class="modal dismiss sheet">
     <div class="sh-head">
       <div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="rk ${c.g}">${c.g}</span><h2 class="rn ${c.g}">${esc(c.n)}</h2>${stars(u.star)}${u.cult?`<span class="chip good">修為第${u.cult}層</span>`:''}</div>
@@ -3156,7 +3032,7 @@ function openUnit(id){
       <div class="chips" style="margin-top:3px">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}${canGun(u)?'<span class="chip warn">槍械精通</span>':''}${statusChips(u)}</div></div>
       <button class="pop-x" id="cx" aria-label="關閉">×</button>
     </div>
-    <div class="sh-tabs" role="tablist">${[['doll','裝備'],['stat','能力'],['bag','背包']].map(([k,l])=>`<button data-sht="${k}" aria-selected="${SHTAB===k}">${l}</button>`).join('')}</div>
+    <div class="sh-tabs" role="tablist">${[['doll','裝備'],['stat','能力']].map(([k,l])=>`<button data-sht="${k}" aria-selected="${SHTAB===k}">${l}</button>`).join('')}</div>
     <div class="sh-body" data-tab="${SHTAB}">
       <section class="sh-doll">
         <div class="doll">
@@ -3176,18 +3052,11 @@ function openUnit(id){
           ${JK.filter(x=>isS(u,x)).map(x=>`<div style="margin-top:3px"><span class="rk UR">S</span> ${JOBS[x].n}【${SPERK[x].n}】<span class="muted">${esc(SPERK[x].d)}</span></div>`).join('')}${typeof CAPSK!=='undefined'&&CAPSK[u.id]?`<div style="margin-top:3px"><span class="rk SSR">♛</span> 隊長技能【${esc(CAPSK[u.id].n)}】<span class="muted">${esc(CAPSK[u.id].d)}</span></div>`:''}</div>
         <p class="bio">${esc(c.bio)}</p>
       </section>
-      <section class="sh-bag">
-        <div class="row" style="justify-content:space-between"><b class="bagt">${inf?'乾坤袋':'背包'}</b><span class="muted type" style="font-size:12px">${isAnimal(u)?'動物冇背包':inf?`${n} / ∞`:`${n} / ${cap}`}</span></div>
-        ${isAnimal(u)?'':`<div class="baggrid">${Array.from({length:nCells},(_,i)=>{const k=cells[i];return k?`<button class="cell" data-put="${k}" title="${esc(BITEMS[k].n+'：'+BITEMS[k].d+'（撳一下放返倉庫）')}">${itemIcon(k)}<span class="cnt">${u.bag[k]}</span><span class="cn">${k==='manual'&&MANUALS[id]?esc(MANUALS[id]):BITEMS[k].n}</span></button>`:'<div class="cell empty"></div>'}).join('')}</div>
-        <div class="lbl" style="margin-top:6px">由倉庫攞（撳一下 +1）</div>
-        <div class="takes">${Object.keys(BITEMS).filter(k=>BITEMS[k].src!=='stash'||stashOf(k)>0).map(k=>`<button class="take" data-take="${k}" ${stashOf(k)<1||n>=cap?'disabled':''} title="${esc(BITEMS[k].d)}">${itemIcon(k)}<span>${BITEMS[k].n}</span><em>${stashOf(k)}</em></button>`).join('')}</div>
-        <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" id="pack">按工作收拾行裝</button>${isCult(u)&&u.bag.manual>0&&(u.cult||0)<3?`<button class="btn sm pri" id="cultv">修煉功法</button>`:''}</div>`}
-      </section>
     </div>
     <div class="sh-foot">
       ${H.length?`<div class="swaprow"><span class="lbl">同據點入面嘅人換位</span>${H.map(x=>`<button class="chip swapc" data-swap="${x.id}"><span class="rn ${CH[x.id].g}">${esc(nm(x))}</span> · ${JOBS[x.job].n}</button>`).join('')}</div>`:''}
       <div class="row">
-        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單']].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
+        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單'],...opCands(G).map(k=>['new:'+k,`設立分部：${BASES[k].n} · ${BASES[k].beds} 床`])].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
         <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
         <button class="btn sm" id="bye">遣散</button>
       </div>
@@ -3196,14 +3065,10 @@ function openUnit(id){
     const re=()=>{save();renderHead();openUnit(id)};
     $('#cx').onclick=closeOv;
     document.querySelectorAll('[data-sht]').forEach(b=>b.onclick=()=>{SHTAB=b.dataset.sht;openUnit(id)});
-    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
+    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,k.startsWith('new:')||['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
     $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);re()};
     $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
     document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{if(isBound(u.eq&&u.eq[b.dataset.eq])){toast(`${ITEMS[u.eq[b.dataset.eq]].n} 係 ${c.n} 嘅專屬裝備，唔會離身`);return}openEquip(id,b.dataset.eq)});
-    document.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{if(!bagTake(u,b.dataset.take))toast('背包滿咗或者倉庫冇貨');re()});
-    document.querySelectorAll('[data-put]').forEach(b=>b.onclick=()=>{bagPut(u,b.dataset.put);re()});
-    const pk=$('#pack');if(pk)pk.onclick=()=>{autoPack(u);toast('已按工作收拾行裝');re()};
-    const cv=$('#cultv');if(cv)cv.onclick=()=>{u.bag.manual--;if(!u.bag.manual)delete u.bag.manual;u.cult=(u.cult||0)+1;u.hp=Math.min(maxHp(u),u.hp+10);addLog(`${c.n} 修煉${MANUALS[id]||'功法'}，修為突破到第 ${u.cult} 層。`);toast(`${c.n} 修為突破到第 ${u.cult} 層，全能力 +1`);re()};
     document.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const o=uOf(b.dataset.swap);const op=u.op||null;const jj=o.job;o.act=false;unequipAll(o);o.op=op;o.job='rest';u.act=true;u.op=null;u.job=canWork(u,jj)?jj:bestJob(u);save();toast(`${nm(u)} 同 ${nm(o)} 換咗位`);closeOv();openUnit(id)});
   });
 }
@@ -3246,17 +3111,18 @@ function locKind(k){
   return BASES[k]?'uncl':'site';
 }
 const loyCol=v=>v<35?'var(--blood)':v<60?'var(--sodium)':'var(--calm)';
-function mkHTML(k,x,y,fx){
+function mkHTML(k){
   const K=locKind(k),key=K==='main'?'base':k,id=K==='main'?G.base:k,l=LOCS.find(z=>z.id===id);
   const name=K==='sq'?'游擊隊':K==='main'?BS(G).n:BASES[id]?BASES[id].n:l?l.n:id;
   let ic='◆',badge=0,warn=false,dz='',sty='',tip=name;
   if(K==='main'){ic='★';badge=act(G).length;dz='base';tip+=' · 主據點'}
   else if(K==='op'){const o=G.outposts[k],M=opMembers(G,k);ic='⚑';badge=M.length;dz='op:'+k;sty=`--lc:${loyCol(o.loy)}`;warn=M.filter(u=>!isAnimal(u)).length<opNeed(k)||M.some(u=>u.inf||u.crit);tip+=` · 分部 · 忠誠 ${o.loy}`}
   else if(K==='sq'){ic='⚔';badge=opMembers(G,'squad').length;dz='squad'}
-  else if(K==='cand'){ic='＋';dz='new:'+k;warn=!!(G.idle||{})[k];tip+=' · 已清場，拖人入嚟設立分部'}
+  else if(K==='cand'){ic='＋';dz='new:'+k;warn=IDLE_LOST-((G.idle||{})[k]||0)<=2;tip+=' · 已清場，拖人入嚟設立分部'}
   else if(K==='uncl'){ic=Math.round(G.clear[k]||0);tip+=` · 未清空（${ic}%）`}
   else if(K==='fog'){ic='？';tip=l?`未探索 · ${G.order?'之後嘅章節':`第${CNUM[l.ch-1]}章`}解鎖`:'未探索'}
-  return `<div role="button" tabindex="0" class="mnode mk ${K} ${SELLOC===key?'on':''}" ${dz?`data-dz="${dz}"`:''} ${K==='main'||K==='op'||K==='sq'?`data-key="${key}"`:''} data-sel="${key}" data-loc="${id}" data-fixed="${fx}" style="left:${x}%;top:${y}%;${sty}" title="${esc(tip)}"><span class="mk-i">${ic}${badge?`<em class="mk-b">${badge}</em>`:''}${warn?'<em class="mk-w">!</em>':''}</span><span class="mk-n">${esc(name)}</span></div>`;
+  const [x,y]=MAPPOS[id]||[50,50];
+  return `<button class="mnode mk ${K} ${SELLOC===key?'on':''}" ${dz?`data-dz="${dz}"`:''} ${K==='main'||K==='op'||K==='sq'?`data-key="${key}"`:''} data-sel="${key}" style="left:${x}%;top:${y}%;${sty}" title="${esc(tip)}"><span class="mk-i">${ic}${badge?`<em class="mk-b">${badge}</em>`:''}${warn?'<em class="mk-w">!</em>':''}</span><span class="mk-n">${esc(name)}</span></button>`;
 }
 // 右邊：揀咗嘅地點嘅詳情同駐守嘅人（成個框都可以放人）
 function locSide(k){
@@ -3267,13 +3133,13 @@ function locSide(k){
   let h='';
   if(K==='main'){
     h=head(BS(G).n,'<span class="chip good">主據點</span>',`<span class="muted type">${beds(G)}/${bedCap(G)} 床</span>`)+`<div class="muted" style="font-size:12px">${esc(BS(G).pd)}</div>
-      <div class="row" style="gap:4px">${capBtn('base')}${linkBtn('base')}</div>${nodeChips('base')}${linksRow('base')}${toks(act(G))}
+      <div class="row" style="gap:4px">${capBtn('base')}</div>${nodeChips('base')}${toks(act(G))}
       <p class="muted" style="margin:0;font-size:12px">拖後備落某人身上係換位</p><button class="btn sm" data-go="base">去據點頁派工作</button>`;
   }else if(K==='op'){
     const o=G.outposts[k],M=opMembers(G,k);
     h=head(b.n,'<span class="chip">分部</span>',`<span class="muted type">${M.filter(u=>!isAnimal(u)).length}/${b.beds} 床</span>`)+`
-      <div class="row" style="gap:4px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:70px"><i style="width:${o.loy}%;background:${loyCol(o.loy)}"></i></span><span class="type">${o.loy}</span>${hops(G,k).base===undefined?'<span class="chip bad" title="冇補給線連返主據點：唔夠嘢冇人接濟，剩嘅物資只會存喺分部">未連主據點</span>':''}</div>
-      <div class="row" style="gap:4px">${capBtn(k)}${linkBtn(k)}</div>${nodeChips(k)}${linksRow(k)}${toks(M)}
+      <div class="row" style="gap:4px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:70px"><i style="width:${o.loy}%;background:${loyCol(o.loy)}"></i></span><span class="type">${o.loy}</span></div>
+      <div class="row" style="gap:4px">${capBtn(k)}</div>${nodeChips(k)}${toks(M)}
       ${o.last?`<div class="mn-l" title="${esc(o.last)}">昨日：${esc(o.last)}</div>`:''}<button class="btn sm" data-opclose="${k}">撤銷分部</button>`;
   }else if(K==='sq'){
     const M=opMembers(G,'squad'),ops=Object.keys(G.outposts);
@@ -3298,19 +3164,16 @@ function locSide(k){
 }
 function rCrew(){
   G.outposts=G.outposts||{};netInit(G);
-  // 舊存檔嘅方塊位置係為大方塊排嘅，改用地圖標記後還原一次
-  if(!G.mapV2){G.mapPos={};G.mapFix={};G.mapV2=1}
   if(SELLOC===G.base)SELLOC='base';
   const Rs=reserveFree(G),nInv=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind&&(G.inv[k]||G.units.some(u=>u.eq&&Object.values(u.eq).includes(k)))).length;
-  G.mapPos=G.mapPos||{};G.mapFix=G.mapFix||{};const pos=k=>G.mapPos[k]||MAPPOS[k]||[50,50];
   const keys=[...new Set([...Object.keys(MAPPOS).filter(k=>k!=='squad'&&(LOCS.some(l=>l.id===k)||BASES[k])),G.base])];
-  const marks=keys.map(k=>{const [x,y]=pos(k);return mkHTML(k,x,y,G.mapFix[k]?'1':'')}).join('')+(()=>{const [x,y]=pos('squad');return mkHTML('squad',x,y,G.mapFix.squad?'1':'')})();
+  const marks=[...keys,'squad'].map(mkHTML).join('');
   $('#main').innerHTML=`
   <div class="crewgrid" style="--sidew:${SIDEW}px">
     <section class="panel citywrap">
-      <div class="row cw-h"><h2>港灣市${tip('撳地點睇詳情，拖人去標記就派佢去。\n拖 ⛓ 去另一個據點拉補給線。\n拖標記可以搬位。')}</h2>
-        <span class="row" style="gap:6px">${Object.keys(G.mapFix).length?'<button class="btn sm" id="maplayout">還原標記位置</button>':''}<button class="btn sm" id="invbtn">裝備背包 ${nInv}</button><button class="btn sm" id="bulkjoin">分配人手</button></span></div>
-      <div class="city"><svg class="netsvg" aria-hidden="true"></svg><div class="netx"></div>${marks}</div>
+      <div class="row cw-h"><h2>港灣市${tip('撳地點睇詳情。\n派人：撳個人揀「調去」，或者直接拖佢去標記。\n分部會自動同主據點互相補給。')}</h2>
+        <span class="row" style="gap:6px"><button class="btn sm" id="invbtn">裝備 ${nInv}</button><button class="btn sm" id="bulkjoin">分配人手</button></span></div>
+      <div class="city"><svg class="netsvg" aria-hidden="true"></svg>${marks}</div>
       <div class="mklegend"><span><i class="lg main">★</i>主據點</span><span><i class="lg op">⚑</i>分部</span><span><i class="lg sq">⚔</i>游擊隊</span><span><i class="lg cand">＋</i>已清場</span><span><i class="lg uncl">%</i>未清空</span><span><i class="lg site">◆</i>搜括點</span><span><i class="lg fog">？</i>未探索</span></div>
     </section>
     <div class="reszr" title="左右拖嚟調整地圖同右邊詳情闊度；雙擊還原"></div>
@@ -3321,12 +3184,8 @@ function rCrew(){
     </section>
   </div>`;
   fitCrew();fitNodes();fitNodes();drawNet();bindNet();  // 第二次排位：第一次推開之後可能撞到第三個標記
-  document.querySelectorAll('.mk').forEach(n=>{
-    n.onpointerdown=e=>nodeDrag(e,n);
-    n.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(LINKFROM){n.click();return}SELLOC=n.dataset.sel;render();const m=document.querySelector(`.mk[data-sel="${SELLOC}"]`);if(m)m.focus()};
-  });
+  document.querySelectorAll('.mk').forEach(n=>n.onclick=()=>{SELLOC=n.dataset.sel;render();$(`.mk[data-sel="${SELLOC}"]`).focus({preventScroll:true})});
   const rz=$('.reszr');if(rz){rz.onpointerdown=resDrag;rz.ondblclick=()=>{SIDEW=300;try{localStorage.removeItem('zomibee_sidew')}catch(e){}render()}}
-  const ml=$('#maplayout');if(ml)ml.onclick=()=>{arrangeMap();save();render();toast('已經將地點放返地圖原本位置')};
   $('#invbtn').onclick=openInv;
   const sh=$('#scavhere');if(sh)sh.onclick=()=>{G.loc=SELLOC;save();go('base');toast(`搜括隊目標改咗去${LOCS.find(l=>l.id===G.loc).n}`)};
   document.querySelectorAll('.crewside [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -3345,7 +3204,7 @@ function fitCrew(){
 function openInv(){
   const used={};G.units.forEach(u=>{if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k&&!isBound(k))(used[k]=used[k]||[]).push(nm(u))}});
   const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind&&(G.inv[k]||used[k]));
-  modal(`<div class="modal dismiss" style="width:min(760px,100%)"><div class="row" style="justify-content:space-between"><div class="eyebrow">裝備背包 · ${keys.length} 款</div><span class="row" style="gap:6px"><button class="btn sm" id="aeq">按工作自動配裝</button><button class="btn pri sm" id="cx">關閉</button></span></div>
+  modal(`<div class="modal dismiss" style="width:min(760px,100%)"><div class="row" style="justify-content:space-between"><div><h2>裝備</h2><p class="muted">${keys.length} 款${G.stash.pill?` · 仙丹 ${G.stash.pill} 粒（受傷或者意志低會自動服）`:''}</p></div><span class="row" style="gap:6px"><button class="btn sm" id="aeq">按工作自動配裝</button><button class="btn pri sm" id="cx">關閉</button></span></div>
     <div class="inv" style="max-height:66vh;overflow:auto">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="chip">${SLOTS[it.slot]}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:12px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.gun?' · 需要槍械精通':''}</div></div>`}).join('')||'<span class="muted">背包空空。</span>'}</div></div>`,()=>{
     $('#cx').onclick=closeOv;
     $('#aeq').onclick=()=>{const n=autoEquip();save();toast(n?`已重新配裝：${n} 人有變動`:'而家已經係最好配搭');closeOv()};
@@ -3382,7 +3241,7 @@ function crewMove(u,dz,onTok){
   if(dz==='squad'){if(u.op==='squad'&&!u.act)return;if(opMembers(G,'squad').length>=SQMAX){toast(`游擊隊最多 ${SQMAX} 人`);return}u.act=false;unequipAll(u);u.op='squad';u.job='rest';toast(`${name} 加入咗游擊隊`);return}
   if(dz==='reserve'){if(!u.act&&!u.op)return;u.act=false;unequipAll(u);u.op=null;u.job='rest';toast(`${name} 去咗後備名單`);return}
   let id=dz.slice(dz.indexOf(':')+1);
-  if(dz.startsWith('new:')){G.outposts[id]={loy:70,last:''};addLine('base',id);addLog(`喺${BASES[id].n}設立分部。`)}
+  if(dz.startsWith('new:')){G.outposts[id]={loy:70,last:''};addLog(`喺${BASES[id].n}設立分部。`)}
   if(u.op===id&&!u.act)return;
   if(!isAnimal(u)&&opMembers(G,id).filter(x=>!isAnimal(x)).length>=BASES[id].beds){toast(`${BASES[id].n}分部住滿咗`);return}
   u.act=false;unequipAll(u);u.op=id;u.job='rest';toast(`${name} 派咗去${BASES[id].n}分部`);
@@ -3426,7 +3285,7 @@ function fitNodes(){
       const a=nodes[i],b=nodes[j];
       const ax=parseFloat(a.style.left),ay=parseFloat(a.style.top),bx=parseFloat(b.style.left),by=parseFloat(b.style.top);
       const ox=(a.offsetWidth+b.offsetWidth)/2+6-Math.abs(ax-bx),oy=(a.offsetHeight+b.offsetHeight)/2+6-Math.abs(ay-by);
-      if(ox>0&&oy>0){moved=true;const fixedB=b.classList.contains('main')||b.dataset.fixed,fixedA=a.classList.contains('main')||a.dataset.fixed;if(fixedA&&fixedB)continue;const mv=fixedB?a:b,st=mv===a?-1:1;
+      if(ox>0&&oy>0){moved=true;const mv=b.classList.contains('main')?a:b,st=mv===a?-1:1;
         const cx=v=>Math.min(Math.max(v,mv.offsetWidth/2+pad),W-mv.offsetWidth/2-pad),cy=v=>Math.min(Math.max(v,mv.offsetHeight/2+pad),H-mv.offsetHeight/2-pad);
         const x0=parseFloat(mv.style.left),y0=parseFloat(mv.style.top);
         const tries=[[cx(x0+(bx>=ax?ox:-ox)*st),y0],[x0,cy(y0+(by>=ay?oy:-oy)*st)],[cx(x0-(bx>=ax?ox:-ox)*st-(bx>=ax?1:-1)*st*(a.offsetWidth+b.offsetWidth)/2),y0],[x0,cy(y0-(by>=ay?oy:-oy)*st-(by>=ay?1:-1)*st*(a.offsetHeight+b.offsetHeight)/2)]];
@@ -3439,25 +3298,12 @@ function fitNodes(){
   // 仲有重疊：幫佢喺地圖搵最近嘅空位
   const box=n=>({x:parseFloat(n.style.left),y:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight});
   const hit=(n,x,y)=>nodes.some(o=>{if(o===n)return false;const b=box(o);return Math.abs(x-b.x)<(n.offsetWidth+b.w)/2+6&&Math.abs(y-b.y)<(n.offsetHeight+b.h)/2+6});
-  nodes.forEach(n=>{if(n.classList.contains('main')||n.dataset.fixed)return;const c=box(n);if(!hit(n,c.x,c.y))return;
+  nodes.forEach(n=>{if(n.classList.contains('main'))return;const c=box(n);if(!hit(n,c.x,c.y))return;
     let best=null,bd=1e9;for(let y=c.h/2+pad;y<=H-c.h/2-pad;y+=12)for(let x=c.w/2+pad;x<=W-c.w/2-pad;x+=12){if(hit(n,x,y))continue;const d=Math.hypot(x-c.x,y-c.y);if(d<bd){bd=d;best=[x,y]}}
     if(best){n.style.left=best[0]+'px';n.style.top=best[1]+'px'}});
 }
 addEventListener('resize',()=>{if(VIEW==='crew')render()});
 
-function nodeDrag(e,n){
-  if(e.button>0||e.target.closest('button,[data-ctok]'))return;
-  e.preventDefault();
-  const city=document.querySelector('.city'),cr=city.getBoundingClientRect();
-  const sx=e.clientX,sy=e.clientY,x0=parseFloat(n.style.left),y0=parseFloat(n.style.top);let moved=false;
-  n.classList.add('moving');
-  const move=ev=>{ev.preventDefault();const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
-    const w=n.offsetWidth,h=n.offsetHeight;
-    n.style.left=Math.min(Math.max(x0+dx,w/2+4),cr.width-w/2-4)+'px';n.style.top=Math.min(Math.max(y0+dy,h/2+4),cr.height-h/2-4)+'px';drawNet()};
-  const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);n.classList.remove('moving');
-    if(!moved){if(!LINKFROM){SELLOC=n.dataset.sel;render()}return}G.mapPos=G.mapPos||{};G.mapPos[n.dataset.loc]=[parseFloat(n.style.left)/cr.width*100,parseFloat(n.style.top)/cr.height*100];G.mapFix=G.mapFix||{};G.mapFix[n.dataset.loc]=1;n.dataset.fixed='1';save();drawNet()};
-  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
-}
 /* ---------- 新角色 / 新裝備：3D 旋轉登場 ---------- */
 const RV_RAF={id:0};
 function rvLayers(svg,n){
@@ -3595,18 +3441,13 @@ function capDesc(u){const s=capSkOf(u),g=capGen(u);return `統率：防禦 +${Ma
 function netInit(g){
   g.outposts=g.outposts||{};
   if(!g.fl_ob){g.fl_ob=1;[...(g.oldBases||[]),...Object.keys(g.outposts)].forEach(k=>{g.clear[k]=Math.max(g.clear[k]||0,100)})}
-  if(!g.lines)g.lines=Object.keys(g.outposts).map(id=>'base|'+id);
   g.cap=g.cap||{};if(!g.sqT)g.sqT='auto';
   const ok=k=>k==='base'||!!g.outposts[k];
-  g.lines=g.lines.filter(l=>{const [a,b]=l.split('|');return ok(a)&&ok(b)&&a!==b});
   if(g.sqT!=='auto'&&!ok(g.sqT))g.sqT='auto';
 }
-const lineKey=(a,b)=>[a,b].sort((x,y)=>x==='base'?-1:y==='base'?1:x<y?-1:1).join('|');
-function hasLine(a,b){return (G.lines||[]).includes(lineKey(a,b))}
-function addLine(a,b){netInit(G);if(a===b)return false;const k=lineKey(a,b);if(G.lines.includes(k))return false;G.lines.push(k);return true}
-function delLine(a,b){const k=lineKey(a,b);G.lines=(G.lines||[]).filter(x=>x!==k)}
-function nbrs(g,k){return (g.lines||[]).map(l=>l.split('|')).filter(p=>p.includes(k)).map(p=>p[0]===k?p[1]:p[0])}
-function hops(g,from){const d={[from]:0},q=[from];while(q.length){const k=q.shift();nbrs(g,k).forEach(n=>{if(d[n]===undefined){d[n]=d[k]+1;q.push(n)}})}return d}
+/* 補給線係自動嘅：每個分部連住主據點，分部之間經主據點轉 */
+function nbrs(g,k){return k==='base'?Object.keys(g.outposts):['base']}
+function hops(g,from){const d={[from]:0};['base',...Object.keys(g.outposts)].forEach(k=>{if(k!==from)d[k]=from==='base'||k==='base'?1:2});return d}
 function nodeName(k){return k==='base'?BS(G).n:k==='squad'?'游擊隊':BASES[k]?BASES[k].n:k}
 function members(g,k){return k==='base'?act(g):opMembers(g,k)}
 function capU(g,k){const id=(g.cap||{})[k];if(!id)return null;const u=g.units.find(x=>x.id===id);if(!u||isAnimal(u)||!members(g,k).includes(u)){delete g.cap[k];return null}return u}
@@ -3703,15 +3544,13 @@ function simOutposts(g,H,L){
     else if(N[id].help&&s.hz>N[id].def)s.notes.push('靠援兵守住咗');
     const heal=3+md*.4+capFx(id,'heal'),sn=capFx(id,'san');
     M.forEach(u=>{u.hp=Math.min(maxHp(u),u.hp+heal);u.sta=cl(u.sta+8,0,100);if(u.inj&&R()<.15+md*.01)u.inj=0;if(u.crit&&md>=10)u.crit=0;sanD(u,(short?-6:1)+sn)});
-    if(short){o.loy=Math.max(0,o.loy-6);s.notes.push(nbrs(g,id).length?'補給線都運唔到夠嘢，分部捱餓':'冇補給線，冇人接濟，分部捱餓')}else o.loy=Math.min(100,o.loy+1);
+    if(short){o.loy=Math.max(0,o.loy-6);s.notes.push('補給線都運唔到夠嘢，分部捱餓')}else o.loy=Math.min(100,o.loy+1);
     o.loy=cl(o.loy+capFx(id,'loy'),0,100);
     if(o.loy<30)s.notes.push('忠誠度好低');
-    // 剩餘物資：連得返主據點就運返去，否則留喺分部
+    // 剩餘物資運返主據點
     const out={...got};if(net.food>0)out.food=net.food;if(net.water>0)out.water=net.water;
-    const toBase=hops(g,id).base!==undefined;
-    let stTxt='';
-    if(toBase){for(const r in o.stock)if(o.stock[r]>0){out[r]=(out[r]||0)+o.stock[r];o.stock[r]=0}stTxt=addRes(out);stTxt=stTxt?'運返 '+stTxt:'冇剩'}
-    else{for(const r in out)o.stock[r]=Math.min(60,(o.stock[r]||0)+out[r]);stTxt='未連到主據點，物資存喺分部'}
+    for(const r in o.stock)if(o.stock[r]>0){out[r]=(out[r]||0)+o.stock[r];o.stock[r]=0}
+    const sent=addRes(out),stTxt=sent?'運返 '+sent:'冇剩';
     const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
     o.last=`${who}。${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`;
     L(`${b.n}（${M.length} 人）：${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
@@ -3772,60 +3611,22 @@ function bondDaily(g,L){
 {const _so=simOutposts;simOutposts=function(g,H,L){const r=_so(g,H,L);bondDaily(g,L);return r}}
 {const _e=endDay;endDay=function(){capCache();return _e.apply(this,arguments)}}
 /* ================= 介面 ================= */
-let LINKFROM=null;
 function capBtn(k){const u=capU(G,k);const sk=u&&capSkOf(u);return `<button class="capb ${u?'':'none'}" data-cap="${k}" title="${u?esc(capDesc(u)):'揀一個隊長：高意志有統率加成，強角有隊長技能'}">♛ ${u?`<span class="rn ${CH[u.id].g}">${esc(nm(u).split(' ')[0])}</span>${sk?`<em>${esc(sk.n)}</em>`:''}`:'揀隊長'}</button>`}
-function linkBtn(k){return `<button class="lnkb ${LINKFROM===k?'on':''}" data-link="${k}" title="拉補給線：拖去另一個據點，或者撳一下再撳另一個據點">⛓</button>`}
-function linksRow(k){const n=nbrs(G,k);return `<div class="mn-links muted">補給線：${n.length?n.map(x=>esc(nodeName(x))).join('、'):'未有'}</div>`}
 function nodeChips(k){
   const s=suitFa(baseKeyId(k)),M=members(G,k),fit=M.filter(u=>suits(u,k)).length,co=cohesion(G,k);
   const isOp=k!=='base'&&G.outposts[k],need=isOp?opNeed(k):0,have=isOp?M.filter(u=>!isAnimal(u)).length:0,idle=(G.idle||{})[k];
   return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣營嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣營嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
 }
 function nodeCenter(city,k){const m=city.querySelector(`.mnode[data-key="${k}"]`);if(!m)return null;const n=m.querySelector('.mk-i')||m,r=n.getBoundingClientRect(),c=city.getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top]}
+/* 游擊隊昨晚去咗邊 */
 function drawNet(){
-  const city=document.querySelector('.city');if(!city)return;const svg=city.querySelector('.netsvg'),xl=city.querySelector('.netx');if(!svg)return;
-  const W=city.clientWidth,H=city.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  let h='',x='';
-  (G.lines||[]).forEach(l=>{const [a,b]=l.split('|'),p=nodeCenter(city,a),q=nodeCenter(city,b);if(!p||!q)return;
-    const safe=capFx(a,'line')>0||capFx(b,'line')>0;
-    h+=`<line class="lnbg" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><line class="ln ${safe?'safe':''}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
-    x+=`<button class="lnx" data-del="${l}" style="left:${(p[0]+q[0])/2}px;top:${(p[1]+q[1])/2}px" title="拆走 ${esc(nodeName(a))} ↔ ${esc(nodeName(b))} 補給線${safe?'（有隊長護送，唔會被截）':''}">✕</button>`});
-  if(G.sqAt&&opMembers(G,'squad').length){const p=nodeCenter(city,'squad'),q=nodeCenter(city,G.sqAt);if(p&&q)h+=`<line class="ln sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
-  svg.innerHTML=h+'<line class="ln tmp" id="lntmp" x1="0" y1="0" x2="0" y2="0" style="display:none"/>';xl.innerHTML=x;
-  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`,()=>{addLine(a,c);save();render()})});
-}
-function toggleLine(a,b){
-  if(a==='squad'||b==='squad'){toast('游擊隊唔使補給線，佢自己會去協防');return}
-  if(hasLine(a,b)){delLine(a,b);toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(b)} 補給線`)}else{addLine(a,b);toast(`拉咗補給線：${nodeName(a)} ↔ ${nodeName(b)}`)}
-  save();render();
+  const city=$('.city'),svg=$('.netsvg'),at=G.sqAt&&opMembers(G,'squad').length,p=at&&nodeCenter(city,'squad'),q=at&&nodeCenter(city,G.sqAt);
+  svg.innerHTML=p&&q?`<line class="sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:'';
 }
 function bindNet(){
-  const city=document.querySelector('.city');if(!city)return;
-  if(LINKFROM){city.classList.add('linking');const n=city.querySelector(`.mnode[data-key="${LINKFROM}"]`);if(n)n.classList.add('linksrc')}
-  city.addEventListener('click',e=>{
-    if(!LINKFROM)return;const n=e.target.closest('.mnode[data-key]');
-    e.stopPropagation();e.preventDefault();
-    const from=LINKFROM;LINKFROM=null;
-    if(n&&n.dataset.key!==from)toggleLine(from,n.dataset.key);else render();
-  },true);
-  document.querySelectorAll('[data-link]').forEach(b=>b.onpointerdown=e=>{
-    if(e.button>0)return;e.stopPropagation();e.preventDefault();
-    const from=b.dataset.link;if(LINKFROM){LINKFROM=null;render();return}
-    const p=nodeCenter(city,from),cr=city.getBoundingClientRect(),tl=city.querySelector('#lntmp');let moved=false,hov=null;
-    const sx=e.clientX,sy=e.clientY;
-    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;moved=true;ev.preventDefault();
-      if(tl&&p){tl.style.display='';tl.setAttribute('x1',p[0]);tl.setAttribute('y1',p[1]);tl.setAttribute('x2',ev.clientX-cr.left);tl.setAttribute('y2',ev.clientY-cr.top)}
-      const el=document.elementFromPoint(ev.clientX,ev.clientY),n=el&&el.closest('.mnode[data-key]');
-      if(hov&&hov!==n)hov.classList.remove('hover');hov=n&&n.dataset.key!==from?n:null;if(hov)hov.classList.add('hover')};
-    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-      if(hov)hov.classList.remove('hover');if(tl)tl.style.display='none';
-      if(moved){if(hov)toggleLine(from,hov.dataset.key);return}
-      LINKFROM=from;render();toast('撳另一個據點連接（或者拆走）補給線；再撳 ⛓ 取消')};
-    addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  });
-  document.querySelectorAll('[data-cap]').forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(LINKFROM)return;openCap(b.dataset.cap)}});
-  const ss=$('#sqsel');if(ss){ss.onpointerdown=e=>e.stopPropagation();ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)}}
-  const ja=$('#bulkjoin');if(ja)ja.onclick=()=>openBulk();
+  document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>openCap(b.dataset.cap));
+  const ss=$('#sqsel');if(ss)ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)};
+  $('#bulkjoin').onclick=openBulk;
 }
 function openCap(k){
   const M=members(G,k).filter(u=>!isAnimal(u)),cur=capU(G,k);
@@ -3861,7 +3662,7 @@ function openBulk(){
     let room=dd.free();const go=[];pool.forEach(u=>{if(skip.has(u.id))return;if(dest==='base'&&isAnimal(u)){go.push(u);return}if(room>0){go.push(u);room--}});
     modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>分配人手</h2><button class="btn sm" id="cx">關閉</button></div>
       <div class="subtabs"><button data-bt="auto" aria-pressed="${tab==='auto'}">自動分配全部人</button><button data-bt="pick" aria-pressed="${tab==='pick'}">自己揀人加入</button></div>
-      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備、隊長同補給線都會一齊搞掂。感染者會留喺主據點。</p>
+      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備同隊長都會一齊搞掂。感染者會留喺主據點。</p>
       <div class="distg">${Object.keys(DIST).map(k=>`<button class="distb" data-dist="${k}"><b>${DIST[k].n}</b><span>${DIST[k].d}</span></button>`).join('')}</div>
       <h3>全部人返後備</h3><p>所有據點、分部同游擊隊都會清空，等你由頭派過。</p><div><button class="btn sm" id="allres">全部放去後備</button></div></div>`:`<div class="mbody">
       <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣營</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
@@ -3910,10 +3711,6 @@ function siteDecay(g,L){
 function opCands(g){return Object.keys(BASES).filter(k=>k!==g.base&&!(g.outposts||{})[k]&&(g.clear[k]||0)>=100)}
 {const _rel=relocate;relocate=function(id){const prev=G.base;const r=_rel(id);G.clear[prev]=Math.max(G.clear[prev]||0,100);return r}}
 
-/* ================= 還原位置：全部地點放返地圖原本位置 ================= */
-function arrangeMap(){
-  netInit(G);G.mapPos={};G.mapFix={};
-}
 /* ================= 一鍵分配全部人 ================= */
 const DIST={
   bal:{n:'均衡分配',d:'主據點按工種揀齊人，分部守到一半以上，游擊隊 3 人，剩低嘅人全部派去分部'},
@@ -3957,7 +3754,6 @@ function autoDistribute(mode){
   // 隊長
   const capScore=u=>(capSkOf(u)?100:0)+stat(u,'wil');
   ['base',...ops,'squad'].forEach(k=>{const M=members(G,k).filter(u=>!isAnimal(u));if(M.length)G.cap[k]=M.reduce((a,b)=>capScore(b)>capScore(a)?b:a).id});
-  ops.forEach(id=>{if(hops(G,id).base===undefined)addLine('base',id)});
   capCache();
   autoAssign();const eqn=autoEquip();
   save();
@@ -4127,7 +3923,7 @@ function loneMul(g){
 /* ================= 啟動 ================= */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 G=load();
-if(G){if(!G.base)G.base='mall';if(!G.clear)G.clear={};if(!G.ach)G.ach={};if(!G.stash)G.stash={pill:0,manual:0};G.units.forEach(u=>{u.bag=u.bag||{};giveKit(G,u.id);if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k&&ITEMS[k]&&ITEMS[k].gun&&!canGun(u)){addItem(k);u.eq[sl]=null}}});if(!G.inv)G.inv={bat:1,cleaver:1,armguard:1};if(!G.dun){G.dun={};Object.keys(G.dex).forEach(id=>{if(CH[id])CH[id].fa.forEach(f=>{const d=DUNS.find(x=>x.key===f);if(d)G.dun[d.id]=1})})}if(G.over==='cure'||G.over==='fort'){G.over=null;G.flags.ended=0;G.flags.overShown=0}if(!G.chDay){G.chDay={};CHAPS.forEach(c=>{if(c.n<=G.ch)G.chDay[c.n]=c.day});if(G.ch>=6&&G.flags.huntersMet&&!G.flags.raidDay)G.flags.raidDay=40;}}else{fresh();save()}
+if(G){if(!G.base)G.base='mall';if(!G.clear)G.clear={};if(!G.ach)G.ach={};unpackBags(G);['lines','mapPos','mapFix','mapV2'].forEach(k=>delete G[k]);G.units.forEach(u=>{giveKit(G,u.id);if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k&&ITEMS[k]&&ITEMS[k].gun&&!canGun(u)){addItem(k);u.eq[sl]=null}}});if(!G.inv)G.inv={bat:1,cleaver:1,armguard:1};if(!G.dun){G.dun={};Object.keys(G.dex).forEach(id=>{if(CH[id])CH[id].fa.forEach(f=>{const d=DUNS.find(x=>x.key===f);if(d)G.dun[d.id]=1})})}if(G.over==='cure'||G.over==='fort'){G.over=null;G.flags.ended=0;G.flags.overShown=0}if(!G.chDay){G.chDay={};CHAPS.forEach(c=>{if(c.n<=G.ch)G.chDay[c.n]=c.day});if(G.ch>=6&&G.flags.huntersMet&&!G.flags.raidDay)G.flags.raidDay=40;}}else{fresh();save()}
 syncMeta();  // 載入時先將舊局獎章記入永久記錄
 render();
 if(G.queue.length)showQueue();

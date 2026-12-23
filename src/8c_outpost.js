@@ -44,33 +44,3 @@ Object.assign(EV,{
   if(G.outposts&&G.outposts[id]){opMembers(G,id).forEach(u=>{u.op=null});delete G.outposts[id]}
   return _rel(id)}}
 /* ---------- 介面 ---------- */
-function opCard(id){
-  const o=G.outposts[id],b=BASES[id],M=opMembers(G,id);
-  return `<div class="opcard"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</span></div>
-    <div class="row" style="gap:6px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
-    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${M.map(u=>tag(u)).join('')||'<span class="muted" style="font-size:12px">冇人駐守</span>'}</div>
-    <div style="font-size:12px" class="muted">昨日：${esc(o.last||'未有紀錄')}</div>
-    <div class="row"><button class="btn sm" data-opadd="${id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds||!reserveFree(G).length?'disabled':''}>派後備過去</button><button class="btn sm" data-opclose="${id}">撤銷分部</button></div></div>`;
-}
-function openOpNew(){
-  const cand=opCands(G);
-  modal(`<div class="modal dismiss"><div class="eyebrow">設立分部</div><p class="muted" style="margin:0">揀一個地點。分部會自己分工搜括、守夜，每日將剩餘物資運返主據點。食唔飽或者冇人理，忠誠會跌，太低有機會叛變。</p>
-    <div class="stack" style="gap:6px">${cand.map(k=>{const b=BASES[k];return `<button class="eqpick" data-k="${k}"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${b.beds} 人 · 圍牆 ${b.wall}</span></div><div style="font-size:12px">${esc(b.pd)}</div></button>`}).join('')}</div>
-    <div class="row"><button class="btn pri sm" id="cx" style="margin-left:auto">取消</button></div></div>`,()=>{
-    $('#cx').onclick=closeOv;
-    document.querySelectorAll('.eqpick').forEach(b=>b.onclick=()=>{G.outposts=G.outposts||{};G.outposts[b.dataset.k]={loy:70,last:''};if(typeof addLine==='function')addLine('base',b.dataset.k);save();closeOv();openOpAdd(b.dataset.k)});
-  });
-}
-function openOpAdd(id){
-  const b=BASES[id];
-  const draw=()=>{const M=opMembers(G,id),Rs=reserveFree(G);
-    modal(`<div class="modal dismiss"><div class="eyebrow">${esc(b.n)}分部 · ${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</div><p class="muted" style="margin:0">撳後備人員派佢過去；撳分部入面嘅人召返後備。</p>
-      <div class="lbl">分部入面</div><div class="chips">${M.map(u=>`<button class="chip opm" data-back="${u.id}"><span class="rn ${CH[u.id].g}">${esc(nm(u))}</span> ✕</button>`).join('')||'<span class="muted">冇人</span>'}</div>
-      <div class="lbl">後備名單</div><div class="stack" style="gap:4px">${Rs.map(u=>{const best=OPJOB.reduce((a,j)=>apt(u,j)>apt(u,a)?j:a,'scav');return `<button class="eqpick" data-send="${u.id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds?'disabled':''}><div class="row" style="justify-content:space-between"><b class="rn ${CH[u.id].g}">${esc(nm(u))}</b><span class="muted" style="font-size:12px">${esc(CH[u.id].job)} · 擅長${JOBS[best].n}</span></div></button>`}).join('')||'<span class="muted">冇後備人員</span>'}</div>
-      <div class="row"><button class="btn pri sm" id="cx" style="margin-left:auto">完成</button></div></div>`,()=>{
-      $('#cx').onclick=closeOv;
-      document.querySelectorAll('[data-send]').forEach(x=>x.onclick=()=>{const u=uOf(x.dataset.send);u.op=id;u.job='rest';save();draw()});
-      document.querySelectorAll('[data-back]').forEach(x=>x.onclick=()=>{const u=uOf(x.dataset.back);u.op=null;save();draw()});
-    })};
-  draw();
-}

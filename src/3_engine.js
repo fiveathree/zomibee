@@ -82,7 +82,7 @@ function forecast(g){
   let horde=hordeBase(g)*(1-red)*(by.patrol.length?1:1.1);
   {const rd=raidTonight(g);if(rd)horde+=rd.add}
   let ammo=g.res.ammo,gp=0;
-  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if((u.bag&&u.bag.mag>0)||ammo>0){if(!(u.bag&&u.bag.mag>0))ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
+  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
   const def=(g.fort*.4+gp+(BS(g).def||0)+teamFx(g,'def','sum')+act(g).filter(u=>!u.crit).reduce((s,u)=>s+stat(u,'str')*.15,0))*(1+teamAdd('defPct')+(typeof capFx==='function'?capFx('base','def'):0));
   const A=act(g);
   const eat=A.reduce((s,u)=>s+fxOf(u).eat*(u.mut?1.5:1),0);
@@ -108,10 +108,9 @@ function addUnit(g,id){
   return{type:'new',u};
 }
 function bestJob(u){let b='rest',v=0;JK.forEach(j=>{if(j==='rest')return;const a=apt(u,j)*(fxOf(u).job[j]||1);if(a>v){v=a;b=j}});return b}
-function hurt(u,d){if(setFx(u,'noHurt'))return 0;d=Math.round(d*fxOf(u).tough);u.hp-=d;u.inj=1;if(u.hp<maxHp(u)*.25&&u.hp>0)u.crit=1;if(u.bag&&u.bag.bandage>0&&!u.crit){u.bag.bandage--;u.inj=0}return d}
+function hurt(u,d){if(setFx(u,'noHurt'))return 0;d=Math.round(d*fxOf(u).tough);u.hp-=d;u.inj=1;if(u.hp<maxHp(u)*.25&&u.hp>0)u.crit=1;return d}
 function infect(u,src){
   if(u.mut)return `${nm(u)} 被咬咗……佢已經係變種人，病毒對佢冇用。`;
-  if(u.bag&&u.bag.serumv>0&&!u.inf){u.bag.serumv--;return `${nm(u)} 被咬！佢即刻打咗背包入面嘅血清，冇事。`}
   if(fxOf(u).immune)return `${nm(u)} 被咬咗一啖……但傷口好快就埋口，佢對病毒免疫。`;
   if(u.inf>0)return '';
   u.inf=3;G.queue.push({id:'bitten',c:{u:u.id,src}});
@@ -247,9 +246,9 @@ function endDay(){
   else{L(`${by.cook.map(nm).join('、')} 煮咗晚飯（慳咗 ${Math.round(35*fc.ratio)}% 食物）${fc.ratio>=.6?'，大家食得開心，意志 +3':''}`,'g');if(fc.ratio>=.6)allSan(3);if(fc.sC){allSan(3);L('【盛宴】今晚嘅飯餸好似太平年代咁，意志再 +3','g')}}
   A.forEach(u=>u.hungry=0);
   if(g.res.food>=need)g.res.food-=need;
-  else{const short=need-g.res.food;g.res.food=0;const n=Math.min(A.length,Math.ceil(short));const v=[...A].sort(()=>R()-.5).slice(0,n);const bv=v.filter(u=>u.bag&&u.bag.can>0);bv.forEach(u=>u.bag.can--);const hv=v.filter(u=>!bv.includes(u));hv.forEach(u=>{u.hungry=1;u.hp-=8;sanD(u,-8)});if(bv.length)L(`${bv.map(nm).join('、')} 食咗背包入面嘅罐頭`);if(hv.length)L(`食物唔夠！${hv.map(nm).join('、')} 餓肚（-8 HP，意志 -8）`,'b')}
+  else{const short=need-g.res.food;g.res.food=0;const n=Math.min(A.length,Math.ceil(short));const v=[...A].sort(()=>R()-.5).slice(0,n);v.forEach(u=>{u.hungry=1;u.hp-=8;sanD(u,-8)});L(`食物唔夠！${v.map(nm).join('、')} 餓肚（-8 HP，意志 -8）`,'b')}
   if(g.res.water>=wneed)g.res.water-=wneed;
-  else{const short=wneed-g.res.water;g.res.water=0;const v=[...A].sort(()=>R()-.5).slice(0,short);v.forEach(u=>{if(u.bag&&u.bag.bottle>0){u.bag.bottle--;return}u.hp-=10;u.sta=Math.max(0,u.sta-15);sanD(u,-5);if(!fxOf(u).noSick&&R()<.3)u.sick=1});L(`食水唔夠！${v.map(nm).join('、')} 口渴（有水樽嘅人飲咗自己嗰支）`,'b')}
+  else{const short=wneed-g.res.water;g.res.water=0;const v=[...A].sort(()=>R()-.5).slice(0,short);v.forEach(u=>{u.hp-=10;u.sta=Math.max(0,u.sta-15);sanD(u,-5);if(!fxOf(u).noSick&&R()<.3)u.sick=1});L(`食水唔夠！${v.map(nm).join('、')} 口渴（-10 HP，體力 -15）`,'b')}
   if(!teamFx(g,'noRats','any')&&R()<.1&&g.res.food>5){const n=ri(2,4);g.res.food-=n;L(`老鼠偷咗 ${n} 份食物`,'b')}
   const opDef=simOutposts(g,H,L);
   // 夜晚
@@ -261,7 +260,7 @@ function endDay(){
   {const thc=by.guard.reduce((s,u)=>Math.max(s,(fxOf(u).thunder||0)+(setFx(u,'thunder')||0)),0);if(thc&&R()<thc){horde=Math.round(horde*.65);L('⚡ 雷霆劈落屍群，燒焦咗一大片！（屍潮 -35%）','g')}}
   {const gw=teamAdd('ghostwed');if(gw&&R()<gw){horde=Math.round(horde*.65);L('紅蓋頭下傳出笑聲，屍群開始自相殘殺（屍潮 -35%）','g')}}
   let ammo=g.res.ammo,gp=0;
-  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(u.bag&&u.bag.mag>0){u.bag.mag--;e*=1.5}else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
+  by.guard.forEach(u=>{let e=eff(u,'guard');if(fxOf(u).noAmmo||setFx(u,'noAmmo'))e*=1.5;else if(ammo>0){ammo--;e*=1.5}gp+=e+(isS(u,'guard')?8:0)+eqS(u).def});
   const used=g.res.ammo-ammo;g.res.ammo=ammo;
   const def=Math.round((g.fort*.4+gp+(BS(g).def||0)+teamFx(g,'def','sum')+A.filter(u=>!u.crit).reduce((s,u)=>s+stat(u,'str')*.15,0))*(1+teamAdd('defPct')+(typeof capFx==='function'?capFx('base','def'):0))+opDef);
   const night={horde,def,raid,used};
@@ -311,7 +310,7 @@ function endDay(){
     if(u.inf)sanD(u,-4);
     if(calm)u.san=Math.max(u.san,1);
   });
-  bagDaily(g,A,L);
+  cultDaily(g,A,L);
   // 感染倒數
   [...A].forEach(u=>{
     if(!u.inf)return;u.inf--;
