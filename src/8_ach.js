@@ -88,11 +88,11 @@ function checkAch(){
 }
 function rAch(){
   G.ach=G.ach||{};const n=ACH.filter(a=>G.ach[a.id]).length,M=meta(),nm2=ACH.filter(a=>G.ach[a.id]||(M.ach||{})[a.id]).length;
-  $('#main').innerHTML=`<div class="secth"><h2>成就獎章</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
-  <p class="muted" style="margin:0 0 12px;max-width:62ch">達成條件就會自動頒發獎章同獎勵。部分獎章會解鎖致敬經典遊戲同電影風格嘅原創劇本。完成每一章都會額外送 900 電池（一次十連）。</p>
+  $('#main').innerHTML=`${moreTabs()}<div class="secth"><h2>成就獎章${tip('達成條件會自動頒發。部分獎章會解鎖致敬劇本。\n每完成一章，另外送 900 電池。')}</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
   <div class="achs">${ACH.map(a=>{const d=G.ach[a.id];const rw=[Object.keys(a.r).map(k=>`${RES[k].n} ${a.r[k]}`).join('、'),a.gear?`${a.gear} 裝備`:'',a.unlock?`劇本「${G.scrMap?'亂數':DUNBYID[achUnl(a)].n.replace('劇本 · ','')}」`:''].filter(Boolean).join('、');
-    const old=!d&&M.ach&&M.ach[a.id];return `<div class="ach ${d?'got':old?'old':''}"><div class="medal">${d||old?'★':'☆'}</div><div style="min-width:0"><b>${esc(a.n)}</b><div class="muted" style="font-size:12px">${esc(a.d)}</div><div style="font-size:11px;color:var(--sodium2)">${d?`第 ${d} 日獲得 · `:old?'以前攞過，今局達成會再攞獎勵 · ':''}獎勵：${esc(rw)}</div></div></div>`}).join('')}</div>
+    const old=!d&&M.ach&&M.ach[a.id];return `<div class="ach ${d?'got':old?'old':''}"><div class="medal">${d||old?'★':'☆'}</div><div style="min-width:0"><b>${esc(a.n)}</b><div class="muted" style="font-size:12px">${esc(a.d)}</div><div style="font-size:12px;color:var(--sodium2)">${d?`第 ${d} 日獲得 · `:old?'以前攞過，今局達成會再攞獎勵 · ':''}獎勵：${esc(rw)}</div></div></div>`}).join('')}</div>
   <div class="secth"><h2>致敬劇本</h2></div>
   <div class="inv">${SCRIPTS.map(d=>{const on=G.dun[d.id];const a=ACH.find(x=>achUnl(x)===d.id);return `<div class="invi ${on?'':'off'}"><div class="row" style="justify-content:space-between"><b>${esc(d.n)}</b><span class="chip">${esc(d.genre)}</span></div><div style="font-size:12px">${on?`${(G.clear[d.id]||0)>=100?'✓ 已完成':'進度 '+Math.round(G.clear[d.id]||0)+'%'} · 加成：${d.bonus.map(f=>FA[f]).join('、')}`:`解鎖條件：獎章「${esc(a.n)}」（${esc(a.d)}）`}</div></div>`}).join('')}</div>`;
+  bindMore();
 }
 function render(){renderHead();({base:rBase,crew:rCrew,radio:rRadio,log:rLog,menu:rMenu,ach:rAch})[VIEW]();showPop()}

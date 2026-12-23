@@ -171,7 +171,7 @@ function simOutposts(g,H,L){
     else{for(const r in out)o.stock[r]=Math.min(60,(o.stock[r]||0)+out[r]);stTxt='未連到主據點，物資存喺分部'}
     const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
     o.last=`${who}。${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`;
-    L(`${b.n}（${M.length}人，忠誠 ${o.loy}${capU(g,id)?'，隊長 '+nm(capU(g,id)):''}）：${o.last}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
+    L(`${b.n}（${M.length} 人）：${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
     M.forEach(u=>{if(u.hp<=0){killUnit(u,`喺${b.n}分部傷重不治。`);L(`${b.n}：${nm(u)} 傷重不治`,'b')}});
     const r=R();
     if(r<.06)g.queue.push({id:'op_trade',c:{op:id}});
@@ -199,7 +199,7 @@ function simOutposts(g,H,L){
   // 主據點收到嘅援兵（減去派出）
   return N.base.help-mainOut;
 }
-/* ---------- 同陣形友好、據點適合陣形 ---------- */
+/* ---------- 同陣營友好、據點適合陣營 ---------- */
 const BASE_FA={store:'港台',mall:'港韓日',tenement:'港鬼',market:'廚港',estate:'港寵',hardware:'藝西',clinic:'醫',police:'軍',metro:'鬼港',school:'韓日',barracks:'軍三',lab:'醫西',train:'韓華',bunker:'軍西魔',prison:'三西',hospital:'醫宗',fortress:'仙神遊'};
 function faOf(u){return CH[u.id].fa||[]}
 function sameFa(a,b){const fb=faOf(b);return faOf(a).some(f=>fb.includes(f))}
@@ -209,11 +209,11 @@ function baseKeyId(k){return k==='base'?G.base:k}
 function suitFa(id){return [...(BASE_FA[id]||'')]}
 function suits(u,k){const s=suitFa(baseKeyId(k));return faOf(u).some(f=>s.includes(f))}
 function suitM(u,k){return suits(u,k)?1.15:1}
-/* 主據點：適合嘅陣形工作效率 +15% */
+/* 主據點：適合嘅陣營工作效率 +15% */
 {const _eff=eff;eff=function(u,j){const v=_eff(u,j);return u&&u.act&&G&&G.base&&suits(u,'base')?v*1.15:v}}
-/* 爭執：同陣形嘅人好少嗌交 */
+/* 爭執：同陣營嘅人好少嗌交 */
 {const q=EV.quarrel,_p=q.pre;q.pre=c=>{for(let i=0;i<5;i++){const r=_p(c);if(!r)return null;if(!sameFa(uOf(r.a),uOf(r.b)))return r}return R()<.2?_p(c):null}}
-/* 反骨：身邊有兩個或以上同陣形朋友，大多會打消念頭 */
+/* 反骨：身邊有兩個或以上同陣營朋友，大多會打消念頭 */
 {const b=EV.betray,_p=b.pre;b.pre=c=>{const r=_p(c);if(!r)return null;const u=uOf(r.u);if(u&&friendsAt(G,u,'base').length>=2&&R()<.65)return null;return r}}
 /* 分部叛變：團結嘅分部好難反 */
 {const b=EV.op_rebel,_p=b.pre;b.pre=c=>{const r=_p(c);if(!r)return null;const co=cohesion(G,r.op).c;return R()<co*.6?null:r}}
@@ -224,7 +224,7 @@ function bondDaily(g,L){
     members(g,k).forEach(u=>{let d=0;if(friendsAt(g,u,k).length)d+=1;if(k!=='squad'&&suits(u,k))d+=1;if(d){sanD(u,d);if(friendsAt(g,u,k).length)n++;if(k!=='squad'&&suits(u,k))s++}});
     if(k!=='base'&&k!=='squad'){const o=g.outposts[k],co=cohesion(g,k).c;if(o&&co>=.5)o.loy=Math.min(100,o.loy+(co>=.8?2:1))}
   });
-  if(n||s)L(`${n?`${n} 人身邊有同陣形朋友`:''}${n&&s?'，':''}${s?`${s} 人住喺適合自己陣形嘅據點`:''}，意志回升`,'g');
+  if(n||s)L(`${n?`${n} 人身邊有同陣營朋友`:''}${n&&s?'，':''}${s?`${s} 人住喺適合自己陣營嘅據點`:''}，意志回升`,'g');
 }
 {const _so=simOutposts;simOutposts=function(g,H,L){const r=_so(g,H,L);bondDaily(g,L);return r}}
 {const _e=endDay;endDay=function(){capCache();return _e.apply(this,arguments)}}
@@ -236,7 +236,7 @@ function linksRow(k){const n=nbrs(G,k);return `<div class="mn-links muted">補�
 function nodeChips(k){
   const s=suitFa(baseKeyId(k)),M=members(G,k),fit=M.filter(u=>suits(u,k)).length,co=cohesion(G,k);
   const isOp=k!=='base'&&G.outposts[k],need=isOp?opNeed(k):0,have=isOp?M.filter(u=>!isAnimal(u)).length:0,idle=(G.idle||{})[k];
-  return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣形嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣形嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
+  return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣營嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣營嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
 }
 function nodeCenter(city,k){const m=city.querySelector(`.mnode[data-key="${k}"]`);if(!m)return null;const n=m.querySelector('.mk-i')||m,r=n.getBoundingClientRect(),c=city.getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top]}
 function drawNet(){
@@ -249,7 +249,7 @@ function drawNet(){
     x+=`<button class="lnx" data-del="${l}" style="left:${(p[0]+q[0])/2}px;top:${(p[1]+q[1])/2}px" title="拆走 ${esc(nodeName(a))} ↔ ${esc(nodeName(b))} 補給線${safe?'（有隊長護送，唔會被截）':''}">✕</button>`});
   if(G.sqAt&&opMembers(G,'squad').length){const p=nodeCenter(city,'squad'),q=nodeCenter(city,G.sqAt);if(p&&q)h+=`<line class="ln sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
   svg.innerHTML=h+'<line class="ln tmp" id="lntmp" x1="0" y1="0" x2="0" y2="0" style="display:none"/>';xl.innerHTML=x;
-  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`)});
+  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`,()=>{addLine(a,c);save();render()})});
 }
 function toggleLine(a,b){
   if(a==='squad'||b==='squad'){toast('游擊隊唔使補給線，佢自己會去協防');return}
@@ -282,7 +282,6 @@ function bindNet(){
   });
   document.querySelectorAll('[data-cap]').forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(LINKFROM)return;openCap(b.dataset.cap)}});
   const ss=$('#sqsel');if(ss){ss.onpointerdown=e=>e.stopPropagation();ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)}}
-  const ra=$('#allres');if(ra){let armed=false;ra.onclick=()=>{if(!armed){armed=true;ra.textContent='再撳一次確認';ra.classList.add('danger');return}releaseAll()}}
   const ja=$('#bulkjoin');if(ja)ja.onclick=()=>openBulk();
 }
 function openCap(k){
@@ -310,30 +309,33 @@ function bulkDests(){
   return d;
 }
 function openBulk(){
-  let dest='base',fa=new Set(),skip=new Set();
+  let tab='auto',dest='base',fa=new Set(),skip=new Set();
   const draw=()=>{
     const Rs=reserveFree(G),D=bulkDests(),dd=D.find(x=>x.k===dest)||D[0];
     const facs={};Rs.forEach(u=>faOf(u).forEach(f=>facs[f]=(facs[f]||0)+1));
     const sf=dest==='squad'?[]:suitFa(baseKeyId(dest));
     const pool=Rs.filter(u=>!fa.size||faOf(u).some(f=>fa.has(f))).sort((a,b)=>(suits(b,dest)-suits(a,dest))*(dest==='squad'?0:1)||RANK.indexOf(CH[a.id].g)-RANK.indexOf(CH[b.id].g));
     let room=dd.free();const go=[];pool.forEach(u=>{if(skip.has(u.id))return;if(dest==='base'&&isAnimal(u)){go.push(u);return}if(room>0){go.push(u);room--}});
-    modal(`<div class="modal dismiss" style="width:min(640px,100%)"><div class="eyebrow">一鍵分配全部人</div>
-      <p class="muted" style="margin:0;font-size:12px">由頭分配晒所有人：主據點、分部、游擊隊，連工作、裝備、隊長同補給線都會自動搞掂。感染者會留喺主據點。</p>
+    modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>分配人手</h2><button class="btn sm" id="cx">關閉</button></div>
+      <div class="subtabs"><button data-bt="auto" aria-pressed="${tab==='auto'}">自動分配全部人</button><button data-bt="pick" aria-pressed="${tab==='pick'}">自己揀人加入</button></div>
+      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備、隊長同補給線都會一齊搞掂。感染者會留喺主據點。</p>
       <div class="distg">${Object.keys(DIST).map(k=>`<button class="distb" data-dist="${k}"><b>${DIST[k].n}</b><span>${DIST[k].d}</span></button>`).join('')}</div>
-      <div class="eyebrow" style="margin-top:6px">或者自己揀 · 一鍵加入</div>
-      <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣形</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
+      <h3>全部人返後備</h3><p>所有據點、分部同游擊隊都會清空，等你由頭派過。</p><div><button class="btn sm" id="allres">全部放去後備</button></div></div>`:`<div class="mbody">
+      <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣營</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
       <div class="lbl">去邊度</div><div class="chips">${D.map(x=>`<button class="chip ${x.k===dest?'pk':''}" data-dest="${x.k}">${esc(x.n)} · 空位 ${Math.max(0,x.free())}</button>`).join('')}</div>
-      ${sf.length?`<p class="muted" style="margin:0;font-size:12px">呢度適合：${sf.map(f=>FA[f]).join('、')}（綠框陣形；效率 +15%、意志 +1）</p>`:''}
-      <div class="lbl">揀陣形（可以揀多個）</div><div class="chips"><button class="chip ${fa.size?'':'pk'}" data-fa="all">全部 · ${Rs.length}</button>${Object.keys(facs).sort((a,b)=>facs[b]-facs[a]).map(f=>`<button class="chip ${fa.has(f)?'pk':''} ${sf.includes(f)?'fit':''}" data-fa="${f}">${FA[f]} · ${facs[f]}</button>`).join('')}</div>
+      ${sf.length?`<p class="muted" style="margin:0;font-size:12px">呢度適合：${sf.map(f=>FA[f]).join('、')}（綠框陣營；效率 +15%、意志 +1）</p>`:''}
+      <div class="lbl">揀陣營（可以揀多個）</div><div class="chips"><button class="chip ${fa.size?'':'pk'}" data-fa="all">全部 · ${Rs.length}</button>${Object.keys(facs).sort((a,b)=>facs[b]-facs[a]).map(f=>`<button class="chip ${fa.has(f)?'pk':''} ${sf.includes(f)?'fit':''}" data-fa="${f}">${FA[f]} · ${facs[f]}</button>`).join('')}</div>
       <div class="lbl">會加入（撳人可以剔走）</div>
-      <div class="mn-t" style="max-height:38vh;overflow:auto">${pool.map(u=>`<button class="bpick ${go.includes(u)?'':'off'}" data-skip="${u.id}">${crewTok(u).replace('<button class="ctok"','<span class="ctok"').replace(/<\/button>$/,'</span>')}</button>`).join('')||'<span class="muted">後備名單冇呢個陣形嘅人</span>'}</div>
-      <div class="row"><button class="btn sm" id="cx">取消</button><button class="btn pri" id="bgo" style="margin-left:auto" ${go.length?'':'disabled'}>${go.length} 人加入${esc(nodeName(dest))}</button></div></div>`,()=>{
+      <div class="mn-t">${pool.map(u=>`<button class="bpick ${go.includes(u)?'':'off'}" data-skip="${u.id}">${crewTok(u).replace('<button class="ctok"','<span class="ctok"').replace(/<\/button>$/,'</span>')}</button>`).join('')||'<span class="muted">後備名單冇呢個陣營嘅人</span>'}</div>
+      </div><button class="btn pri" id="bgo" ${go.length?'':'disabled'}>${go.length} 人加入${esc(nodeName(dest))}</button>`}</div>`,()=>{
       $('#cx').onclick=closeOv;
+      document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tab=b.dataset.bt;draw()});
+      const ra=$('#allres');if(ra)ra.onclick=()=>{if(!ra.classList.contains('danger')){ra.textContent='再撳一次確認';ra.classList.add('danger');return}closeOv();releaseAll()};
       document.querySelectorAll('[data-dist]').forEach(b=>b.onclick=()=>{const r=autoDistribute(b.dataset.dist);closeOv();toast(`${DIST[b.dataset.dist].n}完成：主據點 ${r.main} 人${r.ops.length?'、'+r.ops.join('、'):''}${r.sq?`、游擊隊 ${r.sq}`:''}${r.res?`，後備 ${r.res}`:''}`)});
       document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{dest=b.dataset.dest;skip.clear();draw()});
       document.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{const f=b.dataset.fa;if(f==='all')fa.clear();else fa.has(f)?fa.delete(f):fa.add(f);skip.clear();draw()});
       document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{const id=b.dataset.skip;skip.has(id)?skip.delete(id):skip.add(id);draw()});
-      $('#bgo').onclick=()=>{go.forEach(u=>{if(dest==='base'){u.act=true;u.op=null;u.job=bestJob(u)}else{u.act=false;u.op=dest;u.job='rest'}});save();closeOv();toast(`${go.length} 人加入咗${nodeName(dest)}`)};
+      if(tab==='pick')$('#bgo').onclick=()=>{go.forEach(u=>{if(dest==='base'){u.act=true;u.op=null;u.job=bestJob(u)}else{u.act=false;u.op=dest;u.job='rest'}});save();closeOv();toast(`${go.length} 人加入咗${nodeName(dest)}`)};
     });
   };
   draw();
@@ -374,7 +376,7 @@ const DIST={
   bal:{n:'均衡分配',d:'主據點按工種揀齊人，分部守到一半以上，游擊隊 3 人，剩低嘅人全部派去分部'},
   main:{n:'主據點優先',d:'最強嘅人全部留喺主據點，分部只派最低人手，冇游擊隊'},
   def:{n:'守衛型',d:'分部派到七成人手、揀最識打嘅人；游擊隊滿 6 人，邊度危險去邊度'},
-  fa:{n:'按陣形分配',d:'每個據點優先派適合佢嘅陣形，同陣形嘅人盡量放埋一齊'}
+  fa:{n:'按陣營分配',d:'每個據點優先派適合佢嘅陣營，同陣營嘅人盡量放埋一齊'}
 };
 function autoDistribute(mode){
   netInit(G);

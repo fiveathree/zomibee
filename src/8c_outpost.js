@@ -2,9 +2,6 @@
 const OPJOB=['scav','patrol','guard','cook','medic','repair'];
 function opMembers(g,id){return g.units.filter(u=>!u.act&&u.op===id)}
 function reserveFree(g){return g.units.filter(u=>!u.act&&!u.op)}
-function opCands(g){
-  return Object.keys(BASES).filter(k=>k!==g.base&&!(g.outposts||{})[k]&&((g.clear[k]||0)>=100||(g.oldBases||[]).includes(k)));
-}
 function opRoles(M){
   // 電腦按能力分工：每人揀自己最叻嘅；冇人守夜就派最大力嗰個
   const r=M.map(u=>{let b='scav',v=-1;OPJOB.forEach(j=>{if(!canWork({...u,crit:0,iso:0},j))return;const a=apt(u,j)*(fxOf(u).job[j]||1);if(a>v){v=a;b=j}});return{u,j:b}});
@@ -15,53 +12,6 @@ function opRoles(M){
     pool.reduce((a,b)=>apt(b.u,'cook')>apt(a.u,'cook')?b:a).j='cook';
   }
   return r;
-}
-function simOutposts(g,H,L){
-  g.outposts=g.outposts||{};const ids=Object.keys(g.outposts);let jdef=0;
-  if(!ids.length)return 0;
-  H('分部');
-  ids.forEach(id=>{
-    const o=g.outposts[id],b=BASES[id],loc=LOCS.find(l=>l.id===id);
-    // 感染倒數
-    opMembers(g,id).forEach(u=>{if(!u.inf)return;u.inf--;if(u.inf===0){if(R()<mutChance(u)){const m=mutate(u);L(`${b.n}：${nm(u)} 冇屍變，變成咗變種人（${m.n}）`,'y')}else{killUnit(u,`喺${b.n}分部屍變。`);L(`${b.n}：${nm(u)} 屍變咗`,'b');o.loy=Math.max(0,o.loy-8)}}});
-    const M=opMembers(g,id);
-    if(!M.length){o.last='冇人駐守';L(`${b.n}：冇人駐守`);return}
-    const roles=opRoles(M),by={};roles.forEach(x=>(by[x.j]=by[x.j]||[]).push(x.u));
-    const pw=(by.scav||[]).reduce((s,u)=>s+apt(u,'scav')*condMult(u),0)+(by.patrol||[]).reduce((s,u)=>s+apt(u,'patrol')*.5,0);
-    const gd=(by.guard||[]).reduce((s,u)=>s+apt(u,'guard')*condMult(u),0)+M.reduce((s,u)=>s+stat(u,'str')*.15,0);
-    const ck=(by.cook||[]).reduce((s,u)=>s+apt(u,'cook'),0),md=(by.medic||[]).reduce((s,u)=>s+apt(u,'medic'),0);
-    const got={},ll=loc?loc.loot:{food:1,water:1};
-    for(const r in ll){if(r==='serum')continue;const n=Math.round(pw/10*ll[r]*(LSCALE[r]||1)*.5*rf(.6,1.3));if(n>0)got[r]=n}
-    for(const r in (b.perk||{}))got[r]=(got[r]||0)+b.perk[r];
-    const eat=Math.ceil(M.reduce((s,u)=>s+fxOf(u).eat,0)*(ck>=10?.75:1));
-    let fNet=(got.food||0)-eat,wNet=(got.water||0)-M.length;
-    const notes=[],sup={};
-    if(fNet<0){const t=Math.min(-fNet,g.res.food);g.res.food-=t;fNet+=t;if(t)sup.food=t}
-    if(wNet<0){const t=Math.min(-wNet,g.res.water);g.res.water-=t;wNet+=t;if(t)sup.water=t}
-    if(sup.food||sup.water)notes.push(`由主據點補給 ${Object.keys(sup).map(k=>RES[k].n+' '+sup[k]).join('、')}`);
-    const short=fNet<0||wNet<0;
-    got.food=Math.max(0,fNet);got.water=Math.max(0,wNet);
-    // 分部夜晚
-    const hz=hordeBase(g)*.28*(b.horde||1)*rf(.7,1.3),odef=b.wall*.4+gd+(b.def||0);
-    if(hz>odef){const v=pick(M);const d=hurt(v,ri(10,25));notes.push(`夜晚被屍群衝擊，${nm(v)} 受傷（-${d}）`);o.loy=Math.max(0,o.loy-4);if(R()<.12){const t=infect(v,b.n);if(t)notes.push(t)}}
-    M.forEach(u=>{u.hp=Math.min(maxHp(u),u.hp+3+md*.4);u.sta=cl(u.sta+8,0,100);if(u.inj&&R()<.15+md*.01)u.inj=0;if(u.crit&&md>=10)u.crit=0;sanD(u,short?-6:1)});
-    if(short){o.loy=Math.max(0,o.loy-6);notes.push('主據點都冇得補給，分部捱餓，開始有怨言')}else o.loy=Math.min(100,o.loy+1);
-    if(o.loy<30)notes.push('忠誠度好低');
-    const st=addRes(got);
-    const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
-    o.last=`${who}。${st?'運返 '+st:'冇剩'}${notes.length?'；'+notes.join('；'):''}`;
-    L(`${b.n}（${M.length}人，忠誠 ${o.loy}）：${o.last}`,short||notes.some(t=>!t.startsWith('由主據點'))?'b':'g');
-    M.forEach(u=>{if(u.hp<=0){killUnit(u,`喺${b.n}分部傷重不治。`);L(`${b.n}：${nm(u)} 傷重不治`,'b')}});
-    // 突發事項
-    const r=R();
-    if(r<.07&&gd>8){const add=Math.round(gd*.6);jdef+=add;L(`${b.n}派人過嚟聯合守夜（今晚防禦 +${add}）`,'g')}
-    else if(r<.13)g.queue.push({id:'op_trade',c:{op:id}});
-    else if(r<.18)g.queue.push({id:'op_help',c:{op:id}});
-    else if(r<.22)g.queue.push({id:'op_raid',c:{op:id}});
-    else if(r<.26){const it=rollItem(pick(['C','R','R','SR']));addItem(it);L(`${b.n}執到一件${ITEMS[it].n}（${ITEMS[it].r}）送返嚟`,'g')}
-    if(o.loy<35&&R()<.35&&opMembers(g,id).length)g.queue.push({id:'op_rebel',c:{op:id}});
-  });
-  return jdef;
 }
 const opLeader=id=>opMembers(G,id).filter(talker).reduce((a,b)=>!a||stat(b,'wil')>stat(a,'wil')?b:a,null)||opMembers(G,id)[0];
 const opOk=c=>G.outposts&&G.outposts[c.op]&&opMembers(G,c.op).length?c:null;
@@ -97,31 +47,10 @@ Object.assign(EV,{
 function opCard(id){
   const o=G.outposts[id],b=BASES[id],M=opMembers(G,id);
   return `<div class="opcard"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</span></div>
-    <div class="row" style="gap:6px;font-size:11px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
+    <div class="row" style="gap:6px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
     <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${M.map(u=>tag(u)).join('')||'<span class="muted" style="font-size:12px">冇人駐守</span>'}</div>
     <div style="font-size:12px" class="muted">昨日：${esc(o.last||'未有紀錄')}</div>
     <div class="row"><button class="btn sm" data-opadd="${id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds||!reserveFree(G).length?'disabled':''}>派後備過去</button><button class="btn sm" data-opclose="${id}">撤銷分部</button></div></div>`;
-}
-function rCrew(){
-  G.outposts=G.outposts||{};
-  const A=act(G),Rs=reserveFree(G),D=Object.keys(G.gone),ops=Object.keys(G.outposts),cand=opCands(G);
-  const used={};G.units.forEach(u=>{if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k)(used[k]=used[k]||[]).push(nm(u))}});
-  const keys=Object.keys(ITEMS).filter(k=>G.inv[k]||used[k]);
-  $('#main').innerHTML=`
-   <div class="secth"><h2>據點內</h2><span class="muted type">${beds(G)}/${bedCap(G)}</span></div>
-   <div class="cards">${A.map(u=>tag(u)).join('')||'<span class="muted">冇人</span>'}</div>
-   <div class="secth"><h2>後備名單</h2><span class="muted">${Rs.length} 人 · 唔使食糧；可以派去分部</span></div>
-   <div class="cards">${Rs.map(u=>tag(u)).join('')||'<span class="muted">冇人。升級床位可以收留更多人。</span>'}</div>
-   <div class="secth"><h2>分部</h2><span class="muted">後備人員駐守其他據點，電腦每日自動分工、搜括、送物資返嚟</span>${cand.length?`<button class="btn sm" id="opnew">設立分部（${cand.length} 個地點）</button>`:''}</div>
-   ${ops.length?`<div class="opgrid">${ops.map(opCard).join('')}</div>`:`<p class="muted" style="margin:0">${cand.length?'撳「設立分部」揀地點。':'清場一個可以做據點嘅地點（例如街市、屋邨、五金舖），或者搬過據點之後，舊據點就可以設立分部。'}</p>`}
-   <div class="secth"><h2>裝備背包</h2><button class="btn sm" id="aeq">按工作自動配裝</button></div>
-   <div class="inv">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${esc(it.n)}</b><span class="chip">${SLOTS[it.slot]} · 重 ${it.w}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:11px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.aff?` · 專精：${it.aff.map(a=>esc(CH[a].n)).join('、')}`:''}</div></div>`}).join('')||'<span class="muted">背包空空。</span>'}</div>
-   ${D.length?`<div class="secth"><h2>離開咗嘅人</h2></div><div class="cards">${D.map(id=>tag(id,true)).join('')}</div>`:''}`;
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openUnit(b.dataset.open));
-  $('#aeq').onclick=()=>{const n=autoEquip();save();render();toast(n?`已重新配裝：${n} 人有變動`:'而家已經係最好配搭')};
-  const on=$('#opnew');if(on)on.onclick=openOpNew;
-  document.querySelectorAll('[data-opadd]').forEach(b=>b.onclick=()=>openOpAdd(b.dataset.opadd));
-  document.querySelectorAll('[data-opclose]').forEach(b=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='再撳一次確認';b.classList.add('danger');return}opMembers(G,b.dataset.opclose).forEach(u=>u.op=null);delete G.outposts[b.dataset.opclose];save();render();toast('分部已撤銷，人員返回後備名單')}});
 }
 function openOpNew(){
   const cand=opCands(G);

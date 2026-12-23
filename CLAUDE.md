@@ -30,12 +30,12 @@ README.md       ← 玩家介紹
 | `2d_water.js` | 水資源：城門水塘、蒸餾水廠、海水化淡廠（`LOCS` 同 `BASES`），中後期地點加水 |
 | `3_engine.js` | 核心：`fxOf`（特質效果，有 cache `FXC`）、`statB`/`stat`、`apt`、`eff`、`forecast`、`hordeBase`、**`endDay`**（每日結算）、`autoAssign`、`relocate`、`canMove`。`CAPB`（隊長加能力 cache）喺 `stat` 入面用 |
 | `4_events.js` `4b_events.js` | `EV` 事件表。有 `w` 嘅係隨機事件，`pre` 決定出唔出；`opts` 係選項，有 `l`/`req`/`fx` |
-| `5_ui.js` | `fresh()` 新遊戲、`save`/`load`、`modal()`、`closeOv()`、`render()`、`doEnd`（每日報告）、`showQueue`、抽卡 `pull()`、`go()` |
+| `5_ui.js` | 存檔（`save`、`load`、`exportSave`／`importSave`）、`safely(what,fn)`（出錯就還原 `G` 兼彈錯誤視窗，結算同事件都用佢）、`toast(t,undo)`、ⓘ `tip(t)`、`modal()`、「更多」分頁 `moreTabs`、每日報告 `doEnd`、`showQueue`、抽卡 `pull()` |
 | `6_fig.js` | SVG 人物：`LOOK`（髮型、髮色、衫色、膚色、配件）、`fig(u,job,bust)`、`animalSVG`、`av()`、`tok()` |
 | `6b_cast.js` | 第二批 47 個角色 `CAST2`（每行最後一欄係陣營字）、佢哋嘅 `LOOK`、寵物顏色 `PETC` |
 | `7_gear.js` `7b_more.js` | 裝備 `ITEMS`、稀有度、專屬套裝 `SETS`、裝備抽獎 `pullGear`、廣播頁 `rRadio`、`autoEquip`、`go` |
 | `8_ach.js` | 獎章 `ACH`、致敬劇本 `SCRIPTS`、`render` 覆寫（加入 ach 頁） |
-| `8b_layout.js` | 據點頁 `rBase`：第一行係 章節｜搜括地點同維修項目｜今晚；平面圖（拖人調工 `startDrag`）。`fitPlan` 喺桌面版（>900px）將平面圖高度定死喺視窗剩低嘅位（`.plan.fit`），人多就喺區域入面捲，成頁永遠唔使捲。桌面版右邊狀態欄 `sideBase`：撳人（`INFO`）顯示狀態，冇揀人就列出據點成員；`showPop` 喺度覆寫，手機版先用浮窗 |
+| `8b_layout.js` | 據點頁 `rBase`、平面圖拖人 `startDrag`、`fitPlan`（電腦版一版睇晒）。右邊 `sideBase`：撳人顯示狀態，冇揀人就列出 `todoList()`「今日要處理」。`openStory`、`openBaseInfo` 放次要資料 |
 | `8c_outpost.js` | 分部基本：`opMembers`、`reserveFree`、`opRoles`，同 `op_trade`/`op_help`/`op_raid`/`op_rebel` 事件 |
 | `9a_char.js` | Diablo 式角色面板 `openUnit`、槍械精通 `GUNNERS`、綁定裝備 `BOUND`、個人背包 `BITEMS`、修仙 |
 | `9b_crew.js` | 倖存者頁 `rCrew`：三國志式大地圖，只有地點標記（`.mnode.mk`，`mkHTML`，種類由 `locKind` 判斷：main／op／sq／cand／uncl／site／fog）。撳標記揀地點（`SELLOC`），右邊 `locSide` 顯示詳情同駐守嘅人；後備名單喺地圖下面。拖人 `crewDrag`/`crewMove`、標記排位 `fitNodes`（行兩次）、拖標記 `nodeDrag`、成頁高度 `fitCrew`、右邊闊度 `SIDEW`（`resDrag`）。裝備背包同離開咗嘅人用 `openInv`／`openGone` 彈窗 |
@@ -48,7 +48,7 @@ README.md       ← 玩家介紹
 
 後面嘅檔案經常覆寫前面嘅函數，有兩種寫法：
 
-1. **同名 `function` 再宣告一次**：因為全部係同一個 script，最後一個生效，而且係 hoist 嘅。例如 `rCrew`、`simOutposts`、`opCands`、`openUnit`。
+1. **唔好再宣告同名 `function`**：舊版本會變死碼。直接改原本嗰個；`tests/smoke.py` 會檢查。
 2. **包一層**：`{const _x=fn; fn=function(){...; return _x.apply(this,arguments)}}`。例如 `render`、`save`、`endDay`、`eff`、`relocate`、`addItem`。
 
 **陷阱：**
@@ -164,6 +164,16 @@ sh build.sh && python3 tests/smoke.py
 - **名字顏色**：跟稀有度，用 `.rn.UR/SSR/SR/R/C`。
 - **寵物**：貓狗唔識講嘢，唔佔床位，唔做煮飯、維修、醫療。
 - **人工**：唔好用真實在世人物，亦唔好用有版權嘅角色名。歷史人物同神話人物可以用。
+
+## 版面規則
+
+- **四個分頁**：據點、地圖、招募、更多（獎章、日誌、存檔同說明）。唔好再加頂層分頁。
+- **橙色只用喺主掣同揀咗嘅項目**，標題同標籤用 `--bone`／`--dust`。
+- **字級只用 12、14、16、20、28px**，最細 12px。
+- **長說明用 `tip()`**，唔好直接放喺頁面。
+- **有分頁嘅彈窗要固定高度**（`.modal.fixed`），轉分頁唔可以郁。
+- **手機唔可以靠拖**：每樣拖得嘅嘢都要有撳得到嘅做法（例如角色面板「調去」）。
+- 統一叫「陣營」，唔好寫「陣形」。
 
 ## 已知可以再做嘅嘢
 

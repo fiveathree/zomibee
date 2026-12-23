@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="喪屍末日回合制生存遊戲：廣播招募倖存者，分配搜括、巡邏、保安、維修、煮飯、醫療，撐過每一晚。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* Layout: a shelter logbook under sodium streetlight — sticky header with supply tally + hazard band, tabbed views, survivor rows as manila ID tags */
 :root{
@@ -18,7 +18,7 @@
   --blood:#e0503b; --bile:#a6c94e; --steel:#86afcf; --calm:#7fcf9a;
   --f-disp:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --f-type:"Special Elite","Courier New",ui-monospace,monospace;
+  --f-type:var(--f-body);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -34,9 +34,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(20,17,14,.94);backdrop-filter:blur(8px)}
 header::after{content:"";display:block;height:5px;background:repeating-linear-gradient(-45deg,var(--sodium) 0 10px,#2a1f12 10px 20px);opacity:.85}
 .hbar{display:flex;align-items:center;gap:10px 16px;padding-block:10px 8px;flex-wrap:wrap}
-.logo{font-family:var(--f-disp);font-weight:900;font-size:22px;letter-spacing:.06em;line-height:1;display:flex;align-items:baseline;gap:8px}
+.logo{font-family:var(--f-disp);font-weight:900;font-size:20px;letter-spacing:.06em;line-height:1;display:flex;align-items:baseline;gap:8px}
 .logo small{font-family:var(--f-type);font-size:12px;color:var(--sodium);letter-spacing:.12em;font-weight:400}
-.daystamp{font-family:var(--f-type);font-size:13px;color:var(--dust);border:1px dashed var(--line2);padding:2px 8px;border-radius:3px}
+.daystamp{font-family:var(--f-type);font-size:14px;color:var(--dust);border:1px dashed var(--line2);padding:2px 8px;border-radius:3px}
 .daystamp b{color:var(--sodium2);font-weight:400;font-size:16px}
 .tabs{display:flex;gap:2px;margin-left:auto}
 .tabs button{padding:6px 12px;border-radius:4px;color:var(--dust);font-weight:700;font-size:14px}
@@ -45,13 +45,13 @@ header::after{content:"";display:block;height:5px;background:repeating-linear-gr
 .sp{display:flex;align-items:center;gap:5px;background:var(--slab);border:1px solid var(--line);border-radius:4px;padding:2px 8px 2px 6px;font-size:12px;color:var(--dust)}
 .sp b{font-family:var(--f-type);font-weight:400;color:var(--bone);font-size:14px;font-variant-numeric:tabular-nums}
 .sp.low b{color:var(--blood)}
-.sp i{font-style:normal;width:16px;height:16px;border-radius:3px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#1c1206}
+.sp i{font-style:normal;width:16px;height:16px;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#1c1206}
 
 main{padding-block:18px 60px}
 h2{font-family:var(--f-disp);font-weight:900;font-size:20px;margin:0;text-wrap:balance;letter-spacing:.03em}
 h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .muted{color:var(--dust)}
-.lbl{font-size:11px;letter-spacing:.14em;color:var(--dust);text-transform:uppercase}
+.lbl{font-size:12px;letter-spacing:.14em;color:var(--dust);text-transform:uppercase}
 .type{font-family:var(--f-type)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:5px;background:var(--slab2);border:1px solid var(--line2);font-weight:700;font-size:14px}
@@ -63,7 +63,6 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .btn.sm{padding:5px 10px;font-size:12px}
 
 .panel{background:var(--slab);border:1px solid var(--line);border-radius:8px;padding:14px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .stack{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -71,19 +70,15 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 /* chapter */
 .chap{position:relative;padding:7px 12px;border-radius:8px;background:linear-gradient(120deg,#2b2016,#1b1712 70%);border:1px solid var(--line2)}
 .chl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.chap .no{font-family:var(--f-type);color:var(--sodium);font-size:13px;letter-spacing:.1em}
-.chap h2{font-size:18px}
-.chap .src{font-size:11px;color:var(--dust);border:1px solid var(--line2);border-radius:3px;padding:0 5px}
-.chd{flex-basis:100%;font-size:12px;color:var(--dust)}
-.chd summary{cursor:pointer;width:max-content}
-.chd p{margin:6px 0 0;text-wrap:pretty}
-.chd p b{color:var(--bone)}
+.chap .no{font-family:var(--f-type);color:var(--sodium);font-size:14px;letter-spacing:.1em}
+.chap h2{font-size:20px}
+.chap .src{font-size:12px;color:var(--dust);border:1px solid var(--line2);border-radius:3px;padding:0 5px}
 .nxt{font-size:12px;color:var(--sodium2)}
-.goal{display:flex;gap:6px;align-items:center;font-size:13px}
-.goal .chk{width:15px;height:15px;border:1.5px solid var(--sodium);border-radius:3px;display:grid;place-items:center;font-size:10px;color:#1c1206;flex:none}
+.goal{display:flex;gap:6px;align-items:center;font-size:14px}
+.goal .chk{width:15px;height:15px;border:1.5px solid var(--sodium);border-radius:3px;display:grid;place-items:center;font-size:12px;color:#1c1206;flex:none}
 .peek{display:flex;flex-direction:column;gap:8px;background:var(--slab2);border:1px solid var(--sodium);border-radius:6px;padding:10px;margin:8px 0 10px}
 .pkst{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.pkst div{background:var(--slab);border-radius:4px;padding:3px 0;text-align:center;font-size:10px;color:var(--dust);line-height:1.2}
+.pkst div{background:var(--slab);border-radius:4px;padding:3px 0;text-align:center;font-size:12px;color:var(--dust);line-height:1.2}
 .pkst b{display:block;font-family:var(--f-type);font-weight:400;font-size:14px;color:var(--bone)}
 @media (max-width:420px){.pkst{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .goal.done .chk{background:var(--sodium)}
@@ -92,20 +87,20 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fc div{background:var(--slab2);border-radius:6px;padding:8px 10px}
 .fc b{display:block;font-family:var(--f-type);font-weight:400;font-size:20px;font-variant-numeric:tabular-nums}
-.fc span{font-size:11px;color:var(--dust)}
+.fc span{font-size:12px;color:var(--dust)}
 .fc .bad b{color:var(--blood)}.fc .ok b{color:var(--calm)}
 
 /* survivor rows */
 .urow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px;border-radius:8px;background:var(--slab);border:1px solid var(--line)}
 .urow.off{opacity:.55}
 .urow .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
-.urow .who b{font-size:15px}
+.urow .who b{font-size:16px}
 .bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
-.bar{font-size:10px;color:var(--dust);display:flex;flex-direction:column;gap:2px}
+.bar{font-size:12px;color:var(--dust);display:flex;flex-direction:column;gap:2px}
 .bar s{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden;text-decoration:none}
 .bar s i{display:block;height:100%;border-radius:3px}
 .chips{display:flex;gap:4px;flex-wrap:wrap}
-.chip{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dust);white-space:nowrap}
+.chip{font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dust);white-space:nowrap}
 .chip.bad{border-color:var(--blood);color:var(--blood)}
 .chip.inf{border-color:var(--bile);color:var(--bile)}
 .chip.good{border-color:var(--calm);color:var(--calm)}
@@ -113,25 +108,24 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .jobs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
 @media (max-width:560px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .jb{padding:5px 2px;border-radius:5px;background:var(--slab2);border:1px solid var(--line);font-size:12px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.jb em{font-style:normal;font-family:var(--f-type);font-size:13px}
+.jb em{font-style:normal;font-family:var(--f-type);font-size:14px}
 .jb[aria-pressed="true"]{background:var(--sodium);border-color:var(--sodium);color:#1c1206}
 .jb[aria-pressed="true"] em{color:#1c1206!important}
 .jb:disabled{opacity:.35;cursor:not-allowed}
 .gS{color:#ffb8f5}.gA{color:var(--sodium2)}.gB{color:var(--calm)}.gC{color:var(--steel)}.gD{color:var(--dust)}
 
 /* avatar tag */
-.av{--c1:#6b6257;--c2:#3c352d;width:46px;height:56px;border-radius:5px 5px 5px 14px;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;position:relative;font-family:var(--f-disp);font-weight:900;font-size:24px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:none;grid-row:span 2}
+.av{--c1:#6b6257;--c2:#3c352d;width:46px;height:56px;border-radius:5px 5px 5px 14px;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;position:relative;font-family:var(--f-disp);font-weight:900;font-size:28px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:none;grid-row:span 2}
 .av::before{content:"";position:absolute;top:5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ash);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
-.av span{position:absolute;bottom:2px;right:4px;font-family:var(--f-type);font-size:10px;font-weight:400}
+.av span{position:absolute;bottom:2px;right:4px;font-family:var(--f-type);font-size:12px;font-weight:400}
 .r-UR{--c1:#f2a6e6;--c2:#6c4fc2}.r-SSR{--c1:#f2c552;--c2:#9a6510}.r-SR{--c1:#a77ff0;--c2:#4c2c8f}.r-R{--c1:#6fa0e8;--c2:#25477e}.r-C{--c1:#8d867c;--c2:#47413a}
 .av.dead{filter:grayscale(1) brightness(.6)}
-.rk{font-family:var(--f-type);font-size:11px;padding:0 5px;border-radius:3px;color:#1c1206}
+.rk{font-family:var(--f-type);font-size:12px;padding:0 5px;border-radius:3px;color:#1c1206}
 .rk.UR{background:linear-gradient(90deg,#ffc3f3,#b9e9ff,#fff1b0)}.rk.SSR{background:#f2c552}.rk.SR{background:#b993ff}.rk.R{background:#7eaaf0}.rk.C{background:#a59e93}
-.stars{color:var(--sodium);font-size:11px;letter-spacing:1px}
+.stars{color:var(--sodium);font-size:12px;letter-spacing:1px}
 
 /* settings selects */
 .sel{width:100%;background:var(--slab2);color:var(--bone);border:1px solid var(--line2);border-radius:5px;padding:7px 8px;font:inherit}
-.field{display:flex;flex-direction:column;gap:4px}
 
 /* facilities */
 .fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -147,7 +141,7 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .tag .tt{display:flex;gap:8px;align-items:center}
 .tag .av{width:40px;height:48px;font-size:20px;grid-row:auto}
 .tag b{font-size:14px;line-height:1.2}
-.tag small{font-size:11px;color:#6a5a43;display:block}
+.tag small{font-size:12px;color:#6a5a43;display:block}
 .tag .chip{border-color:#8b7a5f;color:#5a4a33;background:rgba(255,255,255,.25)}
 .tag .chip.bad{border-color:#b33a28;color:#b33a28}.tag .chip.inf{border-color:#5f7e18;color:#5f7e18}
 .tag.res{background:#a9a08f;opacity:.85}
@@ -161,18 +155,18 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .dial{position:relative;aspect-ratio:1.7;max-width:100%;border-radius:14px;background:linear-gradient(180deg,#3a2f24,#211a13);border:1px solid var(--line2);overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
 .scale{position:relative;height:46px;border-radius:6px;background:#120e0a;border:1px solid #4d3f30;overflow:hidden}
 .scale::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,194,122,.5) 0 1px,transparent 1px 10px);mask:linear-gradient(180deg,#000 0 40%,transparent 40%)}
-.scale .nums{position:absolute;inset:auto 0 4px;display:flex;justify-content:space-around;font-family:var(--f-type);font-size:10px;color:var(--sodium2)}
+.scale .nums{position:absolute;inset:auto 0 4px;display:flex;justify-content:space-around;font-family:var(--f-type);font-size:12px;color:var(--sodium2)}
 .needle{position:absolute;top:0;bottom:0;width:2px;background:var(--blood);left:30%;box-shadow:0 0 8px var(--blood);transition:left 1.2s cubic-bezier(.3,1.4,.5,1)}
 .grill{flex:1;margin-top:12px;border-radius:8px;background:radial-gradient(circle,#0f0b08 1.6px,transparent 2px) 0 0/8px 8px,#2b2219}
 .rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .rate{background:var(--slab2);border-radius:6px;padding:6px;text-align:center}
 .rate b{font-family:var(--f-type);font-weight:400;display:block;font-size:14px}
-.rate span{font-size:11px;color:var(--dust)}
+.rate span{font-size:12px;color:var(--dust)}
 
 /* log */
 .log{font-family:var(--f-type);font-size:14px;line-height:1.7;background:#e6dbc4;color:#2a2117;border-radius:6px;padding:18px 18px 18px 46px;position:relative;background-image:repeating-linear-gradient(180deg,transparent 0 23px,rgba(80,110,150,.25) 23px 24px);background-color:#e6dbc4}
 .log::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1px;background:rgba(200,60,50,.5)}
-.log h4{margin:14px 0 2px;font-size:15px;color:#7a2a1c;font-weight:400}
+.log h4{margin:14px 0 2px;font-size:16px;color:#7a2a1c;font-weight:400}
 .log h4:first-child{margin-top:0}
 .log p{margin:0;max-width:70ch}
 
@@ -182,7 +176,7 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .modal.paper{background:#e6dbc4;color:#2a2117;border-color:#b9a582}
 .modal.paper .muted{color:#6a5a43}
 .modal.paper h2{color:#2a2117}
-.modal .story{font-family:var(--f-type);font-size:15px;line-height:1.75;white-space:pre-line}
+.modal .story{font-family:var(--f-type);font-size:16px;line-height:1.75;white-space:pre-line}
 .modal .eyebrow{font-family:var(--f-type);font-size:12px;letter-spacing:.2em;color:var(--sodium)}
 .modal.paper .eyebrow{color:#9a3a22}
 .opts{display:flex;flex-direction:column;gap:8px}
@@ -191,8 +185,8 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .opt:hover:not(:disabled){background:#fff3d6;border-color:#9a3a22}
 .opt:disabled{opacity:.45;cursor:not-allowed}
 .result{font-family:var(--f-type);background:rgba(154,58,34,.08);border-left:3px solid #9a3a22;padding:10px 12px;white-space:pre-line}
-.rep{display:flex;flex-direction:column;gap:4px;font-size:13px}
-.rep h4{margin:10px 0 2px;font-family:var(--f-disp);font-size:15px;color:var(--sodium2)}
+.rep{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.rep h4{margin:10px 0 2px;font-family:var(--f-disp);font-size:16px;color:var(--sodium2)}
 .rep h4:first-child{margin-top:0}
 .rep p{margin:0}
 .rep .b{color:var(--blood)}.rep .g{color:var(--calm)}.rep .y{color:var(--bile)}
@@ -213,15 +207,12 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .pc .back{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#3a2f24 0 8px,#2a2219 8px 16px);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--f-type);color:var(--sodium);font-size:12px}
 .pc .front{transform:rotateY(180deg)}
 .pc.g-UR .back{box-shadow:0 0 18px #f2a6e6}.pc.g-SSR .back{box-shadow:0 0 14px #f2c552}
-.badge{font-size:10px;font-family:var(--f-type);padding:0 5px;border-radius:3px;background:var(--blood);color:#fff;align-self:flex-start}
+.badge{font-size:12px;font-family:var(--f-type);padding:0 5px;border-radius:3px;background:var(--blood);color:#fff;align-self:flex-start}
 .badge.dup{background:#6b5a3e}
 
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--sodium);color:#1c1206;font-weight:700;padding:8px 16px;border-radius:6px;z-index:80;max-width:calc(100% - 32px);text-align:center}
-.statgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px}
-.statgrid s{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden;text-decoration:none}
-.statgrid s i{display:block;height:100%;background:var(--sodium)}
 .aptg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center}
-.aptg div{background:var(--slab2);border-radius:5px;padding:4px 0;font-size:11px;color:var(--dust)}
+.aptg div{background:var(--slab2);border-radius:5px;padding:4px 0;font-size:12px;color:var(--dust)}
 .aptg b{display:block;font-family:var(--f-type);font-weight:400;font-size:16px}
 
 /* floor plan */
@@ -238,19 +229,19 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .z-medic{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),#2b2826}
 .zh{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .zh b{font-family:var(--f-disp);font-size:14px}
-.zh span{font-size:11px;color:var(--sodium2)}
-.zp{font-size:10px;color:var(--dust);opacity:.75}
+.zh span{font-size:12px;color:var(--sodium2)}
+.zp{font-size:12px;color:var(--dust);opacity:.75}
 .toks{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:auto;padding-top:4px}
 .tok{display:flex;flex-direction:column;align-items:center;gap:1px;width:44px}
-.tok .d{width:32px;height:32px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;font-family:var(--f-disp);font-weight:900;font-size:15px;color:#fff;box-shadow:0 0 0 2px var(--ring,transparent),0 2px 4px rgba(0,0,0,.5);position:relative}
-.tok small{font-size:10px;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bone)}
+.tok .d{width:32px;height:32px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;font-family:var(--f-disp);font-weight:900;font-size:16px;color:#fff;box-shadow:0 0 0 2px var(--ring,transparent),0 2px 4px rgba(0,0,0,.5);position:relative}
+.tok small{font-size:12px;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bone)}
 .tok.sel .d{box-shadow:0 0 0 2px var(--sodium),0 0 14px var(--sodium)}
-.tok i{position:absolute;top:-4px;right:-7px;font-style:normal;font-size:9px;line-height:1.3;background:#ffb8f5;color:#1c1206;border-radius:3px;padding:0 3px;font-family:var(--f-type)}
-@media (max-width:560px){.plan{gap:4px;padding:4px;border-width:5px}.zone{padding:5px}.zh b{font-size:12px}.zp{display:none}.tok{width:36px}.tok .d{width:28px;height:28px;font-size:13px}.tok small{max-width:36px}}
+.tok i{position:absolute;top:-4px;right:-7px;font-style:normal;font-size:12px;line-height:1.3;background:#ffb8f5;color:#1c1206;border-radius:3px;padding:0 3px;font-family:var(--f-type)}
+@media (max-width:560px){.plan{gap:4px;padding:4px;border-width:5px}.zone{padding:5px}.zh b{font-size:12px}.zp{display:none}.tok{width:36px}.tok .d{width:28px;height:28px;font-size:14px}.tok small{max-width:36px}}
 /* figures, popover, gear */
 .av svg{width:100%;height:100%;position:absolute;inset:0;border-radius:inherit}
 .av{overflow:hidden;font-size:0}
-.av span{font-size:10px;z-index:1;text-shadow:0 1px 2px #000}
+.av span{font-size:12px;z-index:1;text-shadow:0 1px 2px #000}
 .av::before{z-index:2}
 .tok{position:relative;width:46px;display:flex;flex-direction:column;align-items:center}
 .tok svg{width:40px;height:56px;display:block;transition:transform .15s}
@@ -264,30 +255,26 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .pop-x{font-size:20px;line-height:1;color:var(--dust);padding:0 4px;align-self:flex-start}
 .pop .bars{gap:6px}
 .pkst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.pkst div{background:var(--slab2);border-radius:4px;padding:2px 0;text-align:center;font-size:10px;color:var(--dust);line-height:1.2}
-.pkst b{display:block;font-family:var(--f-type);font-weight:400;font-size:13px;color:var(--bone)}
-.pkst em{display:block;font-style:normal;font-size:9px;color:var(--calm)}
+.pkst div{background:var(--slab2);border-radius:4px;padding:2px 0;text-align:center;font-size:12px;color:var(--dust);line-height:1.2}
+.pkst b{display:block;font-family:var(--f-type);font-weight:400;font-size:14px;color:var(--bone)}
+.pkst em{display:block;font-style:normal;font-size:12px;color:var(--calm)}
 .pkst.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .eqline{display:flex;flex-wrap:wrap;gap:4px}
-.eqs{font-size:11px;background:var(--slab2);border-radius:3px;padding:1px 6px}
+.eqs{font-size:12px;background:var(--slab2);border-radius:3px;padding:1px 6px}
 .eqs.none{color:var(--dust)}.eqs.heavy{color:var(--blood)}
-.bigfig{width:72px;height:100px;flex:none;background:radial-gradient(circle at 50% 70%,rgba(255,162,58,.15),transparent 70%);border-radius:8px}
-.bigfig svg{width:100%;height:100%}
-.aptg em.eqp{display:block;font-style:normal;font-size:9px;color:var(--calm)}
-.eqrow{display:flex;gap:10px;align-items:center;padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}
-.eqrow .lbl{width:34px;flex:none}
+.aptg em.eqp{display:block;font-style:normal;font-size:12px;color:var(--calm)}
 .eqpick{text-align:left;background:var(--slab2);border:1px solid var(--line2);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .eqpick:hover{border-color:var(--sodium)}
 .eqpick.worn{border-style:dashed}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .ach{display:flex;gap:10px;align-items:flex-start;background:var(--slab);border:1px solid var(--line);border-radius:6px;padding:8px 10px;opacity:.6}
 .ach.got{opacity:1;border-color:var(--sodium)}
-.medal{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--slab2);color:var(--dust);border:2px solid var(--line2)}
+.medal{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--slab2);color:var(--dust);border:2px solid var(--line2)}
 .ach.got .medal{background:radial-gradient(circle at 35% 30%,#fff1c4,#f2c552 55%,#9a6510);color:#5a3a06;border-color:#f2c552}
 .tabs{flex-wrap:wrap}
 .chip.mut{border-color:#b07ad8;color:#c9a0ec}
 .mutline{margin-top:6px;font-size:12px;border:1px solid #b07ad8;background:rgba(176,122,216,.12);color:#d9c0f0;border-radius:5px;padding:5px 8px}
-.wornby{font-size:11px;color:var(--steel)}
+.wornby{font-size:12px;color:var(--steel)}
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .invi{background:var(--slab);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
 .plan{grid-auto-rows:minmax(104px,auto)}
@@ -298,53 +285,45 @@ h3{font-family:var(--f-disp);font-weight:700;font-size:16px;margin:0}
 .subtabs button[aria-pressed="true"]{background:var(--slab2);color:var(--sodium2);border-color:var(--sodium)}
 .dial.airdrop{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#4a3b28,#1b1510)}
 .crate{width:46%;aspect-ratio:1.3;background:repeating-linear-gradient(90deg,#7a5c34 0 14%,#6a4e2c 14% 15%);border:4px solid #4a3620;border-radius:4px;display:grid;place-items:center;box-shadow:0 -40px 0 -18px #c9c2b4;position:relative}
-.crate span{font-family:var(--f-type);color:#f2d9a6;letter-spacing:.2em;font-size:13px;background:#3a2a16;padding:2px 8px}
+.crate span{font-family:var(--f-type);color:#f2d9a6;letter-spacing:.2em;font-size:14px;background:#3a2a16;padding:2px 8px}
 .gcard{height:100%;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;min-height:130px}
-.gcard b{font-size:15px}.gcard small{font-size:11px;opacity:.9}.gcard .chip{color:#fff;border-color:rgba(255,255,255,.5)}
+.gcard b{font-size:16px}.gcard small{font-size:12px;opacity:.9}.gcard .chip{color:#fff;border-color:rgba(255,255,255,.5)}
 .setn{color:#fff3c4}
 .setline{font-size:12px;background:rgba(242,197,82,.12);border:1px solid rgba(242,197,82,.5);border-radius:5px;padding:5px 8px;color:#f2d38a}
 .invi.off{opacity:.5}
-.syn{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:13px}
-.syn-m{font-size:11px;color:var(--dust)}
+.syn{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px}
 .pc.g-UR .back{box-shadow:0 0 18px #f2a6e6}.pc.g-SSR .back{box-shadow:0 0 14px #f2c552}
 /* base layout v3 */
 .toprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
 @media (max-width:700px){.toprow{grid-template-columns:minmax(0,1fr)}}
 .fcmini{display:flex;align-items:center;gap:6px;background:var(--slab);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
-.fcmini .fcl{font-size:11px;letter-spacing:.1em}
+.fcmini .fcl{font-size:12px;letter-spacing:.1em}
 .fcmini div{background:var(--slab2);border-radius:5px;padding:3px 10px;text-align:center;min-width:70px}
-.fcmini b{display:block;font-family:var(--f-type);font-weight:400;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
-.fcmini span{font-size:10px;color:var(--dust)}
+.fcmini b{display:block;font-family:var(--f-type);font-weight:400;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums}
+.fcmini span{font-size:12px;color:var(--dust)}
 .fcmini .bad b{color:var(--blood)}.fcmini .ok b{color:var(--calm)}
 .opsbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;background:var(--slab);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .opsbar .op{display:flex;align-items:center;gap:6px;flex:1 1 280px;min-width:0}
-.opsbar .op .sel{padding:4px 6px;font-size:13px;min-width:0;flex:1}
+.opsbar .op .sel{padding:4px 6px;font-size:14px;min-width:0;flex:1}
 .opsbar .lbl{white-space:nowrap}
-.ophint{flex-basis:100%;font-size:11px;color:var(--dust);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .planwrap{margin-top:8px;padding:10px 12px}
-.planwrap h2{font-size:18px}
-.basestats{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;align-items:center}
-.bs{font-size:11px;background:var(--slab2);border-radius:4px;padding:2px 7px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.planwrap h2{font-size:20px}
+.bs{font-size:12px;background:var(--slab2);border-radius:4px;padding:2px 7px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .bs b{font-family:var(--f-type);font-weight:400;color:var(--sodium2);font-size:12px}
 .minibar{display:inline-block;width:56px;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
 .minibar i{display:block;height:100%}
-.basestats .hint{font-size:11px;color:var(--dust);margin-left:auto}
-.synbar{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--bone);margin-top:6px;padding:0 2px}
-.synbar b{color:var(--sodium2)}
-.synbar em{font-style:normal;color:var(--sodium2)}
 .planwrap .plan{grid-auto-rows:minmax(84px,auto)}
 @media (min-width:901px) and (min-height:600px){.planwrap .plan{min-height:max(320px,calc(100vh - 410px));grid-auto-rows:minmax(min-content,1fr)}.planwrap .zone{padding-block:4px}.planwrap .zp{display:none}.planwrap .toks{padding-top:0;margin-top:2px}}
-.zhint{font-size:10px;color:var(--dust);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0}
+.zhint{font-size:12px;color:var(--dust);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0}
 .zh{flex-wrap:nowrap;min-width:0}
-@media (min-width:901px) and (max-height:900px){main{padding-block:8px 16px}.chap{padding:4px 12px}.fcmini{padding:3px 8px}.fcmini b{font-size:15px}.opsbar{margin-top:6px;padding:4px 10px}.planwrap{margin-top:6px;padding:6px 10px}.planhead .btn.pri{padding:6px 14px}.basestats{margin:5px 0}.planwrap .plan{gap:4px;padding:4px;border-width:5px}.synbar{margin-top:4px}.supply{padding-bottom:5px}.hbar{padding-block:6px 4px}.planwrap .tok{width:40px}.planwrap .tok svg{width:32px;height:44px}.planwrap .tok small{font-size:9px}.planwrap .zh b{font-size:13px}}
+@media (min-width:901px) and (max-height:900px){main{padding-block:8px 16px}.chap{padding:4px 12px}.fcmini{padding:3px 8px}.fcmini b{font-size:16px}.opsbar{margin-top:6px;padding:4px 10px}.planwrap{margin-top:6px;padding:6px 10px}.planhead .btn.pri{padding:6px 14px}.basestats{margin:5px 0}.planwrap .plan{gap:4px;padding:4px;border-width:5px}.synbar{margin-top:4px}.supply{padding-bottom:5px}.hbar{padding-block:6px 4px}.planwrap .tok{width:40px}.planwrap .tok svg{width:32px;height:44px}.planwrap .tok small{font-size:12px}.planwrap .zh b{font-size:14px}}
 main{padding-block:12px 40px}
-.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .opcard{background:var(--slab);border:1px solid var(--line2);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .chip.opm,.chip.swapc{cursor:pointer}
 .chip.swapc:hover{border-color:var(--sodium);color:var(--sodium2)}
 .ov{cursor:default}
 @media (min-width:901px){main{padding-bottom:6px}}
-@media (min-width:901px) and (max-height:780px){.planwrap .tok{width:34px}.planwrap .tok svg{width:26px;height:36px}.planwrap .tok small{font-size:8px}.planhead h2{font-size:15px}.planhead .muted{display:none}.planhead .btn{padding:4px 10px;font-size:12px}.basestats .hint{display:none}.chd{display:none}.opsbar .sel{padding:2px 6px}.fcmini b{font-size:13px}.planwrap .plan{grid-auto-rows:minmax(min-content,1fr)}.zh b{font-size:12px}.zh span{font-size:10px}}
+@media (min-width:901px) and (max-height:780px){.planwrap .tok{width:34px}.planwrap .tok svg{width:26px;height:36px}.planwrap .tok small{font-size:12px}.planhead h2{font-size:16px}.planhead .muted{display:none}.planhead .btn{padding:4px 10px;font-size:12px}.basestats .hint{display:none}.chd{display:none}.opsbar .sel{padding:2px 6px}.fcmini b{font-size:14px}.planwrap .plan{grid-auto-rows:minmax(min-content,1fr)}.zh b{font-size:12px}.zh span{font-size:12px}}
 /* crew city map */
 .reszr{cursor:col-resize;touch-action:none;border-radius:4px;position:relative}.reszr::after{content:'';position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line2)}
 .reszr:hover::after,.crewgrid.resizing .reszr::after{background:var(--sodium);height:100%;top:0;margin-top:0}.crewgrid.resizing{user-select:none;cursor:col-resize}
@@ -352,11 +331,11 @@ main{padding-block:12px 40px}
 .city{position:relative;height:clamp(440px,calc(100vh - 230px),780px);border-radius:8px;overflow:hidden;border:1px solid var(--line2);
   background:linear-gradient(105deg,transparent 0 58%,rgba(70,110,150,.18) 58% 63%,transparent 63%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 64px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 64px),radial-gradient(circle at 50% 50%,#231d16,#14110d)}
 .mn-t{display:flex;flex-wrap:wrap;gap:2px 4px}
-.mn-l{font-size:10px;color:var(--dust);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mn-l{font-size:12px;color:var(--dust);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ctok{width:42px;display:flex;flex-direction:column;align-items:center;gap:1px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .chead{width:30px;height:30px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 0 0 2px var(--ring,transparent);display:block}
 .chead svg{width:100%;height:100%;display:block}
-.ctok small{font-size:9px;max-width:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctok small{font-size:12px;max-width:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctok.dragging{opacity:.25}
 .ctok.swaptarget .chead{box-shadow:0 0 0 2px #ff6a3a,0 0 10px #ff6a3a}
 .ctok.swaptarget svg{filter:drop-shadow(0 0 6px #ff6a3a) drop-shadow(0 0 2px #ff6a3a)}
@@ -369,8 +348,6 @@ details.panel summary{cursor:pointer}
 .tag .rn.UR,.modal.paper .rn.UR{background:none;color:#b03a9a}
 .tag .rn.SSR,.modal.paper .rn.SSR{color:#8a5a00}.tag .rn.SR,.modal.paper .rn.SR{color:#5a2fa8}.tag .rn.R,.modal.paper .rn.R{color:#2a5aa8}.tag .rn.C,.modal.paper .rn.C{color:#3a332a}
 .tag.gone .rn{color:#ccc!important;background:none}
-.grip{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
-.gr{color:var(--dust);font-size:13px;margin-right:2px;letter-spacing:-1px}
 @media (max-width:760px){.gr{display:none}.grip{cursor:default}}
 /* daily report */
 .modal.report{width:min(1400px,100%);max-height:calc(100vh - 32px);padding:14px 16px;gap:10px}
@@ -378,16 +355,12 @@ details.panel summary{cursor:pointer}
 .rephead>div:first-child{flex:1;min-width:160px}
 .rephead h2{font-size:20px}
 .rephead .night{padding:6px 14px;gap:14px}
-.rephead .night b{font-size:24px}
-.repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;overflow:auto;min-height:0;align-items:start}
-.repsec{background:var(--slab2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.45}
-.repsec h4{margin:0 0 2px;font-family:var(--f-disp);font-size:15px;color:var(--sodium2)}
-.repsec p{margin:0}
+.rephead .night b{font-size:28px}
 .repsec .b{color:var(--blood)}.repsec .g{color:var(--calm)}.repsec .y{color:var(--bile)}
 /* character sheet */
 .modal.sheet{width:min(1120px,100%);max-height:calc(100vh - 32px);padding:14px 16px;gap:8px;background:linear-gradient(180deg,#221c16,#17130f);border-color:#5a4a36}
 .sh-head{display:flex;gap:10px;align-items:flex-start}
-.sh-head h2{font-size:22px}
+.sh-head h2{font-size:20px}
 .sh-tabs{display:none;gap:4px}
 .sh-tabs button{flex:1;padding:6px;border-radius:5px;border:1px solid var(--line2);color:var(--dust);font-weight:700}
 .sh-tabs button[aria-selected="true"]{background:var(--slab2);color:var(--sodium2);border-color:var(--sodium)}
@@ -399,10 +372,10 @@ details.panel summary{cursor:pointer}
 .slot{position:absolute;width:78px;height:86px;border-radius:6px;background:linear-gradient(180deg,#2a221a,#15110d);border:2px solid var(--rc,#4a3c2c);box-shadow:inset 0 0 12px rgba(0,0,0,.8),0 0 10px color-mix(in srgb,var(--rc,#000) 40%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;cursor:pointer}
 .slot.empty{border-style:dashed;box-shadow:inset 0 0 12px rgba(0,0,0,.8)}
 .slot svg{width:38px;height:38px}
-.slot .slbl{position:absolute;top:2px;left:5px;font-size:9px;color:var(--dust);letter-spacing:.1em}
-.slot .slname{font-size:10px;line-height:1.15;text-align:center;color:var(--bone);max-width:72px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.slot .slbl{position:absolute;top:2px;left:5px;font-size:12px;color:var(--dust);letter-spacing:.1em}
+.slot .slname{font-size:12px;line-height:1.15;text-align:center;color:var(--bone);max-width:72px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .slot .plus{font-size:20px;color:var(--line2)}
-.slot .lock{position:absolute;bottom:-8px;font-size:9px;background:#ff8a5a;color:#1c1206;border-radius:3px;padding:0 4px}
+.slot .lock{position:absolute;bottom:-8px;font-size:12px;background:#ff8a5a;color:#1c1206;border-radius:3px;padding:0 4px}
 .slot.bound{cursor:not-allowed}
 .sl-w{left:10px;top:70px}.sl-a{right:10px;top:70px}.sl-t{left:50%;transform:translateX(-50%);bottom:12px}
 .wbar{display:flex;justify-content:space-between;font-size:12px;background:var(--slab2);border-radius:5px;padding:4px 8px;color:var(--dust)}
@@ -420,13 +393,13 @@ details.panel summary{cursor:pointer}
 .baggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .cell{aspect-ratio:1;border-radius:5px;background:linear-gradient(180deg,#221b14,#120e0a);border:1px solid #4a3c2c;box-shadow:inset 0 0 8px rgba(0,0,0,.8);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;min-width:0}
 .cell svg{width:58%;height:58%}
-.cell .cnt{position:absolute;right:3px;bottom:12px;font-family:var(--f-type);font-size:11px;color:#fff;text-shadow:0 1px 2px #000}
-.cell .cn{font-size:9px;color:var(--dust);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cell .cnt{position:absolute;right:3px;bottom:12px;font-family:var(--f-type);font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+.cell .cn{font-size:12px;color:var(--dust);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 button.cell:hover{border-color:var(--sodium)}
 .takes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.take{display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 2px;border-radius:5px;border:1px solid var(--line);background:var(--slab2);font-size:10px;position:relative}
+.take{display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 2px;border-radius:5px;border:1px solid var(--line);background:var(--slab2);font-size:12px;position:relative}
 .take svg{width:22px;height:22px}
-.take em{position:absolute;top:1px;right:3px;font-style:normal;font-family:var(--f-type);font-size:9px;color:var(--dust)}
+.take em{position:absolute;top:1px;right:3px;font-style:normal;font-family:var(--f-type);font-size:12px;color:var(--dust)}
 .take:disabled{opacity:.35}
 .sh-foot{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .swaprow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -434,10 +407,8 @@ button.cell:hover{border-color:var(--sodium)}
 .eqico svg{width:100%;height:100%}
 @media (max-width:860px){.sh-tabs{display:flex}.sh-body{grid-template-columns:minmax(0,1fr);overflow:auto}.sh-body section{display:none}.sh-body[data-tab="doll"] .sh-doll,.sh-body[data-tab="stat"] .sh-stat,.sh-body[data-tab="bag"] .sh-bag{display:flex}.modal.sheet{max-height:calc(100vh - 24px)}}
 /* base layout v2 */
-.basegrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;margin-top:14px}
 @media (max-width:900px){.basegrid{grid-template-columns:minmax(0,1fr)}}
 .side{gap:10px}.side .panel{padding:12px}
-.side .fc b{font-size:17px}
 .planhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .planhead .acts{gap:6px;justify-content:flex-end}
 .zh .zc{font-style:normal;margin-left:auto;font-family:var(--f-type);font-size:12px;color:var(--dust)}
@@ -466,12 +437,12 @@ button.cell:hover{border-color:var(--sodium)}
 .rv-back{transform:translateZ(-6px) rotateY(180deg);backface-visibility:hidden;filter:brightness(.2) drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 70%,transparent))}
 .rv-mid{filter:brightness(.28)}
 .rv-info{animation:rvUp .6s .35s ease-out both}
-.rv-name{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-disp);font-size:24px;font-weight:900}
-.rv-sub{color:var(--dust);font-size:13px}
-.rv-sk{margin:6px 0 0;font-size:13px}.rv-sk b{color:var(--rc)}
-.rv-txt{margin:4px 0 0;font-size:13px;color:var(--bone);opacity:.85}
+.rv-name{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-disp);font-size:28px;font-weight:900}
+.rv-sub{color:var(--dust);font-size:14px}
+.rv-sk{margin:6px 0 0;font-size:14px}.rv-sk b{color:var(--rc)}
+.rv-txt{margin:4px 0 0;font-size:14px;color:var(--bone);opacity:.85}
 .rv-set{margin:4px 0 0;font-size:12px;color:var(--sodium2)}
-.rv-hint{font-size:11px;color:var(--dust);opacity:.7}
+.rv-hint{font-size:12px;color:var(--dust);opacity:.7}
 .rv-dust{position:absolute;inset:0;pointer-events:none}
 .rv-dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--rc);box-shadow:0 0 8px var(--rc);opacity:0;animation:rvDust 4s linear infinite}
 @keyframes rvRays{to{transform:rotate(360deg)}}
@@ -492,18 +463,18 @@ button.cell:hover{border-color:var(--sodium)}
 .netsvg .ln.tmp{stroke:var(--sodium2);stroke-dasharray:4 4;animation:none}
 @keyframes lnflow{to{stroke-dashoffset:-32}}
 .netx{position:absolute;inset:0;pointer-events:none;z-index:1}
-.netx .lnx{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#2a2219;border:1px solid var(--sodium);color:var(--sodium2);font-size:10px;line-height:18px;padding:0;cursor:pointer;opacity:.75}
+.netx .lnx{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#2a2219;border:1px solid var(--sodium);color:var(--sodium2);font-size:12px;line-height:18px;padding:0;cursor:pointer;opacity:.75}
 .netx .lnx:hover{opacity:1;background:var(--blood);color:#fff}
 .lnkb{border:1px solid var(--line2);background:#1d1813;color:var(--sodium2);border-radius:4px;font-size:12px;line-height:1;padding:3px 5px;cursor:crosshair;touch-action:none}
 .lnkb.on,.lnkb:hover{background:var(--sodium);color:#1b1612}
-.capb{border:1px solid var(--line2);background:#1d1813;color:var(--bone);border-radius:10px;font-size:11px;padding:1px 7px;cursor:pointer;display:inline-flex;gap:4px;align-items:center;max-width:170px;overflow:hidden;white-space:nowrap}
-.capb em{font-style:normal;color:var(--sodium2);font-size:10px}
+.capb{border:1px solid var(--line2);background:#1d1813;color:var(--bone);border-radius:10px;font-size:12px;padding:1px 7px;cursor:pointer;display:inline-flex;gap:4px;align-items:center;max-width:170px;overflow:hidden;white-space:nowrap}
+.capb em{font-style:normal;color:var(--sodium2);font-size:12px}
 .capb.none{border-style:dashed;color:var(--sodium2)}
-.mn-c{display:flex;gap:4px;flex-wrap:wrap}.mn-c .chip{font-size:10px;padding:0 6px}
-.mn-links{display:none;font-size:11px}
+.mn-c{display:flex;gap:4px;flex-wrap:wrap}.mn-c .chip{font-size:12px;padding:0 6px}
+.mn-links{display:none;font-size:12px}
 .city.linking .mnode[data-key]{cursor:crosshair;outline:2px dashed var(--sodium2);outline-offset:2px}
 .mnode.linksrc{outline:2px solid var(--sodium)!important}
-.sqsel{font-size:11px;padding:2px 4px;background:#1d1813;color:var(--bone);border:1px solid var(--line2);border-radius:4px;max-width:220px}
+.sqsel{font-size:12px;padding:2px 4px;background:#1d1813;color:var(--bone);border:1px solid var(--line2);border-radius:4px;max-width:220px}
 .ctok{position:relative}
 .ctok .crown{position:absolute;top:-7px;left:50%;transform:translateX(-50%);color:#f2c552;font-size:12px;font-style:normal;text-shadow:0 0 3px #000,0 0 3px #000;z-index:1}
 .chip.bad{border-color:var(--blood);color:#ff9a8a}
@@ -513,52 +484,51 @@ button.cell:hover{border-color:var(--sodium)}
 .chip.pk{background:var(--sodium);color:#1b1612;border-color:var(--sodium)}
 .bulkbar{display:grid;grid-template-columns:2fr 2fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--sodium);border-radius:8px;overflow:hidden}
 .bulkbar>div{background:#1d1813;padding:8px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
-.bulkbar span{font-size:11px;color:var(--dust)}.bulkbar b{font-family:var(--f-disp);font-size:20px;color:var(--sodium2)}.bulkbar em{font-style:normal;font-size:11px;color:var(--dust)}.bulkbar em.ok{color:var(--calm)}
+.bulkbar span{font-size:12px;color:var(--dust)}.bulkbar b{font-family:var(--f-disp);font-size:20px;color:var(--sodium2)}.bulkbar em{font-style:normal;font-size:12px;color:var(--dust)}.bulkbar em.ok{color:var(--calm)}
 @media (max-width:560px){.bulkbar{grid-template-columns:1fr}}
 .distg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .distb{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line2);background:#1d1813;color:var(--bone);cursor:pointer}
-.distb b{font-family:var(--f-disp);font-size:16px;color:var(--sodium2)}.distb span{font-size:11px;color:var(--dust);line-height:1.4}
+.distb b{font-family:var(--f-disp);font-size:16px;color:var(--sodium2)}.distb span{font-size:12px;color:var(--dust);line-height:1.4}
 .distb:hover{border-color:var(--sodium);background:#2a2219}
-.idlew{font-size:10px;color:#ff9a8a}
+.idlew{font-size:12px;color:#ff9a8a}
 @media (max-width:560px){.distg{grid-template-columns:1fr}}
 .planrow{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:8px;margin-top:8px;align-items:stretch}.planrow>.planwrap{margin-top:0;min-width:0}
 .sidep{position:relative;padding:0;min-height:0}.sidein{position:absolute;inset:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.sidein h3{margin:0}
 .pop.sidepop{position:static;width:auto;border:0;box-shadow:none;padding:0;background:none}
-.roster{display:flex;flex-direction:column;gap:3px}
 .rost{display:grid;grid-template-columns:30px minmax(0,1fr) 84px;gap:6px;align-items:center;text-align:left;padding:3px 6px;border-radius:6px;border:1px solid transparent;background:#1d1813;color:var(--bone);cursor:pointer}.rost:hover{border-color:var(--sodium)}
-.rost-t{display:flex;flex-direction:column;min-width:0}.rost-t b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rost-t small{font-size:10px}
-.rost-b{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end}.rost-b s{display:block;width:100%;height:4px;background:#000;border-radius:2px;overflow:hidden;text-decoration:none}.rost-b i{display:block;height:100%;background:var(--calm)}.rost-b .chip{font-size:9px;padding:0 4px}
+.rost-t{display:flex;flex-direction:column;min-width:0}.rost-t b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rost-t small{font-size:12px}
+.rost-b{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end}.rost-b s{display:block;width:100%;height:4px;background:#000;border-radius:2px;overflow:hidden;text-decoration:none}.rost-b i{display:block;height:100%;background:var(--calm)}.rost-b .chip{font-size:12px;padding:0 4px}
 @media (max-width:900px){.planrow{grid-template-columns:minmax(0,1fr)}.sidep{display:none}}
 /* 倖存者頁：三國志式地圖 */
 .crewgrid{display:grid;grid-template-columns:minmax(0,1fr) 10px var(--sidew,300px);grid-template-rows:minmax(0,1fr) auto;gap:6px 3px;min-height:0}
 .crewgrid>.citywrap{grid-column:1;grid-row:1;min-height:0}.crewgrid>.reszr{grid-column:2;grid-row:1/3}.crewgrid>.crewside{grid-column:3;grid-row:1/3}.crewgrid>.reservep{grid-column:1;grid-row:2}
 .citywrap{gap:6px;padding:8px 10px}.citywrap .city{flex:1;height:auto;min-height:260px}
-.cw-h{justify-content:space-between;gap:6px 10px}.cw-h h2{margin:0}.cw-tip{font-size:11px;flex:1;min-width:200px}
+.cw-h{justify-content:space-between;gap:6px 10px}.cw-h h2{margin:0}.cw-tip{font-size:12px;flex:1;min-width:200px}
 .crewside{position:relative;padding:0;min-height:0}
 .reservep{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow:auto;padding:8px 10px}.reservep h3{margin:0}
-.ls-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ls-h h3{margin:0;font-family:var(--f-disp);font-size:18px}
+.ls-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ls-h h3{margin:0;font-family:var(--f-disp);font-size:20px}
 .ls .mn-links{display:block}.ls .mn-t{gap:4px 6px}
-.ls-drop{border:2px dashed var(--sodium2);border-radius:8px;padding:18px 10px;text-align:center;color:var(--sodium2);display:flex;flex-direction:column;gap:2px}.ls-drop small{color:var(--dust);font-size:11px}
+.ls-drop{border:2px dashed var(--sodium2);border-radius:8px;padding:18px 10px;text-align:center;color:var(--sodium2);display:flex;flex-direction:column;gap:2px}.ls-drop small{color:var(--dust);font-size:12px}
 .crewside .ls.drop{outline:2px dashed var(--sodium2);outline-offset:-4px}.crewside .ls.hover{background:rgba(242,197,82,.06)}
 .mnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-.mk-i{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#2a231b;border:2px solid var(--line2);color:var(--bone);box-shadow:0 3px 10px rgba(0,0,0,.6);font-family:var(--f-disp)}
-.mk-n{font-size:11px;white-space:nowrap;background:rgba(14,11,8,.85);padding:0 5px;border-radius:4px;color:var(--bone);line-height:1.5}
-.mk-b{position:absolute;right:-9px;top:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--sodium);color:#1b1612;font:700 10px/17px var(--f-body,sans-serif);text-align:center;padding:0 3px;font-style:normal}
-.mk-w{position:absolute;left:-7px;top:-7px;width:15px;height:15px;border-radius:50%;background:var(--blood);color:#fff;font:700 10px/15px sans-serif;text-align:center;font-style:normal}
-.mnode.main{z-index:3}.mnode.main .mk-i{width:42px;height:42px;font-size:20px;border-color:var(--sodium);background:#3a2a12;color:var(--sodium2)}.mnode.main .mk-n{font-size:13px;color:var(--sodium2);font-weight:700}
+.mk-i{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:#2a231b;border:2px solid var(--line2);color:var(--bone);box-shadow:0 3px 10px rgba(0,0,0,.6);font-family:var(--f-disp)}
+.mk-n{font-size:12px;white-space:nowrap;background:rgba(14,11,8,.85);padding:0 5px;border-radius:4px;color:var(--bone);line-height:1.5}
+.mk-b{position:absolute;right:-9px;top:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--sodium);color:#1b1612;font:700 12px/17px var(--f-body);text-align:center;padding:0 3px;font-style:normal}
+.mk-w{position:absolute;left:-7px;top:-7px;width:15px;height:15px;border-radius:50%;background:var(--blood);color:#fff;font:700 12px/15px var(--f-body);text-align:center;font-style:normal}
+.mnode.main{z-index:3}.mnode.main .mk-i{width:42px;height:42px;font-size:20px;border-color:var(--sodium);background:#3a2a12;color:var(--sodium2)}.mnode.main .mk-n{font-size:14px;color:var(--sodium2);font-weight:700}
 .mnode.op .mk-i{width:34px;height:34px;font-size:16px;border-color:var(--lc,var(--calm));color:var(--lc,var(--calm));background:#1f2418}.mnode.op .mk-n{font-weight:700}
 .mnode.sq .mk-i{width:34px;height:34px;font-size:16px;border-color:#b8402f;color:#ff7a5a;background:#2a1612}
 .mnode.cand .mk-i{border-style:dashed;border-color:var(--sodium2);color:var(--sodium2)}
-.mnode.uncl .mk-i{font-size:10px;color:var(--dust);background:#1c1915}.mnode.uncl .mk-n,.mnode.site .mk-n{color:var(--dust)}
-.mnode.site .mk-i{width:22px;height:22px;font-size:10px;color:var(--dust);background:#1c1915}
-.mnode.fog{opacity:.45}.mnode.fog .mk-i{width:24px;height:24px;font-size:11px;background:#0e0c0a;border-style:dotted;color:var(--dust)}.mnode.fog .mk-n{display:none}
+.mnode.uncl .mk-i{font-size:12px;color:var(--dust);background:#1c1915}.mnode.uncl .mk-n,.mnode.site .mk-n{color:var(--dust)}
+.mnode.site .mk-i{width:22px;height:22px;font-size:12px;color:var(--dust);background:#1c1915}
+.mnode.fog{opacity:.45}.mnode.fog .mk-i{width:24px;height:24px;font-size:12px;background:#0e0c0a;border-style:dotted;color:var(--dust)}.mnode.fog .mk-n{display:none}
 .mnode.on .mk-i{box-shadow:0 0 0 3px var(--sodium2),0 0 16px var(--sodium)}.mnode.on .mk-n{background:var(--sodium);color:#1b1612}
 .mnode:hover .mk-i{filter:brightness(1.25)}
 .mnode.drop .mk-i{outline:2px dashed var(--sodium2);outline-offset:3px}.mnode.hover .mk-i{box-shadow:0 0 0 3px var(--sodium),0 0 18px var(--sodium)}
-.mklegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--dust)}.mklegend span{display:inline-flex;align-items:center;gap:4px}
-.lg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-style:normal;font-size:9px;border:1px solid var(--line2);background:#2a231b}.lg.main{color:var(--sodium2);border-color:var(--sodium)}.lg.op{color:var(--calm);border-color:var(--calm)}.lg.sq{color:#ff7a5a;border-color:#b8402f}.lg.cand{color:var(--sodium2);border-style:dashed;border-color:var(--sodium2)}.lg.fog{opacity:.6;border-style:dotted}
+.mklegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dust)}.mklegend span{display:inline-flex;align-items:center;gap:4px}
+.lg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-style:normal;font-size:12px;border:1px solid var(--line2);background:#2a231b}.lg.main{color:var(--sodium2);border-color:var(--sodium)}.lg.op{color:var(--calm);border-color:var(--calm)}.lg.sq{color:#ff7a5a;border-color:#b8402f}.lg.cand{color:var(--sodium2);border-style:dashed;border-color:var(--sodium2)}.lg.fog{opacity:.6;border-style:dotted}
 .mnode.moving{z-index:10}
-@media (max-width:760px){.crewgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.crewgrid>*{grid-column:1!important;grid-row:auto!important}.reszr{display:none}.citywrap .city{height:420px;flex:none}.mk-n{font-size:9px;padding:0 3px}.mk-i{width:24px;height:24px;font-size:11px}.mnode.main .mk-i{width:32px;height:32px;font-size:15px}.mnode.op .mk-i,.mnode.sq .mk-i{width:28px;height:28px;font-size:13px}.mnode.main .mk-n{font-size:11px}.crewside .sidein{position:static}.reservep{max-height:none}.cw-tip{display:none}}
+@media (max-width:760px){.crewgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.crewgrid>*{grid-column:1!important;grid-row:auto!important}.reszr{display:none}.citywrap .city{height:420px;flex:none}.mk-n{font-size:12px;padding:0 3px}.mk-i{width:24px;height:24px;font-size:12px}.mnode.main .mk-i{width:32px;height:32px;font-size:16px}.mnode.op .mk-i,.mnode.sq .mk-i{width:28px;height:28px;font-size:14px}.mnode.main .mk-n{font-size:12px}.crewside .sidein{position:static}.reservep{max-height:none}.cw-tip{display:none}}
 /* 據點頁 v4：第一行 章節｜搜括維修｜今晚；平面圖用頭像，桌面版高度定死唔使捲 */
 .toprow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}
 .toprow .opsbar{margin-top:0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;padding:4px 10px;justify-content:center}.toprow .opsbar .op{flex:none}
@@ -566,41 +536,116 @@ button.cell:hover{border-color:var(--sodium)}
 @media (max-width:700px){.toprow{grid-template-columns:minmax(0,1fr)}.toprow .opsbar{grid-row:auto}}
 .tok .th{width:30px;height:30px;border-radius:50%;overflow:hidden;display:block;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 0 0 2px var(--ring,transparent),0 2px 4px rgba(0,0,0,.5)}
 .tok .th svg,.planwrap .tok .th svg{width:100%!important;height:100%!important}
-.tok,.planwrap .tok{width:40px}.tok small,.planwrap .tok small{font-size:9px;margin-top:1px}.tok i{top:-3px;right:0}
+.tok,.planwrap .tok{width:40px}.tok small,.planwrap .tok small{font-size:12px;margin-top:1px}.tok i{top:-3px;right:0}
 .tok.sel .th{box-shadow:0 0 0 2px var(--sodium),0 0 10px var(--sodium)}
 .planwrap .plan.fit{min-height:0!important;grid-auto-rows:minmax(0,auto)!important}.plan.fit .zone{min-height:0;overflow:hidden auto}
 .plan.fit .toks{gap:2px 4px}
-.errbox{background:#0d0a08;border:1px solid var(--line2);border-radius:6px;padding:8px;font-size:11px;white-space:pre-wrap;max-height:30vh;overflow:auto;margin:0;color:#ff9a8a}
+.errbox{background:#0d0a08;border:1px solid var(--line2);border-radius:6px;padding:8px;font-size:12px;white-space:pre-wrap;max-height:30vh;overflow:auto;margin:0;color:#ff9a8a}
 /* 開新一局、過場畫面 */
 .ngopt.on{border-color:var(--sodium);background:#2a2219;box-shadow:0 0 0 1px var(--sodium)}.ngopt[disabled]{opacity:.45;cursor:not-allowed}
-.ngopt em{font-style:normal;font-size:11px;color:var(--bone)}.ngopt .nglock{color:var(--dust)}.ngpick{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ngpick .sel{width:auto;padding:1px 4px;font-size:11px}
-.ngshuf{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}.ngshuf small{display:block;color:var(--dust);font-size:11px}.ngshuf.off{opacity:.5;cursor:not-allowed}
+.ngopt em{font-style:normal;font-size:12px;color:var(--bone)}.ngopt .nglock{color:var(--dust)}.ngpick{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ngpick .sel{width:auto;padding:1px 4px;font-size:12px}
+.ngshuf{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}.ngshuf small{display:block;color:var(--dust);font-size:12px}.ngshuf.off{opacity:.5;cursor:not-allowed}
 .ach.old{opacity:.85;border-style:dashed}.ach.old .medal{color:#c9a23a;border-color:#7a5a20}
 .chcard{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;cursor:pointer;background:radial-gradient(ellipse at center,#2a1d12 0%,#0b0907 72%);animation:ccfade .5s ease both}
 .cc-in{max-width:640px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .cc-no{font-family:var(--f-type);letter-spacing:.5em;color:var(--sodium);font-size:14px;animation:ccup .6s .2s both}
 .cc-t{font-family:var(--f-disp);font-size:clamp(40px,9vw,88px);line-height:1.1;margin:0;color:var(--bone);letter-spacing:.08em;text-shadow:0 0 30px rgba(242,197,82,.35);animation:ccup .8s .4s both}
 .cc-src{border:1px solid var(--sodium2);color:var(--sodium2);border-radius:20px;padding:2px 14px;font-size:12px;animation:ccup .6s .7s both}
-.cc-p{color:var(--bone);opacity:.88;line-height:1.8;font-size:15px;margin:6px 0 0;animation:ccup .8s .9s both}
-.cc-goal{color:var(--sodium2);font-size:13px;border-top:1px solid var(--line2);padding-top:10px;animation:ccup .6s 1.2s both}
-.cc-tap{margin-top:14px;font-size:11px;color:var(--dust);animation:ccblink 1.6s 1.6s infinite both}
+.cc-p{color:var(--bone);opacity:.88;line-height:1.8;font-size:16px;margin:6px 0 0;animation:ccup .8s .9s both}
+.cc-goal{color:var(--sodium2);font-size:14px;border-top:1px solid var(--line2);padding-top:10px;animation:ccup .6s 1.2s both}
+.cc-tap{margin-top:14px;font-size:12px;color:var(--dust);animation:ccblink 1.6s 1.6s infinite both}
 @keyframes ccfade{from{opacity:0}to{opacity:1}}@keyframes ccup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes ccblink{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.chcard,.chcard *{animation:none!important}}
 .ngmodal{max-height:calc(100vh - 24px);overflow:auto}.ngshuf input{flex:none;margin-top:3px}
-.ngmods{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}.ngmods .chip{cursor:pointer}.ngmods .chip small{color:inherit;opacity:.75;font-size:10px}.ngmods .chip[disabled]{opacity:.4;cursor:not-allowed}.ngmods.off .lbl{opacity:.5}
+.ngmods{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}.ngmods .chip{cursor:pointer}.ngmods .chip small{color:inherit;opacity:.75;font-size:12px}.ngmods .chip[disabled]{opacity:.4;cursor:not-allowed}.ngmods.off .lbl{opacity:.5}
 @media (max-width:560px){.distg .ngopt{padding:8px 10px}}
 .ngmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ngmode{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--line2);background:#1d1813;color:var(--bone);cursor:pointer}
-.ngmode b{font-family:var(--f-disp);font-size:15px;color:var(--sodium2)}.ngmode small{font-size:11px;color:var(--dust)}.ngmode:hover{border-color:var(--sodium)}
+.ngmode b{font-family:var(--f-disp);font-size:16px;color:var(--sodium2)}.ngmode small{font-size:12px;color:var(--dust)}.ngmode:hover{border-color:var(--sodium)}
 .ngmode.on{border-color:var(--sodium);background:#2a2219;box-shadow:0 0 0 1px var(--sodium)}
 .ngcrew{display:flex;flex-direction:column;gap:6px;background:var(--slab2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .nghd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sodium2)}.nghd small{color:var(--dust)}.nghd .btn{margin-left:auto}
-.ngpool{display:flex;flex-wrap:wrap;gap:4px;max-height:180px;overflow:auto}.ngfas{display:flex;flex-wrap:wrap;gap:4px}.ngfas .chip{cursor:pointer}.ngfas small{opacity:.7;font-size:10px}
+.ngpool{display:flex;flex-wrap:wrap;gap:4px;max-height:180px;overflow:auto}.ngfas{display:flex;flex-wrap:wrap;gap:4px}.ngfas .chip{cursor:pointer}.ngfas small{opacity:.7;font-size:12px}
 .ngav{display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;padding:4px 2px;border-radius:6px;border:1px solid transparent;background:none;color:var(--bone);cursor:pointer}
-.ngav .chead{width:40px;height:40px}.ngav b{font-size:11px;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ngav small{font-size:9px;color:var(--dust)}
+.ngav .chead{width:40px;height:40px}.ngav b{font-size:12px;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ngav small{font-size:12px;color:var(--dust)}
 .ngav:hover{border-color:var(--line2);background:#1d1813}.ngav.on{border-color:var(--sodium);background:#2a2219}.ngav.on .chead{box-shadow:0 0 0 2px var(--sodium)}
 .nginfo{font-size:12px;min-height:2.6em;line-height:1.4;border-top:1px solid var(--line);padding-top:6px}
 @media (max-width:560px){.ngmodes{grid-template-columns:repeat(2,minmax(0,1fr))}.ngav{width:52px}.ngav .chead{width:34px;height:34px}}
+/* ================= v5 簡化版：橙色只留俾主掣同揀咗嘅項目；最細字 12px ================= */
+p{margin:0}
+.type,.sp b,.bs b,.night b{font-variant-numeric:tabular-nums}
+.daystamp{border:0;padding:0;font-size:14px}.daystamp b{color:var(--bone);font-weight:700;font-size:14px}
+.sp b{font-weight:700}.lbl{letter-spacing:0}
+.zh span,.nxt,.nghd,.ngmode b,.distb b,.bulkbar b,.chap .no,.cc-goal,.skillbox b,.modal .eyebrow,.repbody h3{color:var(--bone)}
+.nxt,.zh span{color:var(--dust)}.modal.paper .eyebrow{color:#9a3a22}
+.chap{background:var(--slab);border-color:var(--line)}.chap .no{letter-spacing:0}
+.goal .chk{border-color:var(--dust)}.goal.done .chk{background:var(--calm);border-color:var(--calm)}
+.linkbtn{color:var(--steel);text-decoration:underline;padding:0;font-size:12px}
+.savewarn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#4a1d16;border:1px solid var(--blood);border-radius:6px;padding:6px 10px;margin-bottom:8px}
+/* ⓘ、提示 */
+.ib{font:14px/1 var(--f-body);color:var(--dust);padding:4px;vertical-align:middle;letter-spacing:0}.ib:hover{color:var(--bone)}
+#tipbox{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 16px));background:#0d0b09;border:1px solid var(--line2);border-radius:6px;padding:8px 10px;font-size:12px;white-space:pre-line;pointer-events:none}
+#toasts{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:6px;align-items:center;width:max-content;max-width:calc(100% - 32px);pointer-events:none}
+body:has(.ov) #toasts{bottom:auto;top:12px}
+.toast{position:static;transform:none;max-width:100%;background:var(--bone);color:#1c1206;font-weight:500}
+.toast button{pointer-events:auto;margin-left:12px;font-weight:700;text-decoration:underline;padding:4px}
+/* 固定大細嘅彈窗：轉分頁唔會跳 */
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal.fixed{width:min(680px,100%);height:min(680px,calc(100vh - 48px))}
+.mbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}.mbody>*{flex:none}.modal .subtabs{margin:0}
+.modal.ngmodal{width:min(780px,100%);height:min(820px,calc(100vh - 48px));max-height:none}.ngcrew{flex:1 0 240px;min-height:0;overflow:auto}.ngcrew>*{flex:none}.ngpool{max-height:none}.ngmode{min-height:56px}
+/* 據點頁 */
+.planhead{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px}.planhead .acts{margin-left:auto;gap:6px}
+.bs{font-size:12px;background:none;padding:0;color:var(--dust)}.bs b{color:var(--bone);font-weight:700}.bs b.bad{color:var(--blood)}.hint{font-size:12px;color:var(--dust)}
+.fcmini .fcl{letter-spacing:0;white-space:nowrap}.fcmini b{font-weight:700}
+.tok,.planwrap .tok{width:58px}.tok .th{width:40px;height:40px}.tok small,.planwrap .tok small{font-size:12px;max-width:58px;margin-top:2px}.tok i{right:2px}
+.plan.many .tok{width:52px}.plan.many .tok .th{width:30px;height:30px}.plan.many .tok small{max-width:52px}
+.z-scav{background:#1c1a18}.bagt{color:var(--bone)!important}
+.z-guard{border-image:none;border-top:1px solid var(--line)}
+.todos{display:flex;flex-direction:column;gap:6px}
+.todo{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:8px;border-radius:6px;background:var(--slab2);border:1px solid transparent;color:var(--bone);min-height:48px}
+.todo:not(:disabled):hover{border-color:var(--line2)}.todo:disabled{cursor:default}
+.todo i{width:10px;height:10px;border-radius:50%;justify-self:center;background:var(--sodium)}.todo.b i{background:var(--blood)}.todo.g i{background:var(--calm)}
+.todo.b .chead{box-shadow:0 0 0 2px var(--blood)}
+.todo b{display:block;font-size:14px;font-weight:700}.todo small{color:var(--dust);font-size:12px}
+/* 地圖 */
+.mnode.cand .mk-i{border-color:var(--dust);color:var(--bone)}.lg.cand{border-color:var(--dust);color:var(--bone)}
+.mnode.mk:focus-visible{outline:none}.mnode.mk:focus-visible .mk-i{outline:2px solid var(--sodium);outline-offset:2px}
+.mk-b{background:var(--bone)}.ctok{width:54px}.ctok small{max-width:54px}.capb em{color:var(--dust)}.capb.none{color:var(--bone)}
+.lnx{min-width:24px;min-height:24px}
+.reservep{max-height:160px}
+/* 報告 */
+.modal.report{width:min(980px,100%);height:min(640px,calc(100vh - 48px));max-height:none}
+.rephead .night{display:flex}.night b{font-weight:700}.good{color:var(--calm)}.bad{color:var(--blood)}
+.repres{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 0;border-block:1px solid var(--line);font-size:14px;color:var(--dust)}
+.repbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+.repbody section{overflow:auto;display:flex;flex-direction:column;gap:6px}.repbody section>*{flex:none}
+.repbad p{border-left:3px solid var(--blood);padding-left:10px}.repbad p.muted{border-color:var(--calm)}
+.repall h3{margin-top:8px}.repall h3:first-child{margin-top:0}
+/* 招募、更多 */
+.subtabs{flex-wrap:wrap}.subtabs button{min-height:36px}.subtabs button[aria-pressed="true"]{color:var(--bone)}
+.radio{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;padding:24px}.dial{max-height:250px;width:100%}
+.rate{display:flex;flex-direction:column;gap:4px;align-items:center}.rate>span:last-child{color:var(--bone);font-size:12px}.rate .rk{color:#1c1206;font-weight:700}.rk{font-weight:700}
+.dexh{display:flex;gap:8px;align-items:center;margin:14px 0 6px}.dexg{display:flex;flex-wrap:wrap;gap:2px}.ngav.unk{opacity:.45;cursor:default}.ngav.unk .chead{display:grid;place-items:center;background:var(--slab2);color:var(--dust);font-size:16px}
+main>h2{margin:14px 0 8px}
+.menug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}.menug ul{margin:0;padding-left:20px}
+.ach{opacity:1}.ach b{color:var(--dust)}.ach.got b,.ach.old b{color:var(--bone)}
+.mvl{display:flex;align-items:center;gap:8px;font-size:14px}.mvl .sel{width:auto;max-width:240px;min-height:36px}
+.modal.sheet{height:min(640px,calc(100vh - 32px))}.sh-body{flex:1}
+@media (max-width:900px){.sidep{display:block;order:-1}.sidep .sidein{position:static;max-height:240px}}
+@media (max-width:760px){
+  .reservep{max-height:none}
+  main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+  .tabs{width:100%;margin:0}.tabs button{flex:1;min-height:40px}
+  .supply{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.sp{padding:2px 5px;gap:4px;white-space:nowrap}.sp i{display:none}.sp b{margin-left:auto}
+  #end{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);min-height:48px;font-size:16px;box-shadow:0 0 0 12px var(--ash)}
+  #toasts{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+  .btn.sm,.sel,.subtabs button{min-height:40px}.ib{padding:10px}
+  .radio{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}.dial{max-height:120px;padding:10px}.scale{height:42px;flex:none}
+  .repbody{grid-template-columns:minmax(0,1fr);overflow:auto;align-content:start}.repbody section{overflow:visible}
+  .menug{grid-template-columns:minmax(0,1fr)}.mvl{width:100%}.mvl .sel{flex:1;max-width:none}
+  .rephead{gap:8px}.rephead #cont{width:100%}
+}
 </style>
 </head>
 <body>
@@ -611,20 +656,21 @@ button.cell:hover{border-color:var(--sodium)}
       <div class="logo">屍城日誌 <small>ZOMIBEE</small></div>
       <div class="daystamp" id="daystamp"></div>
       <nav class="tabs" role="tablist">
-        <button role="tab" data-v="base" aria-selected="true">據點</button>
-        <button role="tab" data-v="crew" aria-selected="false">倖存者</button>
-        <button role="tab" data-v="radio" aria-selected="false">廣播</button>
-        <button role="tab" data-v="ach" aria-selected="false">獎章</button>
-        <button role="tab" data-v="log" aria-selected="false">日誌</button>
-        <button role="tab" data-v="menu" aria-selected="false">設定</button>
+        <button role="tab" data-v="base">據點</button>
+        <button role="tab" data-v="crew">地圖</button>
+        <button role="tab" data-v="radio">招募</button>
+        <button role="tab" data-v="more">更多</button>
       </nav>
     </div>
     <div class="supply" id="supply"></div>
+    <div class="savewarn" id="savewarn" role="alert" hidden>儲存唔到進度，可能係瀏覽器空間滿咗，或者用緊無痕模式。<button class="btn sm" onclick="exportSave()">匯出存檔</button></div>
   </div>
 </header>
 <main class="wrap" id="main"></main>
 <div id="ovroot"></div>
 <div id="pop" class="pop" hidden></div>
+<div id="toasts"></div>
+<div id="tipbox" role="tooltip" hidden></div>
 <script>
 /* ================= 數據 ================= */
 const KEY='zomibee_v1';
@@ -1523,14 +1569,14 @@ const EV={
 
 你用最後嘅電池，向全城廣播藥方。
 
-三日後，天空第一次出現直升機。`,opts:[{l:'完',fx:()=>{G.over='cure';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺設定可以開始新一局。`}}]},
+三日後，天空第一次出現直升機。`,opts:[{l:'完',fx:()=>{G.over='cure';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺「更多」可以開始新一局。`}}]},
  end_fort:{story:1,end:'fort',t:'結局 · 堡壘',txt:()=>`第六十日。
 
 解藥未出現，救援都未出現。但你哋仲喺度。
 
 商場變成咗一座小鎮：有菜園、有診所、有人夜晚喺天台唱歌。附近嘅倖存者開始搬過嚟。
 
-末日冇完。但你哋已經學識喺入面生活。`,opts:[{l:'完',fx:()=>{G.over='fort';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺設定可以開始新一局。`}}]},
+末日冇完。但你哋已經學識喺入面生活。`,opts:[{l:'完',fx:()=>{G.over='fort';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺「更多」可以開始新一局。`}}]},
  cleared:{t:'清場完成',pre:c=>c.loc&&BASES[c.loc]&&G.base!==c.loc?c:null,txt:c=>{const b=BASES[c.loc];return `${b.n}入面最後一隻喪屍倒低咗。
 
 呢度可以做新據點：床位 ${b.beds}（而家 ${bedCap(G)}）、基本圍牆 ${b.wall}（而家 ${BS(G).wall}）。
@@ -1709,7 +1755,7 @@ Object.assign(EV,{
 
 有人喺城頭升起一面用床單整嘅旗。遠處，其他倖存者嘅據點都相繼升旗回應。
 
-末日冇完。但人類喺入面起咗一座城。`,opts:[{l:'完',fx:()=>{G.over='fortress';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍，招募咗 ${Object.keys(G.dex).length} 個倖存者。\n\n喺設定可以開始新一局。`}}]},
+末日冇完。但人類喺入面起咗一座城。`,opts:[{l:'完',fx:()=>{G.over='fortress';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍，招募咗 ${Object.keys(G.dex).length} 個倖存者。\n\n喺「更多」可以開始新一局。`}}]},
  dun_open:{story:1,t:'副本解鎖',pre:c=>DUNBYID[c.d]?c:null,txt:c=>{const d=DUNBYID[c.d];return `${CH[c.by].n} 加入之後，帶嚟一段只有${FA[d.key]}中人先知道嘅往事。
 
 「${d.n}」已經可以喺搜括地點揀。
@@ -1754,15 +1800,69 @@ function fresh(){
   addLog('第一章「爆發」開始。');
   return G;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.units&&s.res)return s}catch(e){}return null}
+let SAVEBAD=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(G));SAVEBAD=false}catch(e){SAVEBAD=true}
+  $('#savewarn').hidden=!SAVEBAD;
+}
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY);const s=JSON.parse(raw);if(s&&s.units&&s.res)return s}catch(e){}
+  if(raw)try{localStorage.setItem(KEY+'_bad',raw)}catch(e){}  // 讀唔到嘅存檔留底，唔好俾新局覆蓋
+  return null;
+}
+/* 做到一半出錯就還原到之前，唔好將半日結果寫入存檔 */
+function safely(what,fn){
+  const snap=JSON.stringify(G);
+  try{return fn()}catch(e){
+    console.error(e);G=JSON.parse(snap);for(const k in FXC)delete FXC[k];capCache();save();showErr(e,what);
+  }
+}
+function exportSave(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'zomibee',save:G,meta:meta()})],{type:'application/json'}));
+  a.download=`屍城日誌-第${G.day}日.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+/* 回傳錯誤訊息；null 即係得。數值要真係數字，因為會直接寫入畫面 */
+function badSave(d){
+  const s=d&&d.app==='zomibee'&&d.save,num=o=>o&&Object.values(o).every(Number.isFinite);
+  if(!s)return '呢個唔係屍城日誌嘅存檔檔案。請揀用「匯出存檔」下載嘅 .json 檔。';
+  if(![s.day,s.ch,s.fort].every(Number.isFinite)||!num(s.res)||!num(s.fac)||!num(s.clear)||!BASES[s.base]||!Array.isArray(s.units)||!Array.isArray(s.queue)||!Array.isArray(s.log)||!s.units.every(u=>u&&CH[u.id]&&[u.hp,u.sta,u.san,u.star].every(Number.isFinite)))return '存檔內容唔完整，冇匯入。你而家嘅進度冇變。';
+  return null;
+}
+async function importSave(file){
+  let d=null;try{d=JSON.parse(await file.text())}catch(e){}
+  const bad=badSave(d);if(bad){toast(bad);return}
+  modal(`<div class="modal dismiss"><h2>匯入存檔？</h2><p style="margin:0">會用檔案入面嘅第 ${d.save.day} 日（${d.save.units.length} 人），取代而家嘅第 ${G.day} 日。想留低而家嘅進度，請先匯出。</p>
+    <div class="row"><button class="btn sm" id="cx">取消</button><button class="btn sm" id="ex">先匯出而家嘅進度</button><button class="btn pri" id="im" style="margin-left:auto">匯入</button></div></div>`,()=>{
+    $('#cx').onclick=closeOv;$('#ex').onclick=exportSave;
+    $('#im').onclick=()=>{
+      try{localStorage.setItem(KEY,JSON.stringify(d.save));
+        const m=meta(),n=d.meta||{};localStorage.setItem(MKEY,JSON.stringify({...m,ach:{...m.ach,...n.ach},wins:Math.max(+m.wins||0,+n.wins||0),unlock:m.unlock||n.unlock?1:0}));
+      }catch(e){toast('儲存唔到，冇匯入');return}
+      location.reload();
+    };
+  });
+}
 
 /* ================= 介面 ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let VIEW='base',SEL=null;
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
-function av(id,extra=''){const c=CH[id];return `<div class="av r-${c.g} ${extra}">${esc(c.av)}<span>${c.g}</span></div>`}
+function toast(t,undo){
+  const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;
+  if(undo){const b=document.createElement('button');b.textContent='還原';b.onclick=()=>{d.remove();undo()};d.appendChild(b)}
+  $('#toasts').appendChild(d);setTimeout(()=>d.remove(),undo?6000:2600);
+}
+const tip=t=>`<button class="ib" type="button" data-tip="${esc(t)}" aria-label="說明">ⓘ</button>`;
+/* ⓘ：指住、撳或者用鍵盤揀到都會顯示 */
+function showTip(b){
+  const p=$('#tipbox');if(!b){p.hidden=true;return}
+  p.textContent=b.dataset.tip;p.hidden=false;
+  const r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  p.style.left=cl(r.left+r.width/2-w/2,8,innerWidth-w-8)+'px';
+  p.style.top=(r.bottom+h+12>innerHeight?r.top-h-6:r.bottom+6)+'px';
+}
+['mouseover','focusin','click'].forEach(k=>document.addEventListener(k,e=>showTip(e.target.closest('[data-tip]'))));
 function stars(n){return n?`<span class="stars">${'★'.repeat(n)}</span>`:''}
 function bar(lbl,v,max,col){const p=cl(v/max*100,0,100);return `<div class="bar"><span>${lbl} ${Math.round(v)}</span><s><i style="width:${p}%;background:${col}"></i></s></div>`}
 function statusChips(u){
@@ -1777,86 +1877,19 @@ function statusChips(u){
   if(u.san<25)c.push('<span class="chip bad">恐慌</span>');else if(u.san>=85)c.push('<span class="chip good">振奮</span>');
   return c.join('');
 }
+/* 「更多」入面嘅三頁 */
+const MORE={ach:'獎章',log:'日誌',menu:'存檔同說明'};
+const moreTabs=()=>`<div class="subtabs">${Object.keys(MORE).map(k=>`<button data-more="${k}" aria-pressed="${VIEW===k}">${MORE[k]}</button>`).join('')}</div>`;
+const bindMore=()=>document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>go(b.dataset.more));
 function renderHead(){
   const c=curChap(G);
   $('#daystamp').innerHTML=`第 <b>${G.day}</b> 日 · ${CNUM[G.ch-1]}章 ${c.t} · ${BS(G).n}`;
   const fc=forecast(G);
   const low={food:G.res.food<fc.food*2,water:G.res.water<fc.water*2,med:G.res.med<2,ammo:G.res.ammo<2};
   $('#supply').innerHTML=Object.keys(RES).map(k=>`<div class="sp ${low[k]?'low':''}" title="${RES[k].n}"><i style="background:${RES[k].c}">${RES[k].s}</i>${RES[k].n}<b>${G.res[k]}</b></div>`).join('');
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===VIEW));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(MORE[VIEW]?'more':VIEW)));
 }
-function render(){renderHead();({base:rBase,crew:rCrew,radio:rRadio,log:rLog,menu:rMenu})[VIEW]();}
-
 /* ---------- 據點 ---------- */
-function rBase(){
-  const c=CHAPS[G.ch-1],fc=forecast(G),A=act(G),res=G.units.filter(u=>!u.act);
-  const avail=allLocs(G);if(!avail.some(l=>l.id===G.loc))G.loc=avail[0].id;
-  const danger=fc.def<fc.lo?'bad':fc.def>=fc.hi?'ok':'';
-  const done=!!G.obj[c.n];
-  $('#main').innerHTML=`
-  <section class="chap">
-    <div class="chl"><span class="no">CH${c.n}</span><h2>${esc(c.t)}</h2><span class="src">${esc(c.src)}</span>
-      <div class="goal ${done?'done':''}"><span class="chk">${done?'✓':''}</span><span>${esc(c.goal)}${c.n===7?`（研究 ${G.research.toFixed(0)}%）`:''}</span></div>
-      <span class="nxt">${c.n<CHAPS.length?(done?`✓ 第 ${Math.max(G.day,(G.chDay[c.n]||1)+MINCH)} 日開始第${CNUM[c.n]}章`:`完成目標解鎖第${CNUM[c.n]}章 · 最遲第 ${(G.chDay[c.n]||1)+MAXCH} 日`):''}</span>
-      <details class="chd"><summary>劇情（已解鎖 ${c.n}/${CHAPS.length} 章）</summary>${CHAPS.slice(0,c.n).reverse().map(x=>`<p><b>第${CNUM[x.n-1]}章 ${esc(x.t)}</b>${x.n<c.n?(G.obj[x.n]?' ✓':' ✗'):''}<br>${esc(x.p)}</p>`).join('')}</details>
-    </div>
-    ${G.over?`<div class="row" style="margin-top:8px"><b style="color:var(--sodium)">${G.over==='dead'?'全滅。':'你已經完成咗呢一局。'}</b><button class="btn pri sm" id="newgame">開新一局</button></div>`:''}
-  </section>
-  ${planHTML()}
-  <div class="grid2" style="margin-top:16px">
-    <section class="stack">
-      <div class="row" style="justify-content:space-between">
-        <h2>今日分工 <span class="muted type" style="font-size:13px">${beds(G)}/${bedCap(G)} 床</span></h2>
-        <div class="row"><button class="btn sm" id="aeq2">自動配裝</button><button class="btn sm" id="auto">自動分配</button><button class="btn pri" id="end" ${G.over?'disabled':''}>結束第 ${G.day} 日</button></div>
-      </div>
-      ${A.length?A.map(uRow).join(''):'<div class="panel muted">據點冇人。去「廣播」招募倖存者。</div>'}
-      ${res.length?`<div class="panel row" style="justify-content:space-between"><span class="muted">後備名單有 ${res.length} 人等緊床位</span><button class="btn sm" data-go="crew">去調動</button></div>`:''}
-    </section>
-    <aside class="stack">
-      <div class="panel stack">
-        <h3>今晚預報</h3>
-        <div class="fc">
-          <div class="${danger}"><b>${fc.lo}–${fc.hi}</b><span>預計屍潮${raidTonight(G)?'＋'+raidTonight(G).n:''}${G.warn>1?' ⚠':''}</span></div>
-          <div class="${danger}"><b>${fc.def}</b><span>預計防禦</span></div>
-          <div class="${G.res.food<fc.food?'bad':''}"><b>${fc.food}/${fc.water}</b><span>今晚食物/水</span></div>
-        </div>
-        <p class="muted" style="margin:0;font-size:12px">防禦 = 圍牆 ×0.4 + 保安 + 全員自衛。保安每人用 1 發彈藥火力 ×1.5。巡邏可以減少屍潮。</p>
-      </div>
-      <div class="panel stack">
-        <div class="field"><label class="lbl" for="loc">搜括地點</label>
-          <select class="sel" id="loc">${avail.map(l=>`<option value="${l.id}" ${l.id===G.loc?'selected':''}>${l.dun?'【副本】':''}${l.n} · 危險 ${'▮'.repeat(Math.ceil(l.dg*10))} · 存貨 ${Math.round((G.dep[l.id]??1)*100)}%${BASES[l.id]||l.dun||l.id==='dungeon'?` · ${(G.clear[l.id]||0)>=100?'已完成':(l.dun?'進度 ':'清場 ')+Math.round(G.clear[l.id]||0)+'%'}`:''}</option>`).join('')}</select>
-          <span class="muted" style="font-size:12px">${(()=>{const l=avail.find(x=>x.id===G.loc);return l?'主要：'+Object.keys(l.loot).sort((a,b)=>l.loot[b]-l.loot[a]).map(k=>RES[k].n).join('、')+(BASES[l.id]?`。清場後可以搬去做據點（${BASES[l.id].beds} 床）`:'')+(l.dun?`。${l.bonus.map(f=>FA[f]).join('、')}陣營有加成；普通人去會受傷風險 ×${l.mortal.risk}、意志 -${l.mortal.san}`:''):''})()}</span>
-        </div>
-        <div class="field"><label class="lbl" for="proj">維修項目</label>
-          <select class="sel" id="proj"><option value="fort">修補圍牆（${G.fort}/${fortMax(G)}）</option>${FK.filter(k=>G.fac[k]<FAC[k].max).map(k=>`<option value="${k}" ${G.proj===k?'selected':''}>升級${FAC[k].n} → ${G.fac[k]+1} 級（${Math.round(G.prog[k]||0)}/${FAC[k].work(G.fac[k])} 工，${FAC[k].cost(G.fac[k])} 零件）</option>`).join('')}</select>
-          <span class="muted" style="font-size:12px">${G.proj==='fort'?'用零件修補圍牆':esc(FAC[G.proj].d)}</span>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>陣營加成</h3>
-        <div class="syn">${synList().map(x=>`<div><b>${FA[x.f]}</b> <span class="muted">${x.n} 人 · 全工作 +${x.b}%</span><div class="syn-m">${x.m.map(u=>`<span class="rn ${CH[u.id].g}">${esc(nm(u))}</span>`).join('、')}</div></div>`).join('')||'<span class="muted" style="font-size:12px">同陣營嘅人有兩個或以上喺據點就有加成；做同一份工再加。</span>'}</div>
-        <p class="muted" style="margin:6px 0 0;font-size:11px">同陣營同做一份工：每個拍檔該工作再 +8%。</p>
-      </div>
-      <div class="panel">
-        <h3>據點</h3>
-        <div class="row" style="justify-content:space-between;margin-top:6px"><span class="muted">圍牆耐久</span><span class="type">${G.fort}/${fortMax(G)}</span></div>
-        <div class="wall"><i style="width:${G.fort/fortMax(G)*100}%"></i></div>
-        <div class="fac" style="margin-top:10px">${FK.map(k=>`<div title="${esc(FAC[k].d)}"><span>${FAC[k].n}</span><b>Lv${G.fac[k]}</b></div>`).join('')}</div>
-        <p class="muted" style="margin:10px 0 0;font-size:12px">擊退 ${G.kills} 隻 · ${Object.values(G.gone).filter(x=>x.dead).length} 人犧牲</p>
-      </div>
-    </aside>
-  </div>`;
-  $('#end').onclick=doEnd;
-  $('#auto').onclick=()=>{autoAssign();save();render();toast('已按各人數值自動分配')};
-  $('#aeq2').onclick=()=>{const n=autoEquip();save();render();toast(n?`已重新配裝：${n} 人有變動（專屬裝備優先俾主人，休息嘅人除裝）`:'而家已經係最好配搭')};
-  $('#loc').onchange=e=>{G.loc=e.target.value;save();render()};
-  $('#proj').onchange=e=>{G.proj=e.target.value;save();render()};
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-  document.querySelectorAll('.jb').forEach(b=>b.onclick=()=>{const u=uOf(b.dataset.u);u.job=b.dataset.j;save();render()});
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openUnit(b.dataset.open));
-  bindPlan();
-  const ng=$('#newgame');if(ng)ng.onclick=()=>{fresh();save();go('base');showQueue()};
-}
 function uRow(u){
   const c=CH[u.id];
   return `<div class="urow ${u.iso?'off':''}">
@@ -1868,22 +1901,25 @@ function uRow(u){
     <div class="jobs">${JK.map(j=>{const a=apt(u,j),ok=canWork(u,j);const g=j==='rest'?'':grade(a*(fxOf(u).job[j]||1));return `<button class="jb" data-u="${u.id}" data-j="${j}" aria-pressed="${u.job===j}" ${ok?'':'disabled'} title="${esc(JOBS[j].d)}${g==='S'?' · S 級能力【'+SPERK[j].n+'】'+SPERK[j].d:''}">${JOBS[j].n}<em class="g${g}">${j==='rest'?'—':g==='S'?'S★':g}</em></button>`}).join('')}</div>
   </div>`;
 }
-function go(v){VIEW=v;render();window.scrollTo(0,0)}
-
 /* ---------- 結算 ---------- */
 function doEnd(){
   const A=act(G);if(!A.length){toast('據點冇人');return}
-  const r=endDay();if(!r)return;
+  const before={...G.res},r=endDay();if(!r)return;
   const n=r.night;
   const secs=[];r.rep.forEach(x=>{if(x.h)secs.push({h:x.h,ps:[]});else if(secs.length)secs[secs.length-1].ps.push(x)});
-  const icon={白天:'☀',分部:'⛺',晚飯:'🍲',夜晚:'☾',狀態:'✚'};
+  const bad=secs.flatMap(x=>x.ps.filter(p=>p.c==='b')),line=x=>`<p>${esc(x.t)}</p>`;
+  const diff=Object.keys(RES).map(k=>[k,G.res[k]-before[k]]).filter(x=>x[1]);
   modal(`<div class="modal report">
     <div class="rephead">
-      <div><div class="eyebrow">DAY ${G.day-1} 報告</div><h2>${n.ok?'守住咗':'防線被衝破'}</h2></div>
-      <div class="night"><div><b style="color:var(--blood)">${n.horde}</b><span class="muted">屍潮${n.raid?'＋'+n.raid.n:''}</span></div><div class="vs">VS</div><div><b style="color:${n.ok?'var(--calm)':'var(--blood)'}">${n.def}</b><span class="muted">防禦</span></div></div>
+      <div><div class="eyebrow">第 ${G.day-1} 日報告</div><h2>${n.ok?'守住咗':'防線被衝破'}</h2></div>
+      <div class="night"><div><b>${n.horde}</b><span class="muted">屍潮${n.raid?'＋'+n.raid.n:''}</span></div><div class="vs">對</div><div><b class="${n.ok?'good':'bad'}">${n.def}</b><span class="muted">防禦</span></div></div>
       <button class="btn pri" id="cont">${G.queue.length?'繼續（有事發生）':'迎接第 '+G.day+' 日'}</button>
     </div>
-    <div class="repgrid">${secs.map(sc=>`<section class="repsec"><h4>${sc.h}</h4>${sc.ps.map(x=>`<p class="${x.c}">${esc(x.t)}</p>`).join('')}</section>`).join('')}</div>
+    <div class="repres">${diff.map(([k,v])=>`<span>${RES[k].n} <b class="${v<0?'bad':'good'}">${v>0?'+':''}${v}</b></span>`).join('')||'<span>物資冇變</span>'}</div>
+    <div class="repbody">
+      <section class="repbad"><h3>要留意${bad.length?`（${bad.length}）`:''}</h3>${bad.map(line).join('')||'<p class="muted">冇問題，大家平安。</p>'}</section>
+      <section class="repall">${secs.map(sc=>[sc.h,sc.ps.filter(p=>p.c!=='b')]).filter(x=>x[1].length).map(([t,ps])=>`<h3>${t}</h3>${ps.map(line).join('')}`).join('')}</section>
+    </div>
   </div>`,()=>{$('#cont').onclick=()=>{closeOv();showQueue()}});
   render();
 }
@@ -1910,8 +1946,10 @@ function showEvent(id,c){
     <div class="opts">${e.opts.map((o,i)=>{const ok=!o.req||o.req(c);return `<button class="opt" data-i="${i}" ${ok?'':'disabled'}>${esc(lbl(o))}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`}).join('')}</div>
   </div>`,()=>{
     document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      const o=e.opts[+b.dataset.i];const out=o.fx(c)||'';
-      G.queue.shift();addLog(`【${e.t}】${lbl(o)}`);checkObj();save();renderHead();
+      const o=e.opts[+b.dataset.i];
+      const out=safely(`事件「${e.t}」`,()=>{const t=o.fx(c)||'';G.queue.shift();addLog(`【${e.t}】${lbl(o)}`);checkObj();save();return t});
+      if(out===undefined){G.queue.shift();save();return}  // 出錯嘅事件跳過，唔好卡住隊列
+      renderHead();
       modal(`<div class="modal paper"><div class="eyebrow">${esc(e.t)}</div><div class="result">${esc(out||'……')}</div><button class="btn pri" id="nx">繼續</button></div>`,()=>{$('#nx').onclick=()=>{closeOv();showQueue()}});
     });
   });
@@ -1923,42 +1961,6 @@ function tag(u,gone){
   if(gone){const g=G.gone[c.id];return `<div class="tag gone"><div class="tt">${av(c.id,'dead')}<div><b class="rn ${c.g}">${esc(c.n)}</b><small>${g.dead?'第 '+g.d+' 日犧牲':'第 '+g.d+' 日離開'}</small></div></div><small>${esc(g.why)}</small></div>`}
   return `<button class="tag ${u.act?'':'res'}" data-open="${c.id}"><div class="tt">${av(c.id)}<div><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<small>${esc(c.o)} · ${esc(c.job)}</small></div></div><div class="chips">${statusChips(u)||`<span class="chip">${u.act?JOBS[u.job].n:'後備'}</span>`}</div></button>`;
 }
-function rCrew(){
-  const A=act(G),Rs=G.units.filter(u=>!u.act),D=Object.keys(G.gone);
-  $('#main').innerHTML=`
-   <div class="secth"><h2>據點內</h2><span class="muted type">${beds(G)}/${bedCap(G)}</span></div>
-   <div class="cards">${A.map(u=>tag(u)).join('')||'<span class="muted">冇人</span>'}</div>
-   <div class="secth"><h2>後備名單</h2><span class="muted">無線電聯絡中，有床位先可以加入；唔使食糧</span></div>
-   <div class="cards">${Rs.map(u=>tag(u)).join('')||'<span class="muted">冇人。升級床位可以收留更多人。</span>'}</div>
-   ${D.length?`<div class="secth"><h2>離開咗嘅人</h2></div><div class="cards">${D.map(id=>tag(id,true)).join('')}</div>`:''}`;
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openUnit(b.dataset.open));
-}
-function openUnit(id){
-  const u=uOf(id);if(!u)return;const c=CH[id];
-  const coreCost=2+u.star;let armed=false;
-  modal(`<div class="modal">
-    <div class="row" style="align-items:flex-start;gap:14px">${av(id)}<div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="rk ${c.g}">${c.g}</span><h2 class="rn ${c.g}">${esc(c.n)}</h2>${stars(u.star)}</div><div class="muted">${esc(c.o)} · ${esc(c.job)}</div><div class="chips" style="margin-top:4px">${statusChips(u)}</div></div></div>
-    <p style="margin:0">${esc(c.bio)}</p>
-    <div class="bars">${bar('HP',u.hp,maxHp(u),'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-    <div class="statgrid">${ST.map(k=>`<span class="muted">${STN[k]}</span><s><i style="width:${stat(u,k)/25*100}%"></i></s><span class="type">${stat(u,k)}</span>`).join('')}</div>
-    <div class="aptg">${JK.filter(j=>j!=='rest').map(j=>{const g=canWork({...u,crit:0,iso:0},j)?grade(apt(u,j)*(fxOf(u).job[j]||1)):'—';return `<div>${JOBS[j].n}<b class="g${g}">${g}</b></div>`}).join('')}</div>
-    <div class="panel" style="background:var(--slab2)"><b style="color:var(--sodium2)">專長 · ${esc(c.sk.n)}</b><div style="font-size:13px">${esc(c.sk.d)}</div>
-      ${c.tr.map(t=>`<div style="font-size:13px;margin-top:4px"><span class="chip">${TR[t].n}</span> <span class="muted">${esc(TR[t].d)}</span></div>`).join('')}
-      ${JK.filter(j=>isS(u,j)).map(j=>`<div style="font-size:13px;margin-top:6px"><span class="rk UR">S</span> <b>${JOBS[j].n}【${SPERK[j].n}】</b> <span class="muted">${esc(SPERK[j].d)}</span></div>`).join('')}</div>
-    <div class="row">
-      ${u.act?`<button class="btn sm" id="mv">移去後備</button>`:`<button class="btn sm" id="mv" ${act(G).length>=bedCap(G)?'disabled':''}>加入據點${act(G).length>=bedCap(G)?'（冇床位）':''}</button>`}
-      <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
-      <button class="btn sm" id="bye">遣散</button>
-      <button class="btn pri sm" id="cx" style="margin-left:auto">關閉</button>
-    </div>
-  </div>`,()=>{
-    $('#cx').onclick=closeOv;
-    $('#mv').onclick=()=>{if(u.act&&(u.inf||u.iso)){toast('感染者唔可以送走後備');return}u.act=!u.act;if(u.act)u.job=bestJob(u);save();closeOv();openUnit(id)};
-    $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);save();toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);closeOv();openUnit(id)};
-    $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
-  });
-}
-
 /* ---------- 廣播（抽卡） ---------- */
 function roll(){let r=R()*100;for(const [g,p] of RATES){if((r-=p)<=0)return g}return 'C'}
 function pull(n){
@@ -1989,45 +1991,27 @@ function pull(n){
   const fresh=out.filter(o=>o.type==='new').map(o=>({kind:'char',id:o.id,act:o.act}));
   typeof reveal==='function'&&fresh.length?reveal(fresh,grid):grid();
 }
-function rRadio(){
-  const total=CH_RAW.length,got=Object.keys(G.dex).length;
-  $('#main').innerHTML=`
-  <div class="radio">
-    <div class="dial"><div class="scale"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="needle" id="needle"></div></div><div class="grill"></div></div>
-    <div class="stack">
-      <h2>緊急廣播</h2>
-      <p class="muted" style="margin:0;max-width:52ch">用電池向全城廣播你嘅位置。每個回應嘅人都有自己嘅專長——醫生、廚師、工程師、軍人，甚至一隻狗。床位唔夠嘅會入後備名單，唔使食糧。</p>
-      <div class="row"><button class="btn" id="p1">廣播 1 次 · 100 電池</button><button class="btn pri" id="p10">廣播 10 次 · 900 電池</button></div>
-      <p class="muted" style="margin:0;font-size:12px">10 連保證至少一個 SR 或以上 · 連續 50 次冇 SSR 必出 SSR（而家 ${G.pity}/50）· 重複角色會突破 +1★（全能力 +1）</p>
-      <div class="rates">${RATES.map(([g,p])=>`<div class="rate"><b><span class="rk ${g}">${g}</span></b><span>${p}%</span></div>`).join('')}</div>
-    </div>
-  </div>
-  <div class="secth"><h2>倖存者圖鑑</h2><span class="muted type">${got}/${total}</span></div>
-  <div class="cards">${CH_RAW.map(r=>{const id=r[0],c=CH[id],k=G.dex[id];return k?`<div class="tag" style="cursor:default"><div class="tt">${av(id,G.gone[id]&&G.gone[id].dead?'dead':'')}<div><b class="rn ${c.g}">${esc(c.n)}</b><small>${esc(c.o)} · ${esc(c.job)}</small></div></div><small>${esc(c.sk.n)}：${esc(c.sk.d)}</small></div>`:`<div class="tag res" style="cursor:default"><div class="tt"><div class="av r-${c.g}">？<span>${c.g}</span></div><div><b>？？？</b><small>未遇見</small></div></div></div>`}).join('')}</div>`;
-  $('#p1').onclick=()=>{spin();setTimeout(()=>pull(1),500)};
-  $('#p10').onclick=()=>{spin();setTimeout(()=>pull(10),500)};
-}
 function spin(){const n=$('#needle');if(n)n.style.left=ri(8,90)+'%'}
 
 /* ---------- 日誌 ---------- */
 function rLog(){
   const by={};G.log.forEach(l=>{(by[l.d]=by[l.d]||[]).push(l.t)});
-  const days=Object.keys(by).map(Number).sort((a,b)=>b-a);
-  $('#main').innerHTML=`<div class="secth"><h2>據點日誌</h2><span class="muted">最新喺最上</span></div><div class="log">${days.map(d=>`<h4>第 ${d} 日</h4>${by[d].map(t=>`<p>${esc(t)}</p>`).join('')}`).join('')||'<p>未有紀錄。</p>'}</div>`;
+  const days=Object.keys(by).map(Number).sort((a,b)=>b-a),D=Object.keys(G.gone).length;
+  $('#main').innerHTML=`${moreTabs()}<div class="secth"><h2>據點日誌</h2>${D?`<button class="btn sm" id="gonebtn">離開咗嘅人 ${D}</button>`:''}</div><div class="log">${days.map(d=>`<h4>第 ${d} 日</h4>${by[d].map(t=>`<p>${esc(t)}</p>`).join('')}`).join('')||'<p>未有紀錄。</p>'}</div>`;
+  bindMore();const g=$('#gonebtn');if(g)g.onclick=openGone;
 }
 
 /* ---------- 設定 ---------- */
 function rMenu(){
-  let armed=false;
-  $('#main').innerHTML=`<div class="stack" style="max-width:640px">
-    <div class="panel stack"><h3>點玩</h3>
-      <p style="margin:0">每日幫每個倖存者揀一份工作。卡上嘅字母代表佢做呢份工嘅適合程度（S 最好，D 最差），數值、狀態同專長都會影響。</p>
-      <p style="margin:0" class="muted">搜括帶返物資但有機會受傷被咬；巡邏減少今晚屍潮；保安守夜；維修修圍牆同起設施；煮飯慳食物兼提升意志；醫療醫傷者。疲勞、受傷、恐慌都會令效率下降。被咬嘅人三日內會屍變。</p>
-      <p style="margin:0" class="muted">跟住十三章劇情行：港產、韓式、日式、朝鮮古疫、國產網文、美式，到後期大陸末日文嘅列車、地洞、監獄、醫院、地宮同堡壘。撐過最後嘅屍潮之夜就係結局。傳奇角色好強，但據點都要有人煮飯、巡邏、維修，否則一樣會死。</p>
-    </div>
-    <div class="panel stack"><h3>兌換碼</h3><div class="row"><input class="sel" id="code" style="flex:1;min-width:0" placeholder="輸入兌換碼" autocomplete="off"><button class="btn" id="redeem">兌換</button></div><span class="muted" id="cmsg"></span></div>
-    <div class="panel stack"><h3>重新開始</h3><p class="muted" style="margin:0">清走而家嘅進度，由第 1 日再嚟。贏過一局可以揀特別開局同亂數劇本；獎章永久保留。</p><div><button class="btn" id="reset">開新一局</button></div></div>
+  $('#main').innerHTML=`${moreTabs()}<div class="menug">
+    <section class="panel stack"><h3>存檔</h3><p>進度只儲存喺呢個瀏覽器。清除瀏覽器資料就會冇晒，建議間中匯出一份。</p><div class="row"><button class="btn" id="exp">匯出存檔</button><button class="btn" id="imp">匯入存檔</button><input type="file" id="impf" accept=".json,application/json" hidden></div></section>
+    <section class="panel stack"><h3>開新一局</h3><p>由第 1 日再嚟，獎章會保留。</p><div><button class="btn" id="reset">開新一局</button></div></section>
+    <section class="panel stack"><h3>兌換碼</h3><div class="row"><input class="sel" id="code" style="flex:1;min-width:0" placeholder="輸入兌換碼" aria-label="兌換碼" autocomplete="off"><button class="btn" id="redeem">兌換</button></div><p id="cmsg" role="status"></p></section>
+    <section class="panel stack"><h3>點玩</h3><ul><li>每日派人做嘢，再撳「結束今日」。字母係適合程度，S 最好，D 最差。</li><li>搜括攞物資，但會受傷或者被咬。</li><li>巡邏減少屍潮，保安守夜，維修修圍牆同起設施。</li><li>煮飯慳食物兼提升意志，醫療醫傷者。</li><li>被咬嘅人三日內會屍變。</li><li>完成十三章劇情，撐過最後嘅屍潮之夜就贏。</li></ul></section>
   </div>`;
+  bindMore();
+  $('#exp').onclick=exportSave;$('#imp').onclick=()=>$('#impf').click();
+  $('#impf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importSave(f)};
   $('#redeem').onclick=()=>{const c=$('#code').value.trim().toUpperCase();let m='代碼無效';
     if(c==='BRAINS'&&!G.flags.c1){G.flags.c1=1;addRes({bat:1000});m='電池 +1000'}
     else if(c==='ZOMIBEE'&&!G.flags.c2){G.flags.c2=1;addRes({food:20,water:20,med:10,parts:20,ammo:20});m='物資大禮包已到'}
@@ -2039,49 +2023,11 @@ function rMenu(){
 }
 
 /* ---------- 平面圖 ---------- */
-function planHTML(){
-  const b=BS(G),A=act(G),loc=LOCS.find(l=>l.id===G.loc);
-  const sel=SEL&&uOf(SEL);
-  const fr=G.fort/fortMax(G);
-  const mv=canMove(G);
-  const zones=JK.map(k=>{
-    const z=b.z[k];const us=A.filter(u=>(canWork(u,u.job)?u.job:'rest')===k);
-    const cls=sel?(canWork(sel,k)?'drop':'no'):'';
-    return `<div class="zone z-${k} ${cls}" style="grid-area:${k}" data-z="${k}" role="button" tabindex="0" aria-label="${esc(z[0])}（${z[1]}）">
-      <div class="zh"><b>${esc(z[0])}</b><span>${z[1]}${k==='scav'&&loc?' → '+esc(loc.n):''}</span></div>
-      ${z[2]?`<div class="zp">${esc(z[2])}</div>`:''}
-      <div class="toks">${us.map(tok).join('')||(k==='scav'||k==='patrol'?'':'<span class="zp">（冇人）</span>')}</div>
-    </div>`}).join('');
-  return `<section class="panel planwrap" style="margin-top:16px">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="min-width:0"><h2>${esc(b.n)}</h2><div class="muted" style="font-size:12px">${esc(b.pd)}</div></div>
-      <button class="btn sm" id="move">${mv.length?`搬據點（${mv.length} 個已清場）`:'搬據點'}</button>
-    </div>
-    <p class="muted" style="margin:6px 0 10px;font-size:12px">${sel?`揀咗 <b class="rn ${CH[sel.id].g}">${esc(nm(sel))}</b>，撳一個區域派佢去；撳其他地方取消。`:'撳一個人睇佢嘅狀態同裝備；再撳一個區域就可以派佢去做嗰份工。'}</p>
-    <div class="plan" style="grid-template-areas:${b.areas.map(r=>`'${r}'`).join(' ')};border-color:${fr<.3?'var(--blood)':fr<.6?'#8a6a3c':'#5b4c3c'}">${zones}</div>
-  </section>`;
-}
-function tok(u){
-  const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest';
-  const ring=u.inf?'var(--bile)':u.crit||u.inj?'var(--blood)':u.sta<30?'var(--sodium)':'transparent';
-  return `<button class="tok r-${c.g} ${SEL===u.id?'sel':''}" data-tok="${u.id}" title="${esc(c.n)} · ${esc(c.job)}"><span class="d" style="--ring:${ring}">${esc(c.av)}${isS(u,j)?'<i>S</i>':''}</span><small class="rn ${c.g}">${esc(c.n.split(' ')[0])}</small></button>`;
-}
-function bindPlan(){
-  document.querySelectorAll('[data-tok]').forEach(b=>b.onclick=e=>{e.stopPropagation();SEL=SEL===b.dataset.tok?null:b.dataset.tok;render()});
-  document.querySelectorAll('.zone').forEach(z=>{
-    const go=()=>{if(!SEL)return;const u=uOf(SEL),k=z.dataset.z;if(!u){SEL=null;return render()}
-      if(!canWork(u,k)){toast(u.crit?`${nm(u)} 重傷，只可以休息`:u.iso?`${nm(u)} 隔離緊`:`${nm(u)} 做唔到${JOBS[k].n}`);return}
-      u.job=k;SEL=null;save();render()};
-    z.onclick=go;z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-  });
-  $('#move').onclick=openMove;
-  
-}
 function openMove(){
   const mv=canMove(G);let armed=null;
   const all=Object.keys(BASES).filter(k=>!BASES[k].start&&k!==G.base);
   modal(`<div class="modal dismiss">
-    <div class="eyebrow">搬據點</div><h2>而家：${esc(BS(G).n)}</h2>
+    <h2>搬據點</h2><p style="margin:0">而家：${esc(BS(G).n)}</p>
     <p class="muted" style="margin:0">床位 ${bedCap(G)}、圍牆上限 ${fortMax(G)}。搬走會留低約四分一食物、水同零件，所有設施各跌 1 級。去搜括一個地點就會累積清場進度。</p>
     <div class="stack" style="gap:8px">${all.map(k=>{const b=BASES[k],l=LOCS.find(x=>x.id===k),ok=mv.includes(k),cp=Math.round(G.clear[k]||0),lock=!reached(G,l.ch);
       return `<div class="panel row" style="background:var(--slab2);justify-content:space-between">
@@ -2304,7 +2250,7 @@ function tok(u){
   const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest';
   return `<button class="tok ${SEL===u.id?'sel':''}" data-tok="${u.id}" aria-label="${esc(c.n)}"><span class="th r-${c.g}" style="--ring:${tokRing(u)}">${fig(u,j,true)}</span>${isS(u,j)?'<i>S</i>':''}<small class="rn ${c.g}">${esc(c.n.split(' ')[0])}</small></button>`;
 }
-/* ================= 更多角色：每個陣形都有更多人 ================= */
+/* ================= 更多角色：每個陣營都有更多人 ================= */
 const CAST2=[
  // 神州
  ['x_yan','燕七','SR','中國','武館傳人',[15,16,12,7,8,6,13],[],'太極','保安 +25%，受傷風險 -30%',{job:{guard:1.25},risk:.7},'佛山武館第七代，佢話太極唔係慢，係等對方先郁。','燕','華'],
@@ -2410,47 +2356,7 @@ const ITEMS={
 const SLOTS={weapon:'武器',armor:'防具',tool:'道具'};
 const LOCITEM={store:['bat','shoes','pack'],market:['cleaver','wok','spear'],estate:['bat','armguard','wok','cleaver'],hardware:['crowbar','toolbox','axe','spear'],clinic:['medkit','armguard'],police:['pistol','shield','walkie','leather'],metro:['walkie','firesuit','crowbar','axe'],school:['bat','binoc','medkit','pack'],museum:['katana'],barracks:['rifle','shield','binoc','pistol'],lab:['medkit','firesuit']};
 const canEquip=u=>!isAnimal(u);
-function eqF(u,it){
-  const st=stat(u,'str');let f=st>=it.w?1:Math.max(.35,1-(it.w-st)*.08);
-  if(u.sta<30&&it.w>=8)f*=.75;
-  if((it.aff||[]).includes(u.id))f*=1.5;
-  return f;
-}
-function eqNote(u,it){
-  const st=stat(u,'str'),n=[];
-  if((it.aff||[]).includes(u.id))n.push('專精 ×1.5');
-  if(st<it.w)n.push(`力量唔夠（${st}/${it.w}）`);
-  if(u.sta<30&&it.w>=8)n.push('體力低 ×0.75');
-  return n.join('、');
-}
-function eqS(u){
-  const r={job:{},def:0,risk:1,bite:1,loot:0,w:0,over:0};
-  if(!u.eq)return r;
-  for(const sl in u.eq){const id=u.eq[sl];if(!id||!ITEMS[id])continue;const it=ITEMS[id],f=eqF(u,it);r.w+=it.w;
-    if(it.job)for(const j in it.job)r.job[j]=(r.job[j]||0)+it.job[j]*f;
-    if(it.def)r.def+=it.def*f;
-    if(it.risk)r.risk*=Math.max(.2,1-(1-it.risk)*f);
-    if(it.bite)r.bite*=Math.max(.2,1-(1-it.bite)*f);
-    if(it.loot)r.loot+=it.loot*f;}
-  r.over=Math.max(0,r.w-stat(u,'str'));
-  return r;
-}
-function itemFx(u,it){
-  const f=u?eqF(u,it):1,p=x=>Math.round(x*f*100),out=[];
-  if(it.job)for(const j in it.job)out.push(`${JOBS[j].n} +${p(it.job[j])}%`);
-  if(it.def)out.push(`夜間防禦 +${Math.round(it.def*f)}`);
-  if(it.loot)out.push(`搜括收穫 +${p(it.loot)}%`);
-  if(it.risk)out.push(`受傷風險 -${Math.round((1-Math.max(.2,1-(1-it.risk)*f))*100)}%`);
-  if(it.bite)out.push(`被咬機會 -${Math.round((1-Math.max(.2,1-(1-it.bite)*f))*100)}%`);
-  return out.join('、');
-}
 function addItem(id,n=1){G.inv[id]=(G.inv[id]||0)+n}
-function equip(u,slot,id){
-  u.eq=u.eq||{};
-  if(u.eq[slot]){addItem(u.eq[slot]);u.eq[slot]=null}
-  if(id&&G.inv[id]>0){G.inv[id]--;if(!G.inv[id])delete G.inv[id];u.eq[slot]=id}
-}
-function unequipAll(u){if(!u.eq)return;for(const sl in u.eq)if(u.eq[sl]){addItem(u.eq[sl]);u.eq[sl]=null}}
 function eqScore(u,it,j){
   const f=eqF(u,it);let s=((it.job&&it.job[j])||0)*f*10;
   if(j==='guard')s+=(it.def||0)*f*.6+(1-(it.bite||1))*4;
@@ -2458,17 +2364,6 @@ function eqScore(u,it,j){
   if(j==='patrol')s+=(1-(it.risk||1))*3+(1-(it.bite||1))*2;
   const st=stat(u,'str');if(it.w>st)s-=(it.w-st)*.4;
   return s;
-}
-function autoEquip(){
-  const A=act(G).filter(canEquip);A.forEach(unequipAll);
-  const pri={guard:0,scav:1,patrol:2,repair:3,medic:4,cook:5,rest:9};
-  [...A].sort((a,b)=>pri[a.job]-pri[b.job]).forEach(u=>{
-    Object.keys(SLOTS).forEach(sl=>{
-      let best=null,bv=.8;
-      const cw=eqS(u).w;Object.keys(G.inv).forEach(id=>{const it=ITEMS[id];if(!it||it.slot!==sl||!(G.inv[id]>0)||cw+it.w>stat(u,'str')+3)return;const v=eqScore(u,it,u.job);if(v>bv){bv=v;best=id}});
-      if(best)equip(u,sl,best);
-    });
-  });
 }
 function eqSummary(u){
   if(!canEquip(u))return '<span class="muted">動物唔用裝備</span>';
@@ -2479,21 +2374,13 @@ function eqSummary(u){
 /* ---------- 浮窗 ---------- */
 function popHTML(u){
   const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest',es=eqS(u);
-  return `<div class="pop-h">${av(u.id)}<div style="min-width:0;flex:1"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<div class="muted" style="font-size:11px">${esc(c.job)} · 而家：${JOBS[j].n}${isS(u,j)?`【${SPERK[j].n}】`:''}</div><div class="chips" style="margin-top:2px">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}${synergy(u,j)?`<span class="chip good">陣營 +${Math.round(synergy(u,j)*100)}%</span>`:''}</div></div><button class="pop-x" id="popx" aria-label="關閉">×</button></div>
+  return `<div class="pop-h">${av(u.id)}<div style="min-width:0;flex:1"><b class="rn ${c.g}">${esc(c.n)}</b>${stars(u.star)}<div class="muted" style="font-size:12px">${esc(c.job)} · 而家：${JOBS[j].n}${isS(u,j)?`【${SPERK[j].n}】`:''}</div><div class="chips" style="margin-top:2px">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}${synergy(u,j)?`<span class="chip good">陣營 +${Math.round(synergy(u,j)*100)}%</span>`:''}</div></div><button class="pop-x" id="popx" aria-label="關閉">×</button></div>
     <div class="chips">${statusChips(u)||'<span class="chip good">狀態正常</span>'}</div>
     <div class="bars">${bar('HP',u.hp,maxHp(u),u.hp<maxHp(u)*.35?'var(--blood)':'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
     <div class="pkst">${ST.map(k=>`<div><span>${STN[k]}</span><b>${stat(u,k)}</b></div>`).join('')}<div><span>效率</span><b>${j==='rest'?'—':Math.round(eff(u,j))}</b></div></div>
     <div class="pkst g6">${JK.filter(x=>x!=='rest').map(x=>{const g=canWork({...u,crit:0,iso:0},x)?grade(apt(u,x)*(fxOf(u).job[x]||1)):'—';const b=es.job[x]?`<em>+${Math.round(es.job[x]*100)}%</em>`:'';return `<div><span>${JOBS[x].n}</span><b class="g${g}">${g}</b>${b}</div>`}).join('')}</div>
     <div class="eqline">${eqSummary(u)}</div>${es.set?`<div class="setline">套裝【${esc(es.set.n)}】${esc(es.set.d)}</div>`:''}
-    <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:11px">撳區域派佢去做嘢</span><button class="btn sm" id="popmore">詳細／換裝備</button></div>`;
-}
-function showPop(){
-  const p=$('#pop');if(!p)return;
-  const u=SEL&&uOf(SEL),a=u&&document.querySelector(`[data-tok="${SEL}"]`);
-  if(!u||!a||VIEW!=='base'){p.hidden=true;return}
-  p.innerHTML=popHTML(u);p.hidden=false;placePop();
-  $('#popx').onclick=e=>{e.stopPropagation();SEL=null;render()};
-  $('#popmore').onclick=e=>{e.stopPropagation();const id=SEL;SEL=null;render();openUnit(id)};
+    <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">撳區域派佢去做嘢</span><button class="btn sm" id="popmore">詳細／換裝備</button></div>`;
 }
 function placePop(){
   const p=$('#pop'),a=SEL&&document.querySelector(`[data-tok="${SEL}"]`);if(!a||p.hidden)return;
@@ -2504,83 +2391,13 @@ function placePop(){
   y=cl(y,m,Math.max(m,H-ph-m));
   p.style.left=x+'px';p.style.top=y+'px';
 }
-function render(){renderHead();({base:rBase,crew:rCrew,radio:rRadio,log:rLog,menu:rMenu})[VIEW]();showPop()}
 addEventListener('scroll',()=>{if(SEL)placePop()},{passive:true});
 addEventListener('resize',()=>{if(SEL)placePop()});
 document.addEventListener('click',e=>{if(!SEL)return;if(e.target.closest('#pop,[data-tok],.zone,.ov'))return;SEL=null;render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL){SEL=null;render()}});
 
 /* ---------- 人物頁（加裝備） ---------- */
-function openUnit(id){
-  const u=uOf(id);if(!u)return;const c=CH[id];
-  const coreCost=Math.ceil((2+u.star)*(fxOf(u).coreHalf?.5:1));let armed=false;const es=eqS(u);
-  modal(`<div class="modal dismiss">
-    <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap"><div class="bigfig">${fig(u,canWork(u,u.job)?u.job:'rest')}</div><div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="rk ${c.g}">${c.g}</span><h2 class="rn ${c.g}">${esc(c.n)}</h2>${stars(u.star)}</div><div class="muted">${esc(c.o)} · ${esc(c.job)}</div><div class="chips" style="margin-top:4px">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}${statusChips(u)}</div><p style="margin:6px 0 0;font-size:13px">${esc(c.bio)}</p>${u.mut?`<div class="mutline">變種人【${MUT[u.mut.t].n}】${esc(MUT[u.mut.t].d)}；對病毒免疫，食量 ×1.5</div>`:''}</div></div>
-    ${!u.act&&!isAnimal(u)?(()=>{const H=act(G).filter(x=>!isAnimal(x)&&!x.inf&&!x.iso);return H.length?`<div class="panel" style="background:var(--slab2)"><b style="color:var(--sodium2)">同據點入面嘅人換位</b><div class="muted" style="font-size:12px">揀一個人，佢會${u.op?`去${esc(BASES[u.op].n)}分部`:'去後備'}，${esc(c.n)} 接手佢嘅床位同工作</div><div class="chips" style="margin-top:6px">${H.map(x=>`<button class="chip swapc" data-swap="${x.id}"><span class="rn ${CH[x.id].g}">${esc(nm(x))}</span> · ${JOBS[x.job].n}</button>`).join('')}</div></div>`:''})():''}
-    <div class="bars">${bar('HP',u.hp,maxHp(u),'var(--calm)')}${bar('體力',u.sta,100,'var(--sodium)')}${bar('意志',u.san,100,'var(--steel)')}</div>
-    <div class="statgrid">${ST.map(k=>`<span class="muted">${STN[k]}</span><s><i style="width:${stat(u,k)/25*100}%"></i></s><span class="type">${stat(u,k)}</span>`).join('')}</div>
-    <div class="aptg">${JK.filter(j=>j!=='rest').map(j=>{const g=canWork({...u,crit:0,iso:0},j)?grade(apt(u,j)*(fxOf(u).job[j]||1)):'—';return `<div>${JOBS[j].n}<b class="g${g}">${g}</b>${es.job[j]?`<em class="eqp">裝備 +${Math.round(es.job[j]*100)}%</em>`:''}</div>`}).join('')}</div>
-    <div class="panel" style="background:var(--slab2)">
-      ${(()=>{const S=Object.values(SETS).find(x=>x.owner===id);if(!S)return '';const has=S.items.filter(i=>u.eq&&Object.values(u.eq).includes(i)).length;return `<div class="setline" style="margin-bottom:6px">${has===S.items.length?'✓ ':''}專屬套裝【${esc(S.n)}】${has}/${S.items.length}：${S.items.map(i=>esc(ITEMS[i].n)).join('、')}<br><span class="muted">${esc(S.d)}</span></div>`})()}
-      <div class="row" style="justify-content:space-between"><b style="color:var(--sodium2)">裝備</b>${canEquip(u)?`<span class="muted type" style="font-size:12px;${es.over?'color:var(--blood)':''}">負重 ${es.w} / 力量 ${stat(u,'str')}${es.over?` · 每日多耗 ${Math.round(es.over*1.2)} 體力`:''}</span>`:''}</div>
-      ${canEquip(u)?Object.keys(SLOTS).map(sl=>{const it=u.eq&&u.eq[sl]&&ITEMS[u.eq[sl]];return `<div class="eqrow"><span class="lbl">${SLOTS[sl]}</span><div style="min-width:0;flex:1">${it?`${rk(it.r)} <b>${esc(it.n)}</b> <span class="muted" style="font-size:12px">重 ${it.w}</span><div style="font-size:12px">${esc(itemFx(u,it))}</div>${eqNote(u,it)?`<div style="font-size:11px;color:var(--sodium2)">${esc(eqNote(u,it))}</div>`:''}`:'<span class="muted">未裝備</span>'}</div><button class="btn sm" data-eq="${sl}">換</button></div>`}).join(''):'<p class="muted" style="margin:6px 0 0">動物唔用裝備。</p>'}
-    </div>
-    <div class="panel" style="background:var(--slab2)"><b style="color:var(--sodium2)">專長 · ${esc(c.sk.n)}</b><div style="font-size:13px">${esc(c.sk.d)}</div>
-      ${c.tr.map(t=>`<div style="font-size:13px;margin-top:4px"><span class="chip">${TR[t].n}</span> <span class="muted">${esc(TR[t].d)}</span></div>`).join('')}
-      ${JK.filter(j=>isS(u,j)).map(j=>`<div style="font-size:13px;margin-top:6px"><span class="rk UR">S</span> <b>${JOBS[j].n}【${SPERK[j].n}】</b> <span class="muted">${esc(SPERK[j].d)}</span></div>`).join('')}</div>
-    <div class="row">
-      ${u.act?`<button class="btn sm" id="mv">移去後備</button>`:`<button class="btn sm" id="mv" ${!isAnimal(u)&&beds(G)>=bedCap(G)?'disabled':''}>加入據點${isAnimal(u)?'（寵物唔佔床位）':beds(G)>=bedCap(G)?'（冇床位）':''}</button>${u.op?`<span class="chip">駐守${esc(BASES[u.op].n)}分部</span>`:''}`}
-      <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
-      <button class="btn sm" id="bye">遣散</button>
-      <button class="btn pri sm" id="cx" style="margin-left:auto">關閉</button>
-    </div>
-  </div>`,()=>{
-    $('#cx').onclick=closeOv;
-    $('#mv').onclick=()=>{if(u.act&&(u.inf||u.iso)){toast('感染者唔可以送走後備');return}u.act=!u.act;u.op=null;if(u.act)u.job=bestJob(u);else unequipAll(u);save();closeOv();openUnit(id)};
-    $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);save();toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);closeOv();openUnit(id)};
-    $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
-    document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>openEquip(id,b.dataset.eq));
-    document.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const o=uOf(b.dataset.swap);const op=u.op||null;const j=o.job;o.act=false;unequipAll(o);o.op=op;o.job='rest';u.act=true;u.op=null;u.job=canWork(u,j)?j:bestJob(u);save();toast(`${nm(u)} 同 ${nm(o)} 換咗位`);closeOv();openUnit(id)});
-  });
-}
-function openEquip(id,sl){
-  const u=uOf(id),cur=u.eq&&u.eq[sl];
-  const opts=Object.keys(G.inv).filter(k=>ITEMS[k]&&ITEMS[k].slot===sl&&G.inv[k]>0).map(k=>({k,from:null}));
-  G.units.forEach(o=>{if(o!==u&&o.eq&&o.eq[sl])opts.push({k:o.eq[sl],from:o.id})});
-  opts.sort((a,b)=>RANK.indexOf(ITEMS[a.k].r)-RANK.indexOf(ITEMS[b.k].r)||(a.from?1:0)-(b.from?1:0));
-  modal(`<div class="modal dismiss">
-    <div class="eyebrow">${esc(nm(u))} · ${SLOTS[sl]}${cur?` · 而家用緊：${esc(ITEMS[cur].n)}`:''}</div>
-    <p class="muted" style="margin:0">力量 ${stat(u,'str')}。裝備重過力量會打折兼多耗體力；專精角色用效果 ×1.5。其他人用緊嘅裝備都可以調過嚟，對方會即刻除低。</p>
-    <div class="stack" style="gap:6px">
-      ${opts.map((o,i)=>{const it=ITEMS[o.k],note=eqNote(u,it),ow=o.from&&uOf(o.from);return `<button class="eqpick ${ow?'worn':''}" data-i="${i}"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${esc(it.n)}</b><span class="muted type" style="font-size:12px">重 ${iw(u,it)}${o.from?'':` · 背包 ${G.inv[o.k]}`}</span></div>${ow?`<div class="wornby"><span class="rn ${CH[ow.id].g}">${esc(nm(ow))}</span>${ow.act?'':'（後備）'}用緊 · 撳一下調俾${esc(nm(u))}</div>`:''}<div style="font-size:12px">${esc(itemFx(u,it))}</div>${note?`<div style="font-size:11px;color:var(--sodium2)">${esc(note)}</div>`:''}<div class="muted" style="font-size:11px">${esc(it.d)}</div></button>`}).join('')||`<p class="muted">冇${SLOTS[sl]}。去搜括或者物資空投會搵到。</p>`}
-    </div>
-    <div class="row">${cur?'<button class="btn sm" id="off">卸下</button>':''}<button class="btn pri sm" id="back" style="margin-left:auto">返回</button></div>
-  </div>`,()=>{
-    $('#back').onclick=()=>openUnit(id);
-    const off=$('#off');if(off)off.onclick=()=>{equip(u,sl,null);save();openUnit(id)};
-    document.querySelectorAll('.eqpick').forEach(b=>b.onclick=()=>{
-      const o=opts[+b.dataset.i];
-      if(o.from){const ow=uOf(o.from);if(ow&&ow.eq&&ow.eq[sl]===o.k){equip(ow,sl,null);toast(`${ITEMS[o.k].n} 由 ${nm(ow)} 身上調咗俾 ${nm(u)}`)}}
-      equip(u,sl,o.k);save();openUnit(id)});
-  });
-}
-
 /* ---------- 倖存者頁（加裝備背包） ---------- */
-function rCrew(){
-  const A=act(G),Rs=G.units.filter(u=>!u.act),D=Object.keys(G.gone);
-  const used={};G.units.forEach(u=>{if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k)(used[k]=used[k]||[]).push(nm(u))}});
-  const keys=Object.keys(ITEMS).filter(k=>G.inv[k]||used[k]);
-  $('#main').innerHTML=`
-   <div class="secth"><h2>據點內</h2><span class="muted type">${beds(G)}/${bedCap(G)}</span></div>
-   <div class="cards">${A.map(u=>tag(u)).join('')||'<span class="muted">冇人</span>'}</div>
-   <div class="secth"><h2>裝備背包</h2><button class="btn sm" id="aeq">按工作自動配裝</button></div>
-   <div class="inv">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${esc(it.n)}</b><span class="chip">${SLOTS[it.slot]} · 重 ${it.w}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:11px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.aff?` · 專精：${it.aff.map(a=>esc(CH[a].n)).join('、')}`:''}</div></div>`}).join('')||'<span class="muted">背包空空。搜括時有機會搵到武器、防具同道具。</span>'}</div>
-   <div class="secth"><h2>後備名單</h2><span class="muted">無線電聯絡中，有床位先可以加入；唔使食糧</span></div>
-   <div class="cards">${Rs.map(u=>tag(u)).join('')||'<span class="muted">冇人。升級床位可以收留更多人。</span>'}</div>
-   ${D.length?`<div class="secth"><h2>離開咗嘅人</h2></div><div class="cards">${D.map(id=>tag(id,true)).join('')}</div>`:''}`;
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openUnit(b.dataset.open));
-  $('#aeq').onclick=()=>{const n=autoEquip();save();render();toast(n?`已重新配裝：${n} 人有變動`:'而家已經係最好配搭')};
-}
 /* ================= 擴展：裝備稀有度、專屬套裝、裝備抽獎 ================= */
 const IRAR={bat:'C',cleaver:'C',armguard:'C',spear:'C',shoes:'C',walkie:'R',pack:'R',medkit:'R',binoc:'R',wok:'R',crowbar:'R',leather:'R',toolbox:'SR',axe:'SR',pistol:'SR',firesuit:'SR',shield:'SR',katana:'SSR',rifle:'SSR'};
 Object.keys(IRAR).forEach(k=>ITEMS[k].r=IRAR[k]);
@@ -2727,49 +2544,40 @@ function pullGear(n){
   });
   typeof reveal==='function'&&fresh.length?reveal(fresh,grid):grid();
 }
+const RTABS={char:'招募',gear:'裝備空投',dex:'角色圖鑑',gdex:'裝備圖鑑'};
+const ownItem=k=>(G.inv[k]||0)+G.units.filter(u=>u.eq&&Object.values(u.eq).includes(k)).length;
 function rRadio(){
-  const total=CH_RAW.length,got=Object.keys(G.dex).length;
-  const head=`<div class="subtabs"><button data-rt="char" aria-pressed="${RTAB==='char'}">倖存者廣播</button><button data-rt="gear" aria-pressed="${RTAB==='gear'}">物資空投（裝備）</button></div>`;
-  if(RTAB==='char'){
-    $('#main').innerHTML=head+`
-    <div class="radio">
+  const rates=R=>`<div class="rates">${R.map(([g,p])=>`<div class="rate">${rk(g)}<span>${p}%</span></div>`).join('')}</div>`;
+  const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind).sort((a,b)=>RANK.indexOf(ITEMS[a].r)-RANK.indexOf(ITEMS[b].r));
+  const page={
+    char:()=>`<section class="panel radio">
       <div class="dial"><div class="scale"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="needle" id="needle"></div></div><div class="grill"></div></div>
-      <div class="stack">
-        <h2>緊急廣播</h2>
-        <p class="muted" style="margin:0;max-width:52ch">用電池向全城廣播。回應嘅可能係普通街坊，亦可能係傳說入面嘅人物——呂布、孫悟空、雷神索爾、達文西、鬼新娘、陳墨、柳如烟……抽到某個陣營嘅角色會解鎖對應副本。</p>
-        <div class="row"><button class="btn" id="p1">廣播 1 次 · 100 電池</button><button class="btn pri" id="p10">廣播 10 次 · 900 電池</button></div>
-        <p class="muted" style="margin:0;font-size:12px">10 連保證 SR 以上 · 50 次保底 SSR（${G.pity}/50）· 重複角色突破 +1★。傳奇好強，但都要有人煮飯、巡邏、維修。</p>
-        <div class="rates">${RATES.map(([g,p])=>`<div class="rate"><b>${rk(g)}</b><span>${p}%</span></div>`).join('')}</div>
-      </div>
-    </div>
-    <div class="secth"><h2>倖存者圖鑑</h2><span class="muted type">${got}/${total}</span></div>
-    ${RANK.map(g=>{const ids=CH_RAW.filter(r=>r[2]===g).map(r=>r[0]);if(!ids.length)return '';return `<div class="dexh">${rk(g)}<span class="muted type">${ids.filter(i=>G.dex[i]).length}/${ids.length}</span></div>
-    <div class="cards">${ids.map(id=>{const c=CH[id],k=G.dex[id];return k?`<div class="tag" style="cursor:default"><div class="tt">${av(id,G.gone[id]&&G.gone[id].dead?'dead':'')}<div><b class="rn ${c.g}">${esc(c.n)}</b><small>${esc(c.o)} · ${esc(c.job)}</small></div></div><div class="chips">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}</div><small>${esc(c.sk.n)}：${esc(c.sk.d)}</small></div>`:`<div class="tag res" style="cursor:default"><div class="tt"><div class="av r-${c.g}" style="font-size:20px">？<span>${c.g}</span></div><div><b>？？？</b><small>未遇見</small></div></div></div>`}).join('')}</div>`}).join('')}`;
-    $('#p1').onclick=()=>{spin();setTimeout(()=>pull(1),500)};
-    $('#p10').onclick=()=>{spin();setTimeout(()=>pull(10),500)};
-  }else{
-    const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind).sort((a,b)=>RANK.indexOf(ITEMS[a].r)-RANK.indexOf(ITEMS[b].r));
-    const own=k=>(G.inv[k]||0)+G.units.filter(u=>u.eq&&Object.values(u.eq).includes(k)).length;
-    $('#main').innerHTML=head+`
-    <div class="radio">
-      <div class="dial airdrop"><div class="crate"><span>AIRDROP</span></div></div>
-      <div class="stack">
-        <h2>物資空投</h2>
-        <p class="muted" style="margin:0;max-width:52ch">用電池換軍方空投坐標。空投係裝備最主要嘅來源，傳奇角色嘅專屬裝備（UR）只可以喺度或者副本搵到。集齊一套專屬裝備，佢會覺醒套裝技能。</p>
+      <div class="stack"><h2>緊急廣播${tip('抽到新陣營嘅角色會解鎖對應副本。\n重複角色會突破 +1★。')}</h2><p>用電池向全城廣播，搵新嘅倖存者。</p>
+        <div class="row"><button class="btn" id="p1">抽 1 次 · 100 電池</button><button class="btn pri" id="p10">抽 10 次 · 900 電池</button></div>
+        <p class="muted">十連保證 SR 以上。再抽 ${Math.max(0,50-G.pity)} 次內必出 SSR。</p>${rates(RATES)}</div></section>`,
+    gear:()=>`<section class="panel radio">
+      <div class="dial airdrop"><div class="crate"><span>空投</span></div></div>
+      <div class="stack"><h2>物資空投${tip('UR 專屬裝備只可以喺呢度或者副本搵到。\n集齊一套會覺醒套裝技能。')}</h2><p>用電池換空投坐標，攞新裝備。</p>
         <div class="row"><button class="btn" id="g1">開 1 箱 · 80 電池</button><button class="btn pri" id="g10">開 10 箱 · 720 電池</button></div>
-        <p class="muted" style="margin:0;font-size:12px">10 連保證 SR 以上 · 50 次保底 SSR（${G.gpity||0}/50）</p>
-        <div class="rates">${IRATES.map(([g,p])=>`<div class="rate"><b>${rk(g)}</b><span>${p}%</span></div>`).join('')}</div>
-      </div>
-    </div>
-    <div class="secth"><h2>專屬套裝</h2></div>
-    <div class="inv">${Object.keys(SETS).map(k=>{const S=SETS[k];return `<div class="invi"><div class="row" style="justify-content:space-between"><b>${esc(S.n)}</b><span class="muted" style="font-size:12px">${esc(CH[S.owner].n)}</span></div><div style="font-size:12px">${esc(S.d)}</div><div class="chips">${S.items.map(i=>`<span class="chip ${own(i)?'good':''}">${esc(ITEMS[i].n)}</span>`).join('')}</div></div>`}).join('')}</div>
-    <div class="secth"><h2>裝備圖鑑</h2><span class="muted type">${keys.filter(own).length}/${keys.length}</span></div>
-    <div class="inv">${keys.map(k=>{const it=ITEMS[k],o=own(k);return `<div class="invi ${o?'':'off'}"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${o?esc(it.n):'？？？'}</b><span class="chip">${SLOTS[it.slot]} · 重 ${it.w}</span></div>${o?`<div style="font-size:12px">${esc(itemFx(null,it))}</div>`:''}</div>`}).join('')}</div>`;
-    $('#g1').onclick=()=>pullGear(1);$('#g10').onclick=()=>pullGear(10);
-  }
+        <p class="muted">十連保證 SR 以上。再開 ${Math.max(0,50-(G.gpity||0))} 箱內必出 SSR。</p>${rates(IRATES)}</div></section>`,
+    dex:()=>RANK.map(g=>{const ids=CH_RAW.filter(r=>r[2]===g).map(r=>r[0]);if(!ids.length)return '';
+      return `<div class="dexh">${rk(g)}<span class="muted">${ids.filter(i=>G.dex[i]).length}/${ids.length}</span></div><div class="dexg">${ids.map(id=>G.dex[id]?`<button class="ngav" data-dex="${id}"><span class="chead r-${g}">${fig({id},null,true)}</span><b class="rn ${g}">${esc(CH[id].n.split(' ')[0])}</b></button>`:'<span class="ngav unk"><span class="chead">？</span></span>').join('')}</div>`}).join(''),
+    gdex:()=>`<h2>專屬套裝</h2><div class="inv">${Object.values(SETS).map(S=>`<div class="invi"><b>${esc(S.n)}</b><small class="muted">${esc(CH[S.owner].n)}：${esc(S.d)}</small><div class="chips">${S.items.map(i=>`<span class="chip ${ownItem(i)?'good':''}">${esc(ITEMS[i].n)}</span>`).join('')}</div></div>`).join('')}</div>
+      <h2>裝備 <span class="muted">${keys.filter(ownItem).length}/${keys.length}</span></h2><div class="inv">${keys.filter(ownItem).map(k=>{const it=ITEMS[k];return `<div class="invi"><b>${rk(it.r)} ${esc(it.n)}</b><small class="muted">${SLOTS[it.slot]} · 重 ${it.w} · ${esc(itemFx(null,it))}</small></div>`}).join('')||'<p class="muted">未有裝備。</p>'}</div>`
+  };
+  $('#main').innerHTML=`<div class="subtabs">${Object.keys(RTABS).map(k=>`<button data-rt="${k}" aria-pressed="${RTAB===k}">${RTABS[k]}</button>`).join('')}</div>${page[RTAB]()}`;
+  if(RTAB==='char'){$('#p1').onclick=()=>{spin();setTimeout(()=>pull(1),500)};$('#p10').onclick=()=>{spin();setTimeout(()=>pull(10),500)}}
+  if(RTAB==='gear'){$('#g1').onclick=()=>pullGear(1);$('#g10').onclick=()=>pullGear(10)}
+  document.querySelectorAll('[data-dex]').forEach(b=>b.onclick=()=>openDex(b.dataset.dex));
   document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RTAB=b.dataset.rt;render()});
 }
-function go(v){VIEW=v;SEL=null;render();window.scrollTo(0,0)}
+function openDex(id){
+  const c=CH[id],g=G.gone[id];
+  modal(`<div class="modal dismiss"><div class="mhead"><h2 class="rn ${c.g}">${esc(c.n)}</h2><button class="btn sm" id="cx">關閉</button></div>
+    <p>${rk(c.g)} ${esc(c.o)} · ${esc(c.job)}${g?`（${g.dead?'已犧牲':'已離開'}）`:''}</p><div class="chips">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}</div>
+    <p><b>${esc(c.sk.n)}</b>：${esc(c.sk.d)}</p><p class="muted">${esc(c.bio)}</p></div>`,()=>{$('#cx').onclick=closeOv});
+}
+function go(v){VIEW=v==='more'?'ach':v;SEL=null;render();window.scrollTo(0,0)}
 
 /* ---------- 自動配裝（覆寫） ----------
    1. 專屬裝備優先俾主人（由背包或者其他人身上攞返）
@@ -2903,12 +2711,12 @@ function checkAch(){
 }
 function rAch(){
   G.ach=G.ach||{};const n=ACH.filter(a=>G.ach[a.id]).length,M=meta(),nm2=ACH.filter(a=>G.ach[a.id]||(M.ach||{})[a.id]).length;
-  $('#main').innerHTML=`<div class="secth"><h2>成就獎章</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
-  <p class="muted" style="margin:0 0 12px;max-width:62ch">達成條件就會自動頒發獎章同獎勵。部分獎章會解鎖致敬經典遊戲同電影風格嘅原創劇本。完成每一章都會額外送 900 電池（一次十連）。</p>
+  $('#main').innerHTML=`${moreTabs()}<div class="secth"><h2>成就獎章${tip('達成條件會自動頒發。部分獎章會解鎖致敬劇本。\n每完成一章，另外送 900 電池。')}</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
   <div class="achs">${ACH.map(a=>{const d=G.ach[a.id];const rw=[Object.keys(a.r).map(k=>`${RES[k].n} ${a.r[k]}`).join('、'),a.gear?`${a.gear} 裝備`:'',a.unlock?`劇本「${G.scrMap?'亂數':DUNBYID[achUnl(a)].n.replace('劇本 · ','')}」`:''].filter(Boolean).join('、');
-    const old=!d&&M.ach&&M.ach[a.id];return `<div class="ach ${d?'got':old?'old':''}"><div class="medal">${d||old?'★':'☆'}</div><div style="min-width:0"><b>${esc(a.n)}</b><div class="muted" style="font-size:12px">${esc(a.d)}</div><div style="font-size:11px;color:var(--sodium2)">${d?`第 ${d} 日獲得 · `:old?'以前攞過，今局達成會再攞獎勵 · ':''}獎勵：${esc(rw)}</div></div></div>`}).join('')}</div>
+    const old=!d&&M.ach&&M.ach[a.id];return `<div class="ach ${d?'got':old?'old':''}"><div class="medal">${d||old?'★':'☆'}</div><div style="min-width:0"><b>${esc(a.n)}</b><div class="muted" style="font-size:12px">${esc(a.d)}</div><div style="font-size:12px;color:var(--sodium2)">${d?`第 ${d} 日獲得 · `:old?'以前攞過，今局達成會再攞獎勵 · ':''}獎勵：${esc(rw)}</div></div></div>`}).join('')}</div>
   <div class="secth"><h2>致敬劇本</h2></div>
   <div class="inv">${SCRIPTS.map(d=>{const on=G.dun[d.id];const a=ACH.find(x=>achUnl(x)===d.id);return `<div class="invi ${on?'':'off'}"><div class="row" style="justify-content:space-between"><b>${esc(d.n)}</b><span class="chip">${esc(d.genre)}</span></div><div style="font-size:12px">${on?`${(G.clear[d.id]||0)>=100?'✓ 已完成':'進度 '+Math.round(G.clear[d.id]||0)+'%'} · 加成：${d.bonus.map(f=>FA[f]).join('、')}`:`解鎖條件：獎章「${esc(a.n)}」（${esc(a.d)}）`}</div></div>`}).join('')}</div>`;
+  bindMore();
 }
 function render(){renderHead();({base:rBase,crew:rCrew,radio:rRadio,log:rLog,menu:rMenu,ach:rAch})[VIEW]();showPop()}
 /* ================= 據點頁新版面：平面圖做主角、資料放右邊、可拖放 ================= */
@@ -2920,38 +2728,35 @@ function rBase(){
   const done=!!G.obj[c.n];
   const L=avail.find(x=>x.id===G.loc);
   const locHint=L?'主要：'+Object.keys(L.loot).sort((a,b)=>L.loot[b]-L.loot[a]).map(k=>RES[k].n).join('、')+(BASES[L.id]?`；清場後可做據點（${BASES[L.id].beds} 床）`:'')+(L.dun?`；${L.bonus.map(f=>FA[f]).join('、')}有加成，普通人風險 ×${L.mortal.risk}、意志 -${L.mortal.san}`:''):'';
-  const syn=synList();
   $('#main').innerHTML=`
   <div class="toprow">
     <section class="chap">
       <div class="chl"><span class="no">CH${P}</span><h2>${esc(c.t)}</h2><span class="src">${esc(c.src)}</span>
         <div class="goal ${done?'done':''}"><span class="chk">${done?'✓':''}</span><span>${esc(c.goal)}${c.n===7?`（研究 ${G.research.toFixed(0)}%）`:''}</span></div>
         <span class="nxt">${P<CHAPS.length?(done?`✓ 第 ${Math.max(G.day,(G.chDay[P]||1)+MINCH)} 日開始第${CNUM[P]}章`:`完成目標解鎖第${CNUM[P]}章 · 最遲第 ${(G.chDay[P]||1)+MAXCH} 日`):''}</span>
-        <details class="chd"><summary>劇情（已解鎖 ${P}/${CHAPS.length} 章${G.order?' · 亂數':''}）</summary>${Array.from({length:P},(_,i)=>[i+1,CHAPS[stN(G,i+1)-1]]).reverse().map(([p,x])=>`<p><b>第${CNUM[p-1]}章 ${esc(x.t)}</b>${p<P?(G.obj[x.n]?' ✓':' ✗'):''}<br>${esc(x.p)}</p>`).join('')}</details>
+        <button class="linkbtn" id="story">劇情</button>
       </div>
       ${G.over?`<div class="row" style="margin-top:8px"><b style="color:var(--sodium)">${G.over==='dead'?'全滅。':'你已經完成咗呢一局。'}</b><button class="btn pri sm" id="newgame">開新一局</button></div>`:''}
     </section>
     <div class="opsbar">
-    <div class="op"><label class="lbl" for="loc">搜括地點</label>
-      <select class="sel" id="loc" title="${esc(locHint)}">${avail.map(l=>`<option value="${l.id}" ${l.id===G.loc?'selected':''}>${l.script?'【劇本】':l.dun?'【副本】':''}${l.n.replace(/^(劇本|.+本) · /,'')} · 危險 ${'▮'.repeat(Math.ceil(l.dg*10))} · 存貨 ${Math.round((G.dep[l.id]??1)*100)}%${BASES[l.id]||l.dun||l.id==='dungeon'?` · ${(G.clear[l.id]||0)>=100?'已完成':(l.dun?'進度 ':'清場 ')+Math.round(G.clear[l.id]||0)+'%'}`:''}</option>`).join('')}</select></div>
-    <div class="op"><label class="lbl" for="proj">維修項目</label>
+    <div class="op"><label class="lbl" for="loc">搜括${tip(locHint)}</label>
+      <select class="sel" id="loc">${avail.map(l=>`<option value="${l.id}" ${l.id===G.loc?'selected':''}>${l.script?'【劇本】':l.dun?'【副本】':''}${l.n.replace(/^(劇本|.+本) · /,'')} · 危險 ${'▮'.repeat(Math.ceil(l.dg*10))} · 存貨 ${Math.round((G.dep[l.id]??1)*100)}%${BASES[l.id]||l.dun||l.id==='dungeon'?` · ${(G.clear[l.id]||0)>=100?'已完成':(l.dun?'進度 ':'清場 ')+Math.round(G.clear[l.id]||0)+'%'}`:''}</option>`).join('')}</select></div>
+    <div class="op"><label class="lbl" for="proj">維修</label>
       <select class="sel" id="proj"><option value="fort">修補圍牆（${G.fort}/${fortMax(G)}）</option>${FK.filter(k=>G.fac[k]<FAC[k].max).map(k=>`<option value="${k}" ${G.proj===k?'selected':''}>升級${FAC[k].n} → ${G.fac[k]+1} 級（${Math.round(G.prog[k]||0)}/${FAC[k].work(G.fac[k])} 工，${FAC[k].cost(G.fac[k])} 零件）</option>`).join('')}</select></div>
     </div>
-    <section class="fcmini" title="防禦 = 圍牆 ×0.4 + 保安 + 全員自衛。保安每人用 1 發彈藥火力 ×1.5。巡邏減少屍潮，冇人巡邏屍潮 +10%。">
-      <span class="lbl fcl">今晚</span>
+    <section class="fcmini">
+      <span class="fcl">今晚${tip('防禦 = 圍牆 ×0.4 + 保安 + 全員自衛。\n保安每人用 1 發彈藥，火力 ×1.5。\n巡邏減少屍潮；冇人巡邏，屍潮 +10%。')}</span>
       <div class="${danger}"><b>${fc.lo}–${fc.hi}</b><span>屍潮${raidTonight(G)?'＋'+raidTonight(G).n:''}${G.warn>1?' ⚠':''}</span></div>
       <div class="${danger}"><b>${fc.def}</b><span>防禦</span></div>
       <div class="${G.res.food<fc.food||G.res.water<fc.water?'bad':''}"><b>${fc.food}/${fc.water}</b><span>食物/水</span></div>
     </section>
   </div>
-  <div class="planrow">${planHTML(A,res)}<aside class="panel sidep"><div class="sidein" id="sidep"></div></aside></div>
-  <div class="synbar"><b>陣營加成</b>${syn.length?syn.map(x=>`<span><em>${FA[x.f]}</em> ${x.n}人 +${x.b}%（${x.m.map(u=>`<span class="rn ${CH[u.id].g}">${esc(nm(u))}</span>`).join('、')}）</span>`).join(''):'<span>同陣營兩個或以上喺據點就有加成</span>'}<span class="muted">同陣營同做一份工，每個拍檔再 +8%</span></div>`;
+  <div class="planrow">${planHTML(A,res)}<aside class="panel sidep"><div class="sidein" id="sidep"></div></aside></div>`;
   $('#end').onclick=doEnd;
-  $('#auto').onclick=()=>{autoAssign();save();render();toast('已按各人數值自動分配')};
-  $('#aeq2').onclick=()=>{const n=autoEquip();save();render();toast(n?`已重新配裝：${n} 人有變動（專屬裝備優先俾主人，休息嘅人除裝）`:'而家已經係最好配搭')};
+  $('#auto').onclick=()=>{autoAssign();const n=autoEquip();save();render();toast(`已安排今日工作${n?`，${n} 人換咗裝備`:'，裝備已經係最好配搭'}`)};
+  $('#story').onclick=openStory;$('#binfo').onclick=openBaseInfo;
   $('#loc').onchange=e=>{G.loc=e.target.value;save();render()};
   $('#proj').onchange=e=>{G.proj=e.target.value;save();render()};
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   bindPlan();
   const ng=$('#newgame');if(ng)ng.onclick=openNewGame;
 }
@@ -2968,25 +2773,17 @@ function planHTML(A,res){
     </div>`}).join('');
   return `<section class="panel planwrap">
     <div class="planhead">
-      <div style="min-width:0"><h2>${esc(b.n)}</h2><div class="muted" style="font-size:11px">${esc(b.pd)}</div></div>
+      <h2>${esc(b.n)}</h2><button class="btn sm" id="binfo">據點資料</button>
+      <span class="bs">床位 <b>${beds(G)}/${bedCap(G)}</b></span>
+      <span class="bs">圍牆 <b class="${fr<.3?'bad':''}">${G.fort}/${fortMax(G)}</b></span>
+      ${sel?`<span class="hint">揀咗 <b class="rn ${CH[sel.id].g}">${esc(nm(sel))}</b>，撳區域派佢去</span>`:''}
       <div class="row acts">
-        <button class="btn sm" id="aeq2">自動配裝</button>
-        <button class="btn sm" id="auto">自動分配</button>
-        <button class="btn sm" id="move">${mv.length?`搬據點（${mv.length}）`:'搬據點'}</button>
+        <button class="btn sm" id="move">搬據點${mv.length?` ${mv.length}`:''}</button>
+        <button class="btn sm" id="auto">自動安排</button>
         <button class="btn pri" id="end" ${G.over?'disabled':''}>結束第 ${G.day} 日</button>
       </div>
     </div>
-    <div class="basestats">
-      <span class="bs"><span class="muted">床位</span> <b>${beds(G)}/${bedCap(G)}</b></span>
-      <span class="bs wallbs"><span class="muted">圍牆</span> <b>${G.fort}/${fortMax(G)}</b><span class="minibar"><i style="width:${fr*100}%;background:${fr<.3?'var(--blood)':fr<.6?'var(--sodium)':'#a08a6a'}"></i></span></span>
-      ${FK.map(k=>`<span class="bs" title="${esc(FAC[k].d)}"><span class="muted">${FAC[k].n}</span> <b>${G.fac[k]}</b></span>`).join('')}
-      <span class="bs"><span class="muted">擊退</span> <b>${G.kills}</b></span>
-      <span class="bs"><span class="muted">犧牲</span> <b>${Object.values(G.gone).filter(x=>x.dead).length}</b></span>
-      ${res.length?`<span class="bs"><span class="muted">後備</span> <b>${res.length}</b> <button class="linkbtn" data-go="crew">調動</button></span>`:''}
-      ${Object.keys(G.outposts||{}).length?`<span class="bs"><span class="muted">分部</span> <b>${Object.keys(G.outposts).length}</b><span class="muted">· ${G.units.filter(u=>!u.act&&u.op).length} 人</span> <button class="linkbtn" data-go="crew">管理</button></span>`:''}
-      <span class="hint">${sel?`揀咗 <b class="rn ${CH[sel.id].g}">${esc(nm(sel))}</b>：撳或者拖去區域派佢去`:'拖人去唔同區域調工；撳一下睇狀態同裝備'}</span>
-    </div>
-    <div class="plan" style="grid-template-areas:${b.areas.map(r=>`'${r}'`).join(' ')};border-color:${fr<.3?'var(--blood)':fr<.6?'#8a6a3c':'#5b4c3c'}">${zones}</div>
+    <div class="plan ${A.length>14?'many':''}" style="grid-template-areas:${b.areas.map(r=>`'${r}'`).join(' ')};border-color:${fr<.3?'var(--blood)':fr<.6?'#8a6a3c':'#5b4c3c'}">${zones}</div>
   </section>`;
 }
 function assignTo(u,k){
@@ -3034,7 +2831,39 @@ function startDrag(e,b){
   addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
 
-/* 右邊狀態欄（桌面版）：撳人睇狀態，取代浮窗；冇揀人就列出據點成員。手機版照用浮窗 */
+/* 今日要處理：由最急到最唔急。c：b 急、w 留意、g 冇事 */
+function todoList(){
+  const T=[],add=(c,t,d,go,u)=>T.push({c,t,d,go,u}),A=act(G),fc=forecast(G),map=k=>()=>{SELLOC=k;go('crew')};
+  const see=u=>()=>{INFO=SEL=u.id;render();if(innerWidth<=900)openUnit(u.id)};
+  if(fc.def<fc.lo)add('b','今晚好大機會守唔住',`防禦 ${fc.def}，屍潮 ${fc.lo}–${fc.hi}。加保安、巡邏或者修圍牆`);
+  else if(fc.def<fc.hi)add('w','今晚未必守得住',`防禦 ${fc.def}，屍潮最多 ${fc.hi}`);
+  else add('g','今晚守得住',`防禦 ${fc.def}，屍潮 ${fc.lo}–${fc.hi}`);
+  [['food',fc.food],['water',fc.water]].forEach(([k,n])=>{const d=n>0?Math.floor(G.res[k]/n):99;if(d<3)add(d<1?'b':'w',`${RES[k].n}${d<1?'今日唔夠':`得返 ${d} 日`}`,`每日要 ${n}，而家有 ${G.res[k]}`)});
+  A.filter(u=>u.inf||u.crit||u.inj||u.sick||u.san<25||(u.sta<30&&u.job!=='rest'&&!fxOf(u).noTired)).sort((a,b)=>!!b.inf-!!a.inf||(b.crit||0)-(a.crit||0)).forEach(u=>
+    add(u.inf||u.crit?'b':'w',`${nm(u)}${u.inf?`感染，仲有 ${u.inf} 日`:u.crit?'重傷':u.inj?'受傷':u.sick?'發燒':u.san<25?'恐慌':'好攰'}`,`而家：${JOBS[canWork(u,u.job)?u.job:'rest'].n}`,see(u),u));
+  const on=j=>A.some(u=>u.job===j&&canWork(u,j)),miss=[['guard','保安'],['cook','煮飯'],['patrol','巡邏'],['repair','維修']].filter(([j])=>!on(j)).map(x=>x[1]);
+  if(miss.length)add('w',`冇人${miss.join('、')}`,'撳「自動安排」或者自己派人');
+  Object.keys(G.outposts||{}).forEach(k=>{
+    const o=G.outposts[k],h=opMembers(G,k).filter(u=>!isAnimal(u)).length,n=opNeed(k),w=[h<n?`人手 ${h}/${n}`:'',o.loy<35?`忠誠得返 ${o.loy}`:'',hops(G,k).base===undefined?'冇補給線':''].filter(Boolean);
+    if(w.length)add(h<n?'b':'w',`${BASES[k].n}分部有問題`,w.join('、'),map(k));
+  });
+  Object.entries(G.idle||{}).filter(([k,d])=>IDLE_LOST-d<=2&&opCands(G).includes(k)).forEach(([k,d])=>add('w',`${BASES[k].n}就快失守`,`再冇人駐守，${IDLE_LOST-d} 日後會被佔據`,map(k)));
+  const free=bedCap(G)-beds(G),R=reserveFree(G).length;
+  if(free>0&&R)add('w',`有 ${free} 張空床`,`後備有 ${R} 人可以加入`,map('base'));
+  const ord={b:0,w:1,g:2};return T.sort((a,b)=>ord[a.c]-ord[b.c]);
+}
+function openStory(){
+  const P=G.ch;
+  modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>劇情（${P}/${CHAPS.length} 章）</h2><button class="btn sm" id="cx">關閉</button></div><div class="mbody">${Array.from({length:P},(_,i)=>[i+1,CHAPS[stN(G,i+1)-1]]).reverse().map(([p,x])=>`<p><b>第${CNUM[p-1]}章 ${esc(x.t)}</b> <span class="muted">${p<P?(G.obj[x.n]?'已完成':'未完成'):'進行中'}</span><br>${esc(x.p)}</p>`).join('')}</div></div>`,()=>{$('#cx').onclick=closeOv});
+}
+function openBaseInfo(){
+  const b=BS(G),syn=synList();
+  modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>${esc(b.n)}</h2><button class="btn sm" id="cx">關閉</button></div><div class="mbody"><p>${esc(b.pd)}</p>
+    <h3>設施</h3>${FK.map(k=>`<p><b>${FAC[k].n} ${G.fac[k]}/${FAC[k].max} 級</b><br><span class="muted">${esc(FAC[k].d)}</span></p>`).join('')}
+    <h3>陣營加成</h3>${syn.map(x=>`<p><b>${FA[x.f]} +${x.b}%</b><br><span class="muted">${x.m.map(u=>esc(nm(u))).join('、')}</span></p>`).join('')||'<p class="muted">同陣營兩個人或以上喺據點就有加成。</p>'}<p class="muted">同陣營做同一份工，每個拍檔再 +8%。</p>
+    <h3>戰績</h3><p>擊退 ${G.kills} 隻喪屍，犧牲 ${Object.values(G.gone).filter(x=>x.dead).length} 人</p></div></div>`,()=>{$('#cx').onclick=closeOv});
+}
+/* 右邊欄：撳人睇狀態；冇揀人就列出今日要處理嘅事。手機版撳人用浮窗 */
 let INFO=null;
 function sideBase(){
   const s=$('#sidep');if(!s)return;
@@ -3043,21 +2872,20 @@ function sideBase(){
     const c=CH[u.id];
     s.innerHTML=`<div class="pop sidepop">${popHTML(u)}</div>
       <div class="skillbox"><b>專長 · ${esc(c.sk.n)}</b> ${esc(c.sk.d)}<div class="chips" style="margin-top:4px">${c.tr.map(t=>`<span class="chip" title="${esc(TR[t].d)}">${TR[t].n}</span>`).join('')}</div></div>
-      <button class="btn sm" id="sideback">← 返回成員名單</button>`;
+      <button class="btn sm" id="sideback">← 今日要處理</button>`;
     $('#popx').onclick=$('#sideback').onclick=e=>{e.stopPropagation();INFO=null;SEL=null;render()};
     $('#popmore').onclick=e=>{e.stopPropagation();SEL=null;render();openUnit(u.id)};
     return;
   }
-  INFO=null;const A=act(G);
-  s.innerHTML=`<div class="row" style="justify-content:space-between"><h3>據點成員</h3><span class="muted type">${A.length} 人</span></div>
-    <p class="muted" style="margin:0;font-size:11px">撳人睇狀態同裝備；拖平面圖上面嘅人去其他區域調工</p>
-    <div class="roster">${A.map(u=>{const c=CH[u.id],j=canWork(u,u.job)?u.job:'rest';return `<button class="rost" data-info="${u.id}"><span class="chead r-${c.g}" style="--ring:${tokRing(u)}">${fig(u,null,true)}</span><span class="rost-t"><b class="rn ${c.g}">${esc(nm(u))}</b><small class="muted">${JOBS[j].n}</small></span><span class="rost-b"><s><i style="width:${Math.round(u.hp/maxHp(u)*100)}%"></i></s>${statusChips(u)}</span></button>`}).join('')}</div>`;
-  s.querySelectorAll('[data-info]').forEach(b=>b.onclick=e=>{e.stopPropagation();INFO=SEL=b.dataset.info;render()});
+  INFO=null;const T=todoList();
+  s.innerHTML=`<h3>今日要處理</h3><div class="todos">${T.map((t,i)=>`<button class="todo ${t.c}" data-todo="${i}" ${t.go?'':'disabled'}>${t.u?`<span class="chead r-${CH[t.u.id].g}">${fig(t.u,null,true)}</span>`:'<i></i>'}<span><b>${esc(t.t)}</b><small>${esc(t.d)}</small></span></button>`).join('')}</div>`;
+  s.querySelectorAll('[data-todo]').forEach(b=>b.onclick=e=>{e.stopPropagation();T[+b.dataset.todo].go()});
 }
 // 覆寫 7_gear.js 嘅 showPop：桌面版據點頁改為填右邊狀態欄
 function showPop(){
   const p=$('#pop');if(!p)return;
   if(VIEW==='base'&&innerWidth>900){p.hidden=true;if(SEL)INFO=SEL;sideBase();return}
+  if(VIEW==='base'){INFO=null;sideBase()}
   const u=SEL&&uOf(SEL),a=u&&document.querySelector(`[data-tok="${SEL}"]`);
   if(!u||!a||VIEW!=='base'){p.hidden=true;return}
   p.innerHTML=popHTML(u);p.hidden=false;placePop();
@@ -3079,7 +2907,7 @@ addEventListener('resize',()=>{if(VIEW==='base')fitPlan()});
 function showErr(e,what){
   const msg=String(e&&e.message||e),st=String(e&&e.stack||'').split('\n').slice(0,6).join('\n');
   modal(`<div class="modal dismiss"><div class="eyebrow">出錯咗</div><h2 style="margin:0">${esc(what)}失敗</h2>
-    <p class="muted" style="margin:0;font-size:12px">遊戲撞到一個錯誤，呢一日未結算。撳下面個掣複製錯誤同存檔，貼返俾開發者就可以搵到原因。</p>
+    <p class="muted" style="margin:0;font-size:12px">進度已經還原到出錯之前，存檔冇受影響。撳下面個掣複製錯誤同存檔，貼返俾開發者就可以搵到原因。</p>
     <pre class="errbox">${esc(msg)}\n${esc(st)}</pre>
     <div class="row"><button class="btn sm" id="errcp">複製錯誤同存檔</button><button class="btn pri sm" id="cx" style="margin-left:auto">關閉</button></div></div>`,()=>{
     $('#cx').onclick=closeOv;
@@ -3091,15 +2919,12 @@ function showErr(e,what){
 }
 {const _d=doEnd;doEnd=function(){
   if(G.over){toast(G.over==='dead'?'全滅咗，請開新一局':'呢一局已經完成，請開新一局');return}
-  try{return _d.apply(this,arguments)}catch(e){console.error(e);showErr(e,`結束第 ${G.day} 日`)}
+  return safely(`結束第 ${G.day} 日`,()=>_d.apply(this,arguments));
 }}
 /* ================= 分部：後備人員駐守其他據點，電腦自動模擬 ================= */
 const OPJOB=['scav','patrol','guard','cook','medic','repair'];
 function opMembers(g,id){return g.units.filter(u=>!u.act&&u.op===id)}
 function reserveFree(g){return g.units.filter(u=>!u.act&&!u.op)}
-function opCands(g){
-  return Object.keys(BASES).filter(k=>k!==g.base&&!(g.outposts||{})[k]&&((g.clear[k]||0)>=100||(g.oldBases||[]).includes(k)));
-}
 function opRoles(M){
   // 電腦按能力分工：每人揀自己最叻嘅；冇人守夜就派最大力嗰個
   const r=M.map(u=>{let b='scav',v=-1;OPJOB.forEach(j=>{if(!canWork({...u,crit:0,iso:0},j))return;const a=apt(u,j)*(fxOf(u).job[j]||1);if(a>v){v=a;b=j}});return{u,j:b}});
@@ -3110,53 +2935,6 @@ function opRoles(M){
     pool.reduce((a,b)=>apt(b.u,'cook')>apt(a.u,'cook')?b:a).j='cook';
   }
   return r;
-}
-function simOutposts(g,H,L){
-  g.outposts=g.outposts||{};const ids=Object.keys(g.outposts);let jdef=0;
-  if(!ids.length)return 0;
-  H('分部');
-  ids.forEach(id=>{
-    const o=g.outposts[id],b=BASES[id],loc=LOCS.find(l=>l.id===id);
-    // 感染倒數
-    opMembers(g,id).forEach(u=>{if(!u.inf)return;u.inf--;if(u.inf===0){if(R()<mutChance(u)){const m=mutate(u);L(`${b.n}：${nm(u)} 冇屍變，變成咗變種人（${m.n}）`,'y')}else{killUnit(u,`喺${b.n}分部屍變。`);L(`${b.n}：${nm(u)} 屍變咗`,'b');o.loy=Math.max(0,o.loy-8)}}});
-    const M=opMembers(g,id);
-    if(!M.length){o.last='冇人駐守';L(`${b.n}：冇人駐守`);return}
-    const roles=opRoles(M),by={};roles.forEach(x=>(by[x.j]=by[x.j]||[]).push(x.u));
-    const pw=(by.scav||[]).reduce((s,u)=>s+apt(u,'scav')*condMult(u),0)+(by.patrol||[]).reduce((s,u)=>s+apt(u,'patrol')*.5,0);
-    const gd=(by.guard||[]).reduce((s,u)=>s+apt(u,'guard')*condMult(u),0)+M.reduce((s,u)=>s+stat(u,'str')*.15,0);
-    const ck=(by.cook||[]).reduce((s,u)=>s+apt(u,'cook'),0),md=(by.medic||[]).reduce((s,u)=>s+apt(u,'medic'),0);
-    const got={},ll=loc?loc.loot:{food:1,water:1};
-    for(const r in ll){if(r==='serum')continue;const n=Math.round(pw/10*ll[r]*(LSCALE[r]||1)*.5*rf(.6,1.3));if(n>0)got[r]=n}
-    for(const r in (b.perk||{}))got[r]=(got[r]||0)+b.perk[r];
-    const eat=Math.ceil(M.reduce((s,u)=>s+fxOf(u).eat,0)*(ck>=10?.75:1));
-    let fNet=(got.food||0)-eat,wNet=(got.water||0)-M.length;
-    const notes=[],sup={};
-    if(fNet<0){const t=Math.min(-fNet,g.res.food);g.res.food-=t;fNet+=t;if(t)sup.food=t}
-    if(wNet<0){const t=Math.min(-wNet,g.res.water);g.res.water-=t;wNet+=t;if(t)sup.water=t}
-    if(sup.food||sup.water)notes.push(`由主據點補給 ${Object.keys(sup).map(k=>RES[k].n+' '+sup[k]).join('、')}`);
-    const short=fNet<0||wNet<0;
-    got.food=Math.max(0,fNet);got.water=Math.max(0,wNet);
-    // 分部夜晚
-    const hz=hordeBase(g)*.28*(b.horde||1)*rf(.7,1.3),odef=b.wall*.4+gd+(b.def||0);
-    if(hz>odef){const v=pick(M);const d=hurt(v,ri(10,25));notes.push(`夜晚被屍群衝擊，${nm(v)} 受傷（-${d}）`);o.loy=Math.max(0,o.loy-4);if(R()<.12){const t=infect(v,b.n);if(t)notes.push(t)}}
-    M.forEach(u=>{u.hp=Math.min(maxHp(u),u.hp+3+md*.4);u.sta=cl(u.sta+8,0,100);if(u.inj&&R()<.15+md*.01)u.inj=0;if(u.crit&&md>=10)u.crit=0;sanD(u,short?-6:1)});
-    if(short){o.loy=Math.max(0,o.loy-6);notes.push('主據點都冇得補給，分部捱餓，開始有怨言')}else o.loy=Math.min(100,o.loy+1);
-    if(o.loy<30)notes.push('忠誠度好低');
-    const st=addRes(got);
-    const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
-    o.last=`${who}。${st?'運返 '+st:'冇剩'}${notes.length?'；'+notes.join('；'):''}`;
-    L(`${b.n}（${M.length}人，忠誠 ${o.loy}）：${o.last}`,short||notes.some(t=>!t.startsWith('由主據點'))?'b':'g');
-    M.forEach(u=>{if(u.hp<=0){killUnit(u,`喺${b.n}分部傷重不治。`);L(`${b.n}：${nm(u)} 傷重不治`,'b')}});
-    // 突發事項
-    const r=R();
-    if(r<.07&&gd>8){const add=Math.round(gd*.6);jdef+=add;L(`${b.n}派人過嚟聯合守夜（今晚防禦 +${add}）`,'g')}
-    else if(r<.13)g.queue.push({id:'op_trade',c:{op:id}});
-    else if(r<.18)g.queue.push({id:'op_help',c:{op:id}});
-    else if(r<.22)g.queue.push({id:'op_raid',c:{op:id}});
-    else if(r<.26){const it=rollItem(pick(['C','R','R','SR']));addItem(it);L(`${b.n}執到一件${ITEMS[it].n}（${ITEMS[it].r}）送返嚟`,'g')}
-    if(o.loy<35&&R()<.35&&opMembers(g,id).length)g.queue.push({id:'op_rebel',c:{op:id}});
-  });
-  return jdef;
 }
 const opLeader=id=>opMembers(G,id).filter(talker).reduce((a,b)=>!a||stat(b,'wil')>stat(a,'wil')?b:a,null)||opMembers(G,id)[0];
 const opOk=c=>G.outposts&&G.outposts[c.op]&&opMembers(G,c.op).length?c:null;
@@ -3192,31 +2970,10 @@ Object.assign(EV,{
 function opCard(id){
   const o=G.outposts[id],b=BASES[id],M=opMembers(G,id);
   return `<div class="opcard"><div class="row" style="justify-content:space-between"><b>${esc(b.n)}</b><span class="muted type" style="font-size:12px">${M.filter(x=>!isAnimal(x)).length}/${b.beds} 人</span></div>
-    <div class="row" style="gap:6px;font-size:11px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
+    <div class="row" style="gap:6px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:90px"><i style="width:${o.loy}%;background:${o.loy<35?'var(--blood)':o.loy<60?'var(--sodium)':'var(--calm)'}"></i></span><span class="type">${o.loy}</span></div>
     <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${M.map(u=>tag(u)).join('')||'<span class="muted" style="font-size:12px">冇人駐守</span>'}</div>
     <div style="font-size:12px" class="muted">昨日：${esc(o.last||'未有紀錄')}</div>
     <div class="row"><button class="btn sm" data-opadd="${id}" ${M.filter(x=>!isAnimal(x)).length>=b.beds||!reserveFree(G).length?'disabled':''}>派後備過去</button><button class="btn sm" data-opclose="${id}">撤銷分部</button></div></div>`;
-}
-function rCrew(){
-  G.outposts=G.outposts||{};
-  const A=act(G),Rs=reserveFree(G),D=Object.keys(G.gone),ops=Object.keys(G.outposts),cand=opCands(G);
-  const used={};G.units.forEach(u=>{if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k)(used[k]=used[k]||[]).push(nm(u))}});
-  const keys=Object.keys(ITEMS).filter(k=>G.inv[k]||used[k]);
-  $('#main').innerHTML=`
-   <div class="secth"><h2>據點內</h2><span class="muted type">${beds(G)}/${bedCap(G)}</span></div>
-   <div class="cards">${A.map(u=>tag(u)).join('')||'<span class="muted">冇人</span>'}</div>
-   <div class="secth"><h2>後備名單</h2><span class="muted">${Rs.length} 人 · 唔使食糧；可以派去分部</span></div>
-   <div class="cards">${Rs.map(u=>tag(u)).join('')||'<span class="muted">冇人。升級床位可以收留更多人。</span>'}</div>
-   <div class="secth"><h2>分部</h2><span class="muted">後備人員駐守其他據點，電腦每日自動分工、搜括、送物資返嚟</span>${cand.length?`<button class="btn sm" id="opnew">設立分部（${cand.length} 個地點）</button>`:''}</div>
-   ${ops.length?`<div class="opgrid">${ops.map(opCard).join('')}</div>`:`<p class="muted" style="margin:0">${cand.length?'撳「設立分部」揀地點。':'清場一個可以做據點嘅地點（例如街市、屋邨、五金舖），或者搬過據點之後，舊據點就可以設立分部。'}</p>`}
-   <div class="secth"><h2>裝備背包</h2><button class="btn sm" id="aeq">按工作自動配裝</button></div>
-   <div class="inv">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${esc(it.n)}</b><span class="chip">${SLOTS[it.slot]} · 重 ${it.w}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:11px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.aff?` · 專精：${it.aff.map(a=>esc(CH[a].n)).join('、')}`:''}</div></div>`}).join('')||'<span class="muted">背包空空。</span>'}</div>
-   ${D.length?`<div class="secth"><h2>離開咗嘅人</h2></div><div class="cards">${D.map(id=>tag(id,true)).join('')}</div>`:''}`;
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openUnit(b.dataset.open));
-  $('#aeq').onclick=()=>{const n=autoEquip();save();render();toast(n?`已重新配裝：${n} 人有變動`:'而家已經係最好配搭')};
-  const on=$('#opnew');if(on)on.onclick=openOpNew;
-  document.querySelectorAll('[data-opadd]').forEach(b=>b.onclick=()=>openOpAdd(b.dataset.opadd));
-  document.querySelectorAll('[data-opclose]').forEach(b=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='再撳一次確認';b.classList.add('danger');return}opMembers(G,b.dataset.opclose).forEach(u=>u.op=null);delete G.outposts[b.dataset.opclose];save();render();toast('分部已撤銷，人員返回後備名單')}});
 }
 function openOpNew(){
   const cand=opCands(G);
@@ -3379,7 +3136,7 @@ let SHTAB='doll';
 function slotHTML(u,sl){
   const k=u.eq&&u.eq[sl],it=k&&ITEMS[k];
   const pos={weapon:'sl-w',armor:'sl-a',tool:'sl-t'}[sl];
-  if(!canEquip(u))return `<div class="slot ${pos} empty"><span class="slbl">${SLOTS[sl]}</span><span class="muted" style="font-size:10px">—</span></div>`;
+  if(!canEquip(u))return `<div class="slot ${pos} empty"><span class="slbl">${SLOTS[sl]}</span><span class="muted" style="font-size:12px">—</span></div>`;
   return `<button class="slot ${pos} ${it?'':'empty'} ${isBound(k)?'bound':''}" data-eq="${sl}" style="${it?`--rc:${RCOL[it.r]}`:''}" title="${it?esc(it.n+'：'+itemFx(u,it)):'撳一下揀'+SLOTS[sl]}">
     <span class="slbl">${SLOTS[sl]}</span>${it?itemIcon(it.k,RCOL[it.r]):'<span class="plus">＋</span>'}
     ${it?`<span class="slname">${esc(it.n)}</span>`:''}${isBound(k)?'<span class="lock">綁定</span>':''}</button>`;
@@ -3430,7 +3187,7 @@ function openUnit(id){
     <div class="sh-foot">
       ${H.length?`<div class="swaprow"><span class="lbl">同據點入面嘅人換位</span>${H.map(x=>`<button class="chip swapc" data-swap="${x.id}"><span class="rn ${CH[x.id].g}">${esc(nm(x))}</span> · ${JOBS[x.job].n}</button>`).join('')}</div>`:''}
       <div class="row">
-        ${u.act?`<button class="btn sm" id="mv">移去後備</button>`:`<button class="btn sm" id="mv" ${!isAnimal(u)&&beds(G)>=bedCap(G)?'disabled':''}>加入據點${isAnimal(u)?'（寵物唔佔床位）':beds(G)>=bedCap(G)?'（冇床位）':''}</button>`}
+        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單']].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
         <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
         <button class="btn sm" id="bye">遣散</button>
       </div>
@@ -3439,7 +3196,7 @@ function openUnit(id){
     const re=()=>{save();renderHead();openUnit(id)};
     $('#cx').onclick=closeOv;
     document.querySelectorAll('[data-sht]').forEach(b=>b.onclick=()=>{SHTAB=b.dataset.sht;openUnit(id)});
-    $('#mv').onclick=()=>{if(u.act&&(u.inf||u.iso)){toast('感染者唔可以送走後備');return}u.act=!u.act;u.op=null;if(u.act)u.job=bestJob(u);else unequipAll(u);save();closeOv();openUnit(id)};
+    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
     $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);re()};
     $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
     document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{if(isBound(u.eq&&u.eq[b.dataset.eq])){toast(`${ITEMS[u.eq[b.dataset.eq]].n} 係 ${c.n} 嘅專屬裝備，唔會離身`);return}openEquip(id,b.dataset.eq)});
@@ -3460,7 +3217,7 @@ function openEquip(id,sl){
     <div class="eyebrow">${esc(nm(u))} · ${SLOTS[sl]}${cur?` · 而家用緊：${esc(ITEMS[cur].n)}`:''}</div>
     <p class="muted" style="margin:0">力量 ${stat(u,'str')}。裝備重過力量會打折兼多耗體力；專精角色效果 ×1.5。槍械只限有「槍械精通」嘅人（${GUNNERS.map(x=>CH[x].n).join('、')}）。</p>
     <div class="stack" style="gap:6px;max-height:60vh;overflow:auto">
-      ${opts.map((o,i)=>{const it=ITEMS[o.k],note=eqNote(u,it),ow=o.from&&uOf(o.from),lock=it.gun&&!canGun(u);return `<button class="eqpick ${ow?'worn':''}" data-i="${i}" ${lock?'disabled':''}><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="muted type" style="font-size:12px">重 ${iw(u,it)}${o.from?'':` · 背包 ${G.inv[o.k]}`}</span></div>${lock?'<div style="font-size:11px;color:var(--blood)">需要槍械精通</div>':''}${ow?`<div class="wornby"><span class="rn ${CH[ow.id].g}">${esc(nm(ow))}</span>${ow.act?'':'（後備）'}用緊 · 撳一下調俾${esc(nm(u))}</div>`:''}<div style="font-size:12px">${esc(itemFx(u,it))}</div>${note?`<div style="font-size:11px;color:var(--sodium2)">${esc(note)}</div>`:''}</button>`}).join('')||`<p class="muted">冇${SLOTS[sl]}。去搜括或者物資空投會搵到。</p>`}
+      ${opts.map((o,i)=>{const it=ITEMS[o.k],note=eqNote(u,it),ow=o.from&&uOf(o.from),lock=it.gun&&!canGun(u);return `<button class="eqpick ${ow?'worn':''}" data-i="${i}" ${lock?'disabled':''}><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="muted type" style="font-size:12px">重 ${iw(u,it)}${o.from?'':` · 背包 ${G.inv[o.k]}`}</span></div>${lock?'<div style="font-size:12px;color:var(--blood)">需要槍械精通</div>':''}${ow?`<div class="wornby"><span class="rn ${CH[ow.id].g}">${esc(nm(ow))}</span>${ow.act?'':'（後備）'}用緊 · 撳一下調俾${esc(nm(u))}</div>`:''}<div style="font-size:12px">${esc(itemFx(u,it))}</div>${note?`<div style="font-size:12px;color:var(--sodium2)">${esc(note)}</div>`:''}</button>`}).join('')||`<p class="muted">冇${SLOTS[sl]}。去搜括或者物資空投會搵到。</p>`}
     </div>
     <div class="row">${cur?'<button class="btn sm" id="off">卸下</button>':''}<button class="btn pri sm" id="back" style="margin-left:auto">返回</button></div>
   </div>`,()=>{
@@ -3499,23 +3256,23 @@ function mkHTML(k,x,y,fx){
   else if(K==='cand'){ic='＋';dz='new:'+k;warn=!!(G.idle||{})[k];tip+=' · 已清場，拖人入嚟設立分部'}
   else if(K==='uncl'){ic=Math.round(G.clear[k]||0);tip+=` · 未清空（${ic}%）`}
   else if(K==='fog'){ic='？';tip=l?`未探索 · ${G.order?'之後嘅章節':`第${CNUM[l.ch-1]}章`}解鎖`:'未探索'}
-  return `<div class="mnode mk ${K} ${SELLOC===key?'on':''}" ${dz?`data-dz="${dz}"`:''} ${K==='main'||K==='op'||K==='sq'?`data-key="${key}"`:''} data-sel="${key}" data-loc="${id}" data-fixed="${fx}" style="left:${x}%;top:${y}%;${sty}" title="${esc(tip)}"><span class="mk-i">${ic}${badge?`<em class="mk-b">${badge}</em>`:''}${warn?'<em class="mk-w">!</em>':''}</span><span class="mk-n">${esc(name)}</span></div>`;
+  return `<div role="button" tabindex="0" class="mnode mk ${K} ${SELLOC===key?'on':''}" ${dz?`data-dz="${dz}"`:''} ${K==='main'||K==='op'||K==='sq'?`data-key="${key}"`:''} data-sel="${key}" data-loc="${id}" data-fixed="${fx}" style="left:${x}%;top:${y}%;${sty}" title="${esc(tip)}"><span class="mk-i">${ic}${badge?`<em class="mk-b">${badge}</em>`:''}${warn?'<em class="mk-w">!</em>':''}</span><span class="mk-n">${esc(name)}</span></div>`;
 }
 // 右邊：揀咗嘅地點嘅詳情同駐守嘅人（成個框都可以放人）
 function locSide(k){
   const K=locKind(k),id=K==='main'?G.base:k,l=LOCS.find(z=>z.id===id),b=BASES[id];
   const dz=K==='main'?'base':K==='op'?'op:'+k:K==='sq'?'squad':K==='cand'?'new:'+k:'';
-  const toks=M=>`<div class="mn-t">${M.map(crewTok).join('')||'<span class="muted" style="font-size:11px">由下面後備名單拖人入嚟</span>'}</div>`;
+  const toks=M=>`<div class="mn-t">${M.map(crewTok).join('')||'<span class="muted" style="font-size:12px">由下面後備名單拖人入嚟</span>'}</div>`;
   const head=(n,chip,extra='')=>`<div class="ls-h"><h3>${esc(n)}</h3>${chip}${extra}</div>`;
   let h='';
   if(K==='main'){
-    h=head(BS(G).n,'<span class="chip good">主據點</span>',`<span class="muted type">${beds(G)}/${bedCap(G)} 床</span>`)+`<div class="muted" style="font-size:11px">${esc(BS(G).pd)}</div>
+    h=head(BS(G).n,'<span class="chip good">主據點</span>',`<span class="muted type">${beds(G)}/${bedCap(G)} 床</span>`)+`<div class="muted" style="font-size:12px">${esc(BS(G).pd)}</div>
       <div class="row" style="gap:4px">${capBtn('base')}${linkBtn('base')}</div>${nodeChips('base')}${linksRow('base')}${toks(act(G))}
-      <p class="muted" style="margin:0;font-size:11px">拖後備落某人身上係換位</p><button class="btn sm" data-go="base">去據點頁調工</button>`;
+      <p class="muted" style="margin:0;font-size:12px">拖後備落某人身上係換位</p><button class="btn sm" data-go="base">去據點頁派工作</button>`;
   }else if(K==='op'){
     const o=G.outposts[k],M=opMembers(G,k);
     h=head(b.n,'<span class="chip">分部</span>',`<span class="muted type">${M.filter(u=>!isAnimal(u)).length}/${b.beds} 床</span>`)+`
-      <div class="row" style="gap:4px;font-size:11px"><span class="muted">忠誠</span><span class="minibar" style="width:70px"><i style="width:${o.loy}%;background:${loyCol(o.loy)}"></i></span><span class="type">${o.loy}</span>${hops(G,k).base===undefined?'<span class="chip bad" title="冇補給線連返主據點：唔夠嘢冇人接濟，剩嘅物資只會存喺分部">未連主據點</span>':''}</div>
+      <div class="row" style="gap:4px;font-size:12px"><span class="muted">忠誠</span><span class="minibar" style="width:70px"><i style="width:${o.loy}%;background:${loyCol(o.loy)}"></i></span><span class="type">${o.loy}</span>${hops(G,k).base===undefined?'<span class="chip bad" title="冇補給線連返主據點：唔夠嘢冇人接濟，剩嘅物資只會存喺分部">未連主據點</span>':''}</div>
       <div class="row" style="gap:4px">${capBtn(k)}${linkBtn(k)}</div>${nodeChips(k)}${linksRow(k)}${toks(M)}
       ${o.last?`<div class="mn-l" title="${esc(o.last)}">昨日：${esc(o.last)}</div>`:''}<button class="btn sm" data-opclose="${k}">撤銷分部</button>`;
   }else if(K==='sq'){
@@ -3523,18 +3280,18 @@ function locSide(k){
     h=head('游擊隊','<span class="chip bad">機動</span>',`<span class="muted type">${M.length}/${SQMAX}</span>`)+`
       <select class="sqsel" id="sqsel" title="游擊隊今晚去邊度協防"><option value="auto" ${G.sqT==='auto'?'selected':''}>自動：去最危險嘅據點</option><option value="base" ${G.sqT==='base'?'selected':''}>守 ${esc(BS(G).n)}</option>${ops.map(id=>`<option value="${id}" ${G.sqT===id?'selected':''}>守 ${esc(BASES[id].n)}</option>`).join('')}</select>
       <div class="row" style="gap:4px">${capBtn('squad')}</div>${toks(M)}
-      ${G.sqLast&&M.length?`<div class="mn-l" title="${esc(G.sqLast)}">昨晚：${esc(G.sqLast)}</div>`:''}<p class="muted" style="margin:0;font-size:11px">每晚出去協防，食主據點嘅糧。最多 ${SQMAX} 人。</p>`;
+      ${G.sqLast&&M.length?`<div class="mn-l" title="${esc(G.sqLast)}">昨晚：${esc(G.sqLast)}</div>`:''}<p class="muted" style="margin:0;font-size:12px">每晚出去協防，食主據點嘅糧。最多 ${SQMAX} 人。</p>`;
   }else if(K==='cand'){
     const s=suitFa(id),idle=(G.idle||{})[k];
-    h=head(b.n,'<span class="chip good">已清場</span>',`<span class="muted type">${b.beds} 床</span>`)+`<div class="muted" style="font-size:11px">${esc(b.pd)}</div>
-      ${s.length?`<div><span class="chip" title="呢類陣形嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}</span></div>`:''}
+    h=head(b.n,'<span class="chip good">已清場</span>',`<span class="muted type">${b.beds} 床</span>`)+`<div class="muted" style="font-size:12px">${esc(b.pd)}</div>
+      ${s.length?`<div><span class="chip" title="呢類陣營嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}</span></div>`:''}
       ${idle?`<span class="idlew">無人駐守 ${idle}/${IDLE_LOST} 日，夠鐘會被重新佔據</span>`:''}
       <div class="ls-drop">＋ 拖人入嚟設立分部<small>要 ${opNeed(k)} 人先守得住</small></div>`;
   }else if(K==='uncl'||K==='site'){
     const loot=Object.keys(l.loot).sort((a,c)=>l.loot[c]-l.loot[a]).map(r=>RES[r].n).join('、'),can=allLocs(G).some(z=>z.id===k);
     h=head(l.n,K==='uncl'?`<span class="chip warn">未清空 ${Math.round(G.clear[k]||0)}%</span>`:'<span class="chip">搜括點</span>')+`
       <div class="muted" style="font-size:12px">危險 ${'▮'.repeat(Math.ceil(l.dg*10))} · 存貨 ${Math.round((G.dep[k]??1)*100)}%</div>
-      <div style="font-size:12px">主要物資：${loot}</div>${b?`<div class="muted" style="font-size:11px">清場到 100% 就可以設分部或者搬過去（${b.beds} 床）</div>`:''}
+      <div style="font-size:12px">主要物資：${loot}</div>${b?`<div class="muted" style="font-size:12px">清場到 100% 就可以設分部或者搬過去（${b.beds} 床）</div>`:''}
       ${can?`<button class="btn sm pri" id="scavhere">派搜括隊去呢度</button>`:''}`;
   }else h=head('未探索','<span class="chip">？</span>')+`<p class="muted" style="margin:0;font-size:12px">${l?`${G.order?'之後嘅章節':`第${CNUM[l.ch-1]}章`}解鎖`:'仲未有人去過'}</p>`;
   return `<div class="sidein ls" ${dz?`data-dz="${dz}"`:''}>${h}</div>`;
@@ -3544,30 +3301,33 @@ function rCrew(){
   // 舊存檔嘅方塊位置係為大方塊排嘅，改用地圖標記後還原一次
   if(!G.mapV2){G.mapPos={};G.mapFix={};G.mapV2=1}
   if(SELLOC===G.base)SELLOC='base';
-  const Rs=reserveFree(G),D=Object.keys(G.gone),nInv=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind&&(G.inv[k]||G.units.some(u=>u.eq&&Object.values(u.eq).includes(k)))).length;
+  const Rs=reserveFree(G),nInv=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind&&(G.inv[k]||G.units.some(u=>u.eq&&Object.values(u.eq).includes(k)))).length;
   G.mapPos=G.mapPos||{};G.mapFix=G.mapFix||{};const pos=k=>G.mapPos[k]||MAPPOS[k]||[50,50];
   const keys=[...new Set([...Object.keys(MAPPOS).filter(k=>k!=='squad'&&(LOCS.some(l=>l.id===k)||BASES[k])),G.base])];
   const marks=keys.map(k=>{const [x,y]=pos(k);return mkHTML(k,x,y,G.mapFix[k]?'1':'')}).join('')+(()=>{const [x,y]=pos('squad');return mkHTML('squad',x,y,G.mapFix.squad?'1':'')})();
   $('#main').innerHTML=`
   <div class="crewgrid" style="--sidew:${SIDEW}px">
     <section class="panel citywrap">
-      <div class="row cw-h"><h2>港灣市</h2><span class="muted cw-tip">撳地點睇詳情；拖人去地圖標記或者右邊；拖 ⛓ 去另一個據點拉補給線（撳線中間 ✕ 拆走）；拖標記搬位</span>
-        <span class="row" style="gap:6px"><button class="btn sm pri" id="bulkjoin">一鍵分配／加入…</button><button class="btn sm" id="allres">全部放去後備</button><button class="btn sm" id="maplayout" title="將地點放返地圖原本位置">還原位置</button><button class="btn sm" id="invbtn">裝備背包 ${nInv}</button>${D.length?`<button class="btn sm" id="gonebtn">離開咗嘅人 ${D.length}</button>`:''}</span></div>
+      <div class="row cw-h"><h2>港灣市${tip('撳地點睇詳情，拖人去標記就派佢去。\n拖 ⛓ 去另一個據點拉補給線。\n拖標記可以搬位。')}</h2>
+        <span class="row" style="gap:6px">${Object.keys(G.mapFix).length?'<button class="btn sm" id="maplayout">還原標記位置</button>':''}<button class="btn sm" id="invbtn">裝備背包 ${nInv}</button><button class="btn sm" id="bulkjoin">分配人手</button></span></div>
       <div class="city"><svg class="netsvg" aria-hidden="true"></svg><div class="netx"></div>${marks}</div>
       <div class="mklegend"><span><i class="lg main">★</i>主據點</span><span><i class="lg op">⚑</i>分部</span><span><i class="lg sq">⚔</i>游擊隊</span><span><i class="lg cand">＋</i>已清場</span><span><i class="lg uncl">%</i>未清空</span><span><i class="lg site">◆</i>搜括點</span><span><i class="lg fog">？</i>未探索</span></div>
     </section>
     <div class="reszr" title="左右拖嚟調整地圖同右邊詳情闊度；雙擊還原"></div>
     <aside class="panel crewside">${locSide(SELLOC)}</aside>
     <section class="panel reservep" data-dz="reserve">
-      <div class="row" style="gap:8px"><h3>後備名單</h3><span class="muted type">${Rs.length} 人</span><span class="muted" style="font-size:11px">唔使食糧。拖去地圖標記或者右邊嘅地點。</span></div>
+      <div class="row" style="gap:8px"><h3>後備名單</h3><span class="muted type">${Rs.length} 人</span>${tip('後備唔使食糧。撳人揀「調去」，或者直接拖去地圖。')}</div>
       <div class="mn-t">${Rs.map(crewTok).join('')||'<span class="muted" style="font-size:12px">冇人</span>'}</div>
     </section>
   </div>`;
   fitCrew();fitNodes();fitNodes();drawNet();bindNet();  // 第二次排位：第一次推開之後可能撞到第三個標記
-  document.querySelectorAll('.mk').forEach(n=>n.onpointerdown=e=>nodeDrag(e,n));
+  document.querySelectorAll('.mk').forEach(n=>{
+    n.onpointerdown=e=>nodeDrag(e,n);
+    n.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(LINKFROM){n.click();return}SELLOC=n.dataset.sel;render();const m=document.querySelector(`.mk[data-sel="${SELLOC}"]`);if(m)m.focus()};
+  });
   const rz=$('.reszr');if(rz){rz.onpointerdown=resDrag;rz.ondblclick=()=>{SIDEW=300;try{localStorage.removeItem('zomibee_sidew')}catch(e){}render()}}
   const ml=$('#maplayout');if(ml)ml.onclick=()=>{arrangeMap();save();render();toast('已經將地點放返地圖原本位置')};
-  $('#invbtn').onclick=openInv;const gb=$('#gonebtn');if(gb)gb.onclick=openGone;
+  $('#invbtn').onclick=openInv;
   const sh=$('#scavhere');if(sh)sh.onclick=()=>{G.loc=SELLOC;save();go('base');toast(`搜括隊目標改咗去${LOCS.find(l=>l.id===G.loc).n}`)};
   document.querySelectorAll('.crewside [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   document.querySelectorAll('[data-ctok]').forEach(b=>{
@@ -3586,7 +3346,7 @@ function openInv(){
   const used={};G.units.forEach(u=>{if(u.eq)for(const sl in u.eq){const k=u.eq[sl];if(k&&!isBound(k))(used[k]=used[k]||[]).push(nm(u))}});
   const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind&&(G.inv[k]||used[k]));
   modal(`<div class="modal dismiss" style="width:min(760px,100%)"><div class="row" style="justify-content:space-between"><div class="eyebrow">裝備背包 · ${keys.length} 款</div><span class="row" style="gap:6px"><button class="btn sm" id="aeq">按工作自動配裝</button><button class="btn pri sm" id="cx">關閉</button></span></div>
-    <div class="inv" style="max-height:66vh;overflow:auto">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="chip">${SLOTS[it.slot]}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:11px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.gun?' · 需要槍械精通':''}</div></div>`}).join('')||'<span class="muted">背包空空。</span>'}</div></div>`,()=>{
+    <div class="inv" style="max-height:66vh;overflow:auto">${keys.map(k=>{const it=ITEMS[k];return `<div class="invi"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="chip">${SLOTS[it.slot]}</span></div><div style="font-size:12px">${esc(itemFx(null,it)||'')}</div><div class="muted" style="font-size:12px">背包 ${G.inv[k]||0}${used[k]?` · 用緊：${esc(used[k].join('、'))}`:''}${it.gun?' · 需要槍械精通':''}</div></div>`}).join('')||'<span class="muted">背包空空。</span>'}</div></div>`,()=>{
     $('#cx').onclick=closeOv;
     $('#aeq').onclick=()=>{const n=autoEquip();save();toast(n?`已重新配裝：${n} 人有變動`:'而家已經係最好配搭');closeOv()};
   });
@@ -3628,7 +3388,7 @@ function crewMove(u,dz,onTok){
   u.act=false;unequipAll(u);u.op=id;u.job='rest';toast(`${name} 派咗去${BASES[id].n}分部`);
 }
 function crewDrag(e,b){
-  if(e.button>0)return;
+  if(e.button>0||(e.pointerType==='touch'&&innerWidth<=760))return;  // 手機要留返手指捲動；撳人入面有「調去」
   const id=b.dataset.ctok,u=uOf(id);if(!u)return;
   const sx=e.clientX,sy=e.clientY;let ghost=null,over=null,overTok=null;
   const move=ev=>{
@@ -3954,7 +3714,7 @@ function simOutposts(g,H,L){
     else{for(const r in out)o.stock[r]=Math.min(60,(o.stock[r]||0)+out[r]);stTxt='未連到主據點，物資存喺分部'}
     const who=roles.map(x=>`${nm(x.u)}${JOBS[x.j].n}`).join('、');
     o.last=`${who}。${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`;
-    L(`${b.n}（${M.length}人，忠誠 ${o.loy}${capU(g,id)?'，隊長 '+nm(capU(g,id)):''}）：${o.last}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
+    L(`${b.n}（${M.length} 人）：${stTxt}${s.notes.length?'；'+s.notes.join('；'):''}`,short||s.notes.some(t=>/受傷|捱餓|被截|屍變|忠誠/.test(t))?'b':'g');
     M.forEach(u=>{if(u.hp<=0){killUnit(u,`喺${b.n}分部傷重不治。`);L(`${b.n}：${nm(u)} 傷重不治`,'b')}});
     const r=R();
     if(r<.06)g.queue.push({id:'op_trade',c:{op:id}});
@@ -3982,7 +3742,7 @@ function simOutposts(g,H,L){
   // 主據點收到嘅援兵（減去派出）
   return N.base.help-mainOut;
 }
-/* ---------- 同陣形友好、據點適合陣形 ---------- */
+/* ---------- 同陣營友好、據點適合陣營 ---------- */
 const BASE_FA={store:'港台',mall:'港韓日',tenement:'港鬼',market:'廚港',estate:'港寵',hardware:'藝西',clinic:'醫',police:'軍',metro:'鬼港',school:'韓日',barracks:'軍三',lab:'醫西',train:'韓華',bunker:'軍西魔',prison:'三西',hospital:'醫宗',fortress:'仙神遊'};
 function faOf(u){return CH[u.id].fa||[]}
 function sameFa(a,b){const fb=faOf(b);return faOf(a).some(f=>fb.includes(f))}
@@ -3992,11 +3752,11 @@ function baseKeyId(k){return k==='base'?G.base:k}
 function suitFa(id){return [...(BASE_FA[id]||'')]}
 function suits(u,k){const s=suitFa(baseKeyId(k));return faOf(u).some(f=>s.includes(f))}
 function suitM(u,k){return suits(u,k)?1.15:1}
-/* 主據點：適合嘅陣形工作效率 +15% */
+/* 主據點：適合嘅陣營工作效率 +15% */
 {const _eff=eff;eff=function(u,j){const v=_eff(u,j);return u&&u.act&&G&&G.base&&suits(u,'base')?v*1.15:v}}
-/* 爭執：同陣形嘅人好少嗌交 */
+/* 爭執：同陣營嘅人好少嗌交 */
 {const q=EV.quarrel,_p=q.pre;q.pre=c=>{for(let i=0;i<5;i++){const r=_p(c);if(!r)return null;if(!sameFa(uOf(r.a),uOf(r.b)))return r}return R()<.2?_p(c):null}}
-/* 反骨：身邊有兩個或以上同陣形朋友，大多會打消念頭 */
+/* 反骨：身邊有兩個或以上同陣營朋友，大多會打消念頭 */
 {const b=EV.betray,_p=b.pre;b.pre=c=>{const r=_p(c);if(!r)return null;const u=uOf(r.u);if(u&&friendsAt(G,u,'base').length>=2&&R()<.65)return null;return r}}
 /* 分部叛變：團結嘅分部好難反 */
 {const b=EV.op_rebel,_p=b.pre;b.pre=c=>{const r=_p(c);if(!r)return null;const co=cohesion(G,r.op).c;return R()<co*.6?null:r}}
@@ -4007,7 +3767,7 @@ function bondDaily(g,L){
     members(g,k).forEach(u=>{let d=0;if(friendsAt(g,u,k).length)d+=1;if(k!=='squad'&&suits(u,k))d+=1;if(d){sanD(u,d);if(friendsAt(g,u,k).length)n++;if(k!=='squad'&&suits(u,k))s++}});
     if(k!=='base'&&k!=='squad'){const o=g.outposts[k],co=cohesion(g,k).c;if(o&&co>=.5)o.loy=Math.min(100,o.loy+(co>=.8?2:1))}
   });
-  if(n||s)L(`${n?`${n} 人身邊有同陣形朋友`:''}${n&&s?'，':''}${s?`${s} 人住喺適合自己陣形嘅據點`:''}，意志回升`,'g');
+  if(n||s)L(`${n?`${n} 人身邊有同陣營朋友`:''}${n&&s?'，':''}${s?`${s} 人住喺適合自己陣營嘅據點`:''}，意志回升`,'g');
 }
 {const _so=simOutposts;simOutposts=function(g,H,L){const r=_so(g,H,L);bondDaily(g,L);return r}}
 {const _e=endDay;endDay=function(){capCache();return _e.apply(this,arguments)}}
@@ -4019,7 +3779,7 @@ function linksRow(k){const n=nbrs(G,k);return `<div class="mn-links muted">補�
 function nodeChips(k){
   const s=suitFa(baseKeyId(k)),M=members(G,k),fit=M.filter(u=>suits(u,k)).length,co=cohesion(G,k);
   const isOp=k!=='base'&&G.outposts[k],need=isOp?opNeed(k):0,have=isOp?M.filter(u=>!isAnimal(u)).length:0,idle=(G.idle||{})[k];
-  return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣形嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣形嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
+  return `<div class="mn-c">${isOp?`<span class="chip ${have<need?'bad':''}" title="${have<need?'人手唔夠：今晚屍群壓力大增，有機會淪陷':'人手足夠'}">人手 ${have}/${need}</span>`:''}${idle?`<span class="chip bad" title="冇人駐守，${IDLE_LOST} 日會被喪屍重新佔據">無人 ${idle}/${IDLE_LOST} 日</span>`:''}${s.length?`<span class="chip" title="呢類陣營嘅人喺度工作效率 +15%、意志每日 +1">宜：${s.map(f=>FA[f]).join('、')}${fit?` · ${fit}人`:''}</span>`:''}${co.pairs?`<span class="chip good" title="同陣營嘅人一齊：少啲嗌交、意志每日 +1；分部更忠誠、難叛變">友好 ${co.pairs} 對</span>`:''}</div>`;
 }
 function nodeCenter(city,k){const m=city.querySelector(`.mnode[data-key="${k}"]`);if(!m)return null;const n=m.querySelector('.mk-i')||m,r=n.getBoundingClientRect(),c=city.getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top]}
 function drawNet(){
@@ -4032,7 +3792,7 @@ function drawNet(){
     x+=`<button class="lnx" data-del="${l}" style="left:${(p[0]+q[0])/2}px;top:${(p[1]+q[1])/2}px" title="拆走 ${esc(nodeName(a))} ↔ ${esc(nodeName(b))} 補給線${safe?'（有隊長護送，唔會被截）':''}">✕</button>`});
   if(G.sqAt&&opMembers(G,'squad').length){const p=nodeCenter(city,'squad'),q=nodeCenter(city,G.sqAt);if(p&&q)h+=`<line class="ln sql" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
   svg.innerHTML=h+'<line class="ln tmp" id="lntmp" x1="0" y1="0" x2="0" y2="0" style="display:none"/>';xl.innerHTML=x;
-  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`)});
+  xl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [a,c]=b.dataset.del.split('|');delLine(a,c);save();render();toast(`拆咗 ${nodeName(a)} ↔ ${nodeName(c)} 補給線`,()=>{addLine(a,c);save();render()})});
 }
 function toggleLine(a,b){
   if(a==='squad'||b==='squad'){toast('游擊隊唔使補給線，佢自己會去協防');return}
@@ -4065,7 +3825,6 @@ function bindNet(){
   });
   document.querySelectorAll('[data-cap]').forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(LINKFROM)return;openCap(b.dataset.cap)}});
   const ss=$('#sqsel');if(ss){ss.onpointerdown=e=>e.stopPropagation();ss.onchange=()=>{G.sqT=ss.value;save();toast(ss.value==='auto'?'游擊隊每晚自動去最危險嘅據點':`游擊隊今晚起駐守 ${nodeName(ss.value)}`)}}
-  const ra=$('#allres');if(ra){let armed=false;ra.onclick=()=>{if(!armed){armed=true;ra.textContent='再撳一次確認';ra.classList.add('danger');return}releaseAll()}}
   const ja=$('#bulkjoin');if(ja)ja.onclick=()=>openBulk();
 }
 function openCap(k){
@@ -4093,30 +3852,33 @@ function bulkDests(){
   return d;
 }
 function openBulk(){
-  let dest='base',fa=new Set(),skip=new Set();
+  let tab='auto',dest='base',fa=new Set(),skip=new Set();
   const draw=()=>{
     const Rs=reserveFree(G),D=bulkDests(),dd=D.find(x=>x.k===dest)||D[0];
     const facs={};Rs.forEach(u=>faOf(u).forEach(f=>facs[f]=(facs[f]||0)+1));
     const sf=dest==='squad'?[]:suitFa(baseKeyId(dest));
     const pool=Rs.filter(u=>!fa.size||faOf(u).some(f=>fa.has(f))).sort((a,b)=>(suits(b,dest)-suits(a,dest))*(dest==='squad'?0:1)||RANK.indexOf(CH[a.id].g)-RANK.indexOf(CH[b.id].g));
     let room=dd.free();const go=[];pool.forEach(u=>{if(skip.has(u.id))return;if(dest==='base'&&isAnimal(u)){go.push(u);return}if(room>0){go.push(u);room--}});
-    modal(`<div class="modal dismiss" style="width:min(640px,100%)"><div class="eyebrow">一鍵分配全部人</div>
-      <p class="muted" style="margin:0;font-size:12px">由頭分配晒所有人：主據點、分部、游擊隊，連工作、裝備、隊長同補給線都會自動搞掂。感染者會留喺主據點。</p>
+    modal(`<div class="modal dismiss fixed"><div class="mhead"><h2>分配人手</h2><button class="btn sm" id="cx">關閉</button></div>
+      <div class="subtabs"><button data-bt="auto" aria-pressed="${tab==='auto'}">自動分配全部人</button><button data-bt="pick" aria-pressed="${tab==='pick'}">自己揀人加入</button></div>
+      ${tab==='auto'?`<div class="mbody"><p>由頭分配主據點、分部同游擊隊，工作、裝備、隊長同補給線都會一齊搞掂。感染者會留喺主據點。</p>
       <div class="distg">${Object.keys(DIST).map(k=>`<button class="distb" data-dist="${k}"><b>${DIST[k].n}</b><span>${DIST[k].d}</span></button>`).join('')}</div>
-      <div class="eyebrow" style="margin-top:6px">或者自己揀 · 一鍵加入</div>
-      <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣形</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
+      <h3>全部人返後備</h3><p>所有據點、分部同游擊隊都會清空，等你由頭派過。</p><div><button class="btn sm" id="allres">全部放去後備</button></div></div>`:`<div class="mbody">
+      <div class="bulkbar"><div><span>去</span><b>${esc(nodeName(dest))}</b><em>空位 ${Math.max(0,dd.free())}</em></div><div><span>陣營</span><b>${fa.size?[...fa].map(f=>esc(FA[f])).join('、'):'全部'}</b>${fa.size&&[...fa].every(f=>sf.includes(f))?'<em class="ok">適合呢度</em>':''}</div><div><span>人數</span><b>${go.length}</b><em>人</em></div></div>
       <div class="lbl">去邊度</div><div class="chips">${D.map(x=>`<button class="chip ${x.k===dest?'pk':''}" data-dest="${x.k}">${esc(x.n)} · 空位 ${Math.max(0,x.free())}</button>`).join('')}</div>
-      ${sf.length?`<p class="muted" style="margin:0;font-size:12px">呢度適合：${sf.map(f=>FA[f]).join('、')}（綠框陣形；效率 +15%、意志 +1）</p>`:''}
-      <div class="lbl">揀陣形（可以揀多個）</div><div class="chips"><button class="chip ${fa.size?'':'pk'}" data-fa="all">全部 · ${Rs.length}</button>${Object.keys(facs).sort((a,b)=>facs[b]-facs[a]).map(f=>`<button class="chip ${fa.has(f)?'pk':''} ${sf.includes(f)?'fit':''}" data-fa="${f}">${FA[f]} · ${facs[f]}</button>`).join('')}</div>
+      ${sf.length?`<p class="muted" style="margin:0;font-size:12px">呢度適合：${sf.map(f=>FA[f]).join('、')}（綠框陣營；效率 +15%、意志 +1）</p>`:''}
+      <div class="lbl">揀陣營（可以揀多個）</div><div class="chips"><button class="chip ${fa.size?'':'pk'}" data-fa="all">全部 · ${Rs.length}</button>${Object.keys(facs).sort((a,b)=>facs[b]-facs[a]).map(f=>`<button class="chip ${fa.has(f)?'pk':''} ${sf.includes(f)?'fit':''}" data-fa="${f}">${FA[f]} · ${facs[f]}</button>`).join('')}</div>
       <div class="lbl">會加入（撳人可以剔走）</div>
-      <div class="mn-t" style="max-height:38vh;overflow:auto">${pool.map(u=>`<button class="bpick ${go.includes(u)?'':'off'}" data-skip="${u.id}">${crewTok(u).replace('<button class="ctok"','<span class="ctok"').replace(/<\/button>$/,'</span>')}</button>`).join('')||'<span class="muted">後備名單冇呢個陣形嘅人</span>'}</div>
-      <div class="row"><button class="btn sm" id="cx">取消</button><button class="btn pri" id="bgo" style="margin-left:auto" ${go.length?'':'disabled'}>${go.length} 人加入${esc(nodeName(dest))}</button></div></div>`,()=>{
+      <div class="mn-t">${pool.map(u=>`<button class="bpick ${go.includes(u)?'':'off'}" data-skip="${u.id}">${crewTok(u).replace('<button class="ctok"','<span class="ctok"').replace(/<\/button>$/,'</span>')}</button>`).join('')||'<span class="muted">後備名單冇呢個陣營嘅人</span>'}</div>
+      </div><button class="btn pri" id="bgo" ${go.length?'':'disabled'}>${go.length} 人加入${esc(nodeName(dest))}</button>`}</div>`,()=>{
       $('#cx').onclick=closeOv;
+      document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tab=b.dataset.bt;draw()});
+      const ra=$('#allres');if(ra)ra.onclick=()=>{if(!ra.classList.contains('danger')){ra.textContent='再撳一次確認';ra.classList.add('danger');return}closeOv();releaseAll()};
       document.querySelectorAll('[data-dist]').forEach(b=>b.onclick=()=>{const r=autoDistribute(b.dataset.dist);closeOv();toast(`${DIST[b.dataset.dist].n}完成：主據點 ${r.main} 人${r.ops.length?'、'+r.ops.join('、'):''}${r.sq?`、游擊隊 ${r.sq}`:''}${r.res?`，後備 ${r.res}`:''}`)});
       document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{dest=b.dataset.dest;skip.clear();draw()});
       document.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{const f=b.dataset.fa;if(f==='all')fa.clear();else fa.has(f)?fa.delete(f):fa.add(f);skip.clear();draw()});
       document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{const id=b.dataset.skip;skip.has(id)?skip.delete(id):skip.add(id);draw()});
-      $('#bgo').onclick=()=>{go.forEach(u=>{if(dest==='base'){u.act=true;u.op=null;u.job=bestJob(u)}else{u.act=false;u.op=dest;u.job='rest'}});save();closeOv();toast(`${go.length} 人加入咗${nodeName(dest)}`)};
+      if(tab==='pick')$('#bgo').onclick=()=>{go.forEach(u=>{if(dest==='base'){u.act=true;u.op=null;u.job=bestJob(u)}else{u.act=false;u.op=dest;u.job='rest'}});save();closeOv();toast(`${go.length} 人加入咗${nodeName(dest)}`)};
     });
   };
   draw();
@@ -4157,7 +3919,7 @@ const DIST={
   bal:{n:'均衡分配',d:'主據點按工種揀齊人，分部守到一半以上，游擊隊 3 人，剩低嘅人全部派去分部'},
   main:{n:'主據點優先',d:'最強嘅人全部留喺主據點，分部只派最低人手，冇游擊隊'},
   def:{n:'守衛型',d:'分部派到七成人手、揀最識打嘅人；游擊隊滿 6 人，邊度危險去邊度'},
-  fa:{n:'按陣形分配',d:'每個據點優先派適合佢嘅陣形，同陣形嘅人盡量放埋一齊'}
+  fa:{n:'按陣營分配',d:'每個據點優先派適合佢嘅陣營，同陣營嘅人盡量放埋一齊'}
 };
 function autoDistribute(mode){
   netInit(G);
@@ -4277,7 +4039,7 @@ function openNewGame(){
   const URS=BY_G.UR.filter(id=>!CH[id].tr.includes('animal'));
   const FAS=Object.keys(FA).filter(f=>facPool(f).length>=3);
   const BASE3=['c_chan','c_keung','c_cheung'];
-  const MODES=[['normal','普通開局','三個街坊'],['ur','傳奇助陣','街坊 + 揀一個 UR'],['trio','同陣形開局','同一陣形揀三個人'],['rand','隨機三人','全部角色隨機抽'],['pets','毛孩樂園','陳太同全部貓狗 · 難'],['lone','天崩開局','韋恩中校同阿灰 · 極難']];
+  const MODES=[['normal','普通開局','三個街坊'],['ur','傳奇助陣','街坊 + 揀一個 UR'],['trio','同陣營開局','同一陣營揀三個人'],['rand','隨機三人','全部角色隨機抽'],['pets','毛孩樂園','陳太同全部貓狗 · 難'],['lone','天崩開局','韋恩中校同阿灰 · 極難']];
   let st='normal',shuffle=won,ur=pick(URS),fa=FAS[0],trio=shuf(facPool(fa)).slice(0,3),rnd=shuf([...ANY]).slice(0,3),diff='normal',rich=false;
   const crew=()=>st==='normal'?BASE3:st==='ur'?[...BASE3,ur]:st==='trio'?trio:st==='rand'?rnd:st==='pets'?['c_chan',...PETS]:[LONE,LONEDOG];
   const info=id=>{const c=CH[id];return `<b class="rn ${c.g}">${esc(c.n)}</b> <span class="rk ${c.g}">${c.g}</span> ${esc(c.job)}　<span class="muted">專長【${esc(c.sk.n)}】${esc(c.sk.d)}</span>`};
@@ -4286,10 +4048,10 @@ function openNewGame(){
     const lock=st!=='normal'&&!won,C=crew(),ok=!lock&&(st!=='trio'||trio.length===3);
     let pickH='';
     if(st==='ur')pickH=`<div class="nghd">揀一個 UR 傳奇<button class="btn sm" data-rr="ur">隨機</button></div><div class="ngpool">${URS.map(id=>avB(id,id===ur,`data-ur="${id}"`)).join('')}</div>`;
-    else if(st==='trio')pickH=`<div class="nghd">揀陣形</div><div class="ngfas">${FAS.map(f=>`<button class="chip ${f===fa?'pk':''}" data-fa="${f}">${FA[f]} <small>${facPool(f).length}</small></button>`).join('')}</div>
+    else if(st==='trio')pickH=`<div class="nghd">揀陣營</div><div class="ngfas">${FAS.map(f=>`<button class="chip ${f===fa?'pk':''}" data-fa="${f}">${FA[f]} <small>${facPool(f).length}</small></button>`).join('')}</div>
       <div class="nghd">喺「${FA[fa]}」揀三個人（已揀 ${trio.length}/3）<button class="btn sm" data-rr="trio">隨機</button></div><div class="ngpool">${facPool(fa).map(id=>avB(id,trio.includes(id),`data-tr="${id}"`)).join('')}</div>`;
     else if(st==='rand')pickH=`<div class="nghd">隨機抽到嘅三個人<button class="btn sm" data-rr="rand">再抽</button></div>`;
-    modal(`<div class="modal dismiss ngmodal" style="width:min(780px,100%)"><div class="eyebrow">開新一局</div>
+    modal(`<div class="modal dismiss ngmodal"><h2>開新一局</h2>
       <p class="muted" style="margin:0;font-size:12px">${m.wins?`已經通關 ${m.wins} 次。`:won?'已用兌換碼解鎖全部開局玩法。':'撐過第十三章「末日堡壘」嘅屍潮之夜就算贏一局，會解鎖特別開局同亂數劇本。'}獎章永久保留（已攞過 ${nAch}/${ACH.length} 個），新一局達成都會再攞獎勵。${G&&!G.over&&G.day>1?'<br><b style="color:var(--blood)">會清走而家第 '+G.day+' 日嘅進度。</b>':''}</p>
       <div class="ngmodes" role="radiogroup" aria-label="開局方式">${MODES.map(([k,t,d])=>`<button class="ngmode ${st===k?'on':''}" role="radio" aria-checked="${st===k}" data-st="${k}"><b>${t}</b><small>${d}${k!=='normal'&&!won?' · 未解鎖':''}</small></button>`).join('')}</div>
       <div class="ngcrew"><div class="nghd">開局成員（${C.length} 個）${st==='lone'?'<small>阿灰開局受咗傷 · 最後一章之前唔會有任何人或者動物加入（抽卡都冇）· 一人一狗唔會自己走 · 屍潮按人數調低，韋恩每日自己加固圍牆</small>':''}</div><div class="ngpool">${C.map(id=>avB(id,false)).join('')}</div>${pickH}
@@ -4330,7 +4092,7 @@ function chapCard(c,next){
   if(q&&q.id==='script_open'&&q.c&&!q.c.carded&&DUNBYID[q.c.d]){q.c.carded=1;save();return chapCard({d:q.c.d},showQueue)}
   _q();
   if(!G.queue.length&&G.flags.finalWon&&!G.flags.winShown&&!$('#ovroot').innerHTML){G.flags.winShown=1;save();
-    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣形開局、天崩開局）同章節、致敬劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
+    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣營開局、天崩開局）同章節、致敬劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
 }}
 
 /* ---------- 天崩開局規則：最後一章之前冇人、冇動物加入（抽卡、事件、劇情都唔得）；韋恩中校同阿灰唔會自己走 ---------- */

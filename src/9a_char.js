@@ -137,7 +137,7 @@ let SHTAB='doll';
 function slotHTML(u,sl){
   const k=u.eq&&u.eq[sl],it=k&&ITEMS[k];
   const pos={weapon:'sl-w',armor:'sl-a',tool:'sl-t'}[sl];
-  if(!canEquip(u))return `<div class="slot ${pos} empty"><span class="slbl">${SLOTS[sl]}</span><span class="muted" style="font-size:10px">—</span></div>`;
+  if(!canEquip(u))return `<div class="slot ${pos} empty"><span class="slbl">${SLOTS[sl]}</span><span class="muted" style="font-size:12px">—</span></div>`;
   return `<button class="slot ${pos} ${it?'':'empty'} ${isBound(k)?'bound':''}" data-eq="${sl}" style="${it?`--rc:${RCOL[it.r]}`:''}" title="${it?esc(it.n+'：'+itemFx(u,it)):'撳一下揀'+SLOTS[sl]}">
     <span class="slbl">${SLOTS[sl]}</span>${it?itemIcon(it.k,RCOL[it.r]):'<span class="plus">＋</span>'}
     ${it?`<span class="slname">${esc(it.n)}</span>`:''}${isBound(k)?'<span class="lock">綁定</span>':''}</button>`;
@@ -188,7 +188,7 @@ function openUnit(id){
     <div class="sh-foot">
       ${H.length?`<div class="swaprow"><span class="lbl">同據點入面嘅人換位</span>${H.map(x=>`<button class="chip swapc" data-swap="${x.id}"><span class="rn ${CH[x.id].g}">${esc(nm(x))}</span> · ${JOBS[x.job].n}</button>`).join('')}</div>`:''}
       <div class="row">
-        ${u.act?`<button class="btn sm" id="mv">移去後備</button>`:`<button class="btn sm" id="mv" ${!isAnimal(u)&&beds(G)>=bedCap(G)?'disabled':''}>加入據點${isAnimal(u)?'（寵物唔佔床位）':beds(G)>=bedCap(G)?'（冇床位）':''}</button>`}
+        <label class="mvl">調去<select class="sel" id="mv">${(()=>{const cur=u.act?'base':u.op||'reserve';return [...bulkDests().map(d=>[d.k,`${d.n} · ${isAnimal(u)&&d.k!=='squad'?'唔佔床位':`空位 ${Math.max(0,d.free())}`}`]),['reserve','後備名單']].map(([k,n])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(n)}</option>`).join('')})()}</select></label>
         <button class="btn sm" id="up" ${u.star>=5||G.res.core<coreCost?'disabled':''}>用 ${coreCost} 晶核強化${u.star>=5?'（滿星）':''}</button>
         <button class="btn sm" id="bye">遣散</button>
       </div>
@@ -197,7 +197,7 @@ function openUnit(id){
     const re=()=>{save();renderHead();openUnit(id)};
     $('#cx').onclick=closeOv;
     document.querySelectorAll('[data-sht]').forEach(b=>b.onclick=()=>{SHTAB=b.dataset.sht;openUnit(id)});
-    $('#mv').onclick=()=>{if(u.act&&(u.inf||u.iso)){toast('感染者唔可以送走後備');return}u.act=!u.act;u.op=null;if(u.act)u.job=bestJob(u);else unequipAll(u);save();closeOv();openUnit(id)};
+    $('#mv').onchange=e=>{const k=e.target.value;crewMove(u,['base','squad','reserve'].includes(k)?k:'op:'+k);save();closeOv();openUnit(id)};
     $('#up').onclick=()=>{G.res.core-=coreCost;u.star++;u.hp=Math.min(maxHp(u),u.hp+10);toast(`${c.n} 強化到 ${u.star} 星，全能力 +1`);re()};
     $('#bye').onclick=e=>{if(!armed){armed=true;e.target.textContent='再撳一次確認遣散';e.target.classList.add('danger');return}leaveUnit(u,'被遣散。');addRes({bat:20});save();closeOv()};
     document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{if(isBound(u.eq&&u.eq[b.dataset.eq])){toast(`${ITEMS[u.eq[b.dataset.eq]].n} 係 ${c.n} 嘅專屬裝備，唔會離身`);return}openEquip(id,b.dataset.eq)});
@@ -218,7 +218,7 @@ function openEquip(id,sl){
     <div class="eyebrow">${esc(nm(u))} · ${SLOTS[sl]}${cur?` · 而家用緊：${esc(ITEMS[cur].n)}`:''}</div>
     <p class="muted" style="margin:0">力量 ${stat(u,'str')}。裝備重過力量會打折兼多耗體力；專精角色效果 ×1.5。槍械只限有「槍械精通」嘅人（${GUNNERS.map(x=>CH[x].n).join('、')}）。</p>
     <div class="stack" style="gap:6px;max-height:60vh;overflow:auto">
-      ${opts.map((o,i)=>{const it=ITEMS[o.k],note=eqNote(u,it),ow=o.from&&uOf(o.from),lock=it.gun&&!canGun(u);return `<button class="eqpick ${ow?'worn':''}" data-i="${i}" ${lock?'disabled':''}><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="muted type" style="font-size:12px">重 ${iw(u,it)}${o.from?'':` · 背包 ${G.inv[o.k]}`}</span></div>${lock?'<div style="font-size:11px;color:var(--blood)">需要槍械精通</div>':''}${ow?`<div class="wornby"><span class="rn ${CH[ow.id].g}">${esc(nm(ow))}</span>${ow.act?'':'（後備）'}用緊 · 撳一下調俾${esc(nm(u))}</div>`:''}<div style="font-size:12px">${esc(itemFx(u,it))}</div>${note?`<div style="font-size:11px;color:var(--sodium2)">${esc(note)}</div>`:''}</button>`}).join('')||`<p class="muted">冇${SLOTS[sl]}。去搜括或者物資空投會搵到。</p>`}
+      ${opts.map((o,i)=>{const it=ITEMS[o.k],note=eqNote(u,it),ow=o.from&&uOf(o.from),lock=it.gun&&!canGun(u);return `<button class="eqpick ${ow?'worn':''}" data-i="${i}" ${lock?'disabled':''}><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="eqico" style="--rc:${RCOL[it.r]}">${itemIcon(it.k,RCOL[it.r])}</span><b>${rk(it.r)} ${esc(it.n)}</b></span><span class="muted type" style="font-size:12px">重 ${iw(u,it)}${o.from?'':` · 背包 ${G.inv[o.k]}`}</span></div>${lock?'<div style="font-size:12px;color:var(--blood)">需要槍械精通</div>':''}${ow?`<div class="wornby"><span class="rn ${CH[ow.id].g}">${esc(nm(ow))}</span>${ow.act?'':'（後備）'}用緊 · 撳一下調俾${esc(nm(u))}</div>`:''}<div style="font-size:12px">${esc(itemFx(u,it))}</div>${note?`<div style="font-size:12px;color:var(--sodium2)">${esc(note)}</div>`:''}</button>`}).join('')||`<p class="muted">冇${SLOTS[sl]}。去搜括或者物資空投會搵到。</p>`}
     </div>
     <div class="row">${cur?'<button class="btn sm" id="off">卸下</button>':''}<button class="btn pri sm" id="back" style="margin-left:auto">返回</button></div>
   </div>`,()=>{

@@ -59,7 +59,7 @@ function openNewGame(){
   const URS=BY_G.UR.filter(id=>!CH[id].tr.includes('animal'));
   const FAS=Object.keys(FA).filter(f=>facPool(f).length>=3);
   const BASE3=['c_chan','c_keung','c_cheung'];
-  const MODES=[['normal','普通開局','三個街坊'],['ur','傳奇助陣','街坊 + 揀一個 UR'],['trio','同陣形開局','同一陣形揀三個人'],['rand','隨機三人','全部角色隨機抽'],['pets','毛孩樂園','陳太同全部貓狗 · 難'],['lone','天崩開局','韋恩中校同阿灰 · 極難']];
+  const MODES=[['normal','普通開局','三個街坊'],['ur','傳奇助陣','街坊 + 揀一個 UR'],['trio','同陣營開局','同一陣營揀三個人'],['rand','隨機三人','全部角色隨機抽'],['pets','毛孩樂園','陳太同全部貓狗 · 難'],['lone','天崩開局','韋恩中校同阿灰 · 極難']];
   let st='normal',shuffle=won,ur=pick(URS),fa=FAS[0],trio=shuf(facPool(fa)).slice(0,3),rnd=shuf([...ANY]).slice(0,3),diff='normal',rich=false;
   const crew=()=>st==='normal'?BASE3:st==='ur'?[...BASE3,ur]:st==='trio'?trio:st==='rand'?rnd:st==='pets'?['c_chan',...PETS]:[LONE,LONEDOG];
   const info=id=>{const c=CH[id];return `<b class="rn ${c.g}">${esc(c.n)}</b> <span class="rk ${c.g}">${c.g}</span> ${esc(c.job)}　<span class="muted">專長【${esc(c.sk.n)}】${esc(c.sk.d)}</span>`};
@@ -68,10 +68,10 @@ function openNewGame(){
     const lock=st!=='normal'&&!won,C=crew(),ok=!lock&&(st!=='trio'||trio.length===3);
     let pickH='';
     if(st==='ur')pickH=`<div class="nghd">揀一個 UR 傳奇<button class="btn sm" data-rr="ur">隨機</button></div><div class="ngpool">${URS.map(id=>avB(id,id===ur,`data-ur="${id}"`)).join('')}</div>`;
-    else if(st==='trio')pickH=`<div class="nghd">揀陣形</div><div class="ngfas">${FAS.map(f=>`<button class="chip ${f===fa?'pk':''}" data-fa="${f}">${FA[f]} <small>${facPool(f).length}</small></button>`).join('')}</div>
+    else if(st==='trio')pickH=`<div class="nghd">揀陣營</div><div class="ngfas">${FAS.map(f=>`<button class="chip ${f===fa?'pk':''}" data-fa="${f}">${FA[f]} <small>${facPool(f).length}</small></button>`).join('')}</div>
       <div class="nghd">喺「${FA[fa]}」揀三個人（已揀 ${trio.length}/3）<button class="btn sm" data-rr="trio">隨機</button></div><div class="ngpool">${facPool(fa).map(id=>avB(id,trio.includes(id),`data-tr="${id}"`)).join('')}</div>`;
     else if(st==='rand')pickH=`<div class="nghd">隨機抽到嘅三個人<button class="btn sm" data-rr="rand">再抽</button></div>`;
-    modal(`<div class="modal dismiss ngmodal" style="width:min(780px,100%)"><div class="eyebrow">開新一局</div>
+    modal(`<div class="modal dismiss ngmodal"><h2>開新一局</h2>
       <p class="muted" style="margin:0;font-size:12px">${m.wins?`已經通關 ${m.wins} 次。`:won?'已用兌換碼解鎖全部開局玩法。':'撐過第十三章「末日堡壘」嘅屍潮之夜就算贏一局，會解鎖特別開局同亂數劇本。'}獎章永久保留（已攞過 ${nAch}/${ACH.length} 個），新一局達成都會再攞獎勵。${G&&!G.over&&G.day>1?'<br><b style="color:var(--blood)">會清走而家第 '+G.day+' 日嘅進度。</b>':''}</p>
       <div class="ngmodes" role="radiogroup" aria-label="開局方式">${MODES.map(([k,t,d])=>`<button class="ngmode ${st===k?'on':''}" role="radio" aria-checked="${st===k}" data-st="${k}"><b>${t}</b><small>${d}${k!=='normal'&&!won?' · 未解鎖':''}</small></button>`).join('')}</div>
       <div class="ngcrew"><div class="nghd">開局成員（${C.length} 個）${st==='lone'?'<small>阿灰開局受咗傷 · 最後一章之前唔會有任何人或者動物加入（抽卡都冇）· 一人一狗唔會自己走 · 屍潮按人數調低，韋恩每日自己加固圍牆</small>':''}</div><div class="ngpool">${C.map(id=>avB(id,false)).join('')}</div>${pickH}
@@ -112,7 +112,7 @@ function chapCard(c,next){
   if(q&&q.id==='script_open'&&q.c&&!q.c.carded&&DUNBYID[q.c.d]){q.c.carded=1;save();return chapCard({d:q.c.d},showQueue)}
   _q();
   if(!G.queue.length&&G.flags.finalWon&&!G.flags.winShown&&!$('#ovroot').innerHTML){G.flags.winShown=1;save();
-    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣形開局、天崩開局）同章節、致敬劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
+    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣營開局、天崩開局）同章節、致敬劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
 }}
 
 /* ---------- 天崩開局規則：最後一章之前冇人、冇動物加入（抽卡、事件、劇情都唔得）；韋恩中校同阿灰唔會自己走 ---------- */

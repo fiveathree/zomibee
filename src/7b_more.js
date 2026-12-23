@@ -144,49 +144,40 @@ function pullGear(n){
   });
   typeof reveal==='function'&&fresh.length?reveal(fresh,grid):grid();
 }
+const RTABS={char:'招募',gear:'裝備空投',dex:'角色圖鑑',gdex:'裝備圖鑑'};
+const ownItem=k=>(G.inv[k]||0)+G.units.filter(u=>u.eq&&Object.values(u.eq).includes(k)).length;
 function rRadio(){
-  const total=CH_RAW.length,got=Object.keys(G.dex).length;
-  const head=`<div class="subtabs"><button data-rt="char" aria-pressed="${RTAB==='char'}">倖存者廣播</button><button data-rt="gear" aria-pressed="${RTAB==='gear'}">物資空投（裝備）</button></div>`;
-  if(RTAB==='char'){
-    $('#main').innerHTML=head+`
-    <div class="radio">
+  const rates=R=>`<div class="rates">${R.map(([g,p])=>`<div class="rate">${rk(g)}<span>${p}%</span></div>`).join('')}</div>`;
+  const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind).sort((a,b)=>RANK.indexOf(ITEMS[a].r)-RANK.indexOf(ITEMS[b].r));
+  const page={
+    char:()=>`<section class="panel radio">
       <div class="dial"><div class="scale"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="needle" id="needle"></div></div><div class="grill"></div></div>
-      <div class="stack">
-        <h2>緊急廣播</h2>
-        <p class="muted" style="margin:0;max-width:52ch">用電池向全城廣播。回應嘅可能係普通街坊，亦可能係傳說入面嘅人物——呂布、孫悟空、雷神索爾、達文西、鬼新娘、陳墨、柳如烟……抽到某個陣營嘅角色會解鎖對應副本。</p>
-        <div class="row"><button class="btn" id="p1">廣播 1 次 · 100 電池</button><button class="btn pri" id="p10">廣播 10 次 · 900 電池</button></div>
-        <p class="muted" style="margin:0;font-size:12px">10 連保證 SR 以上 · 50 次保底 SSR（${G.pity}/50）· 重複角色突破 +1★。傳奇好強，但都要有人煮飯、巡邏、維修。</p>
-        <div class="rates">${RATES.map(([g,p])=>`<div class="rate"><b>${rk(g)}</b><span>${p}%</span></div>`).join('')}</div>
-      </div>
-    </div>
-    <div class="secth"><h2>倖存者圖鑑</h2><span class="muted type">${got}/${total}</span></div>
-    ${RANK.map(g=>{const ids=CH_RAW.filter(r=>r[2]===g).map(r=>r[0]);if(!ids.length)return '';return `<div class="dexh">${rk(g)}<span class="muted type">${ids.filter(i=>G.dex[i]).length}/${ids.length}</span></div>
-    <div class="cards">${ids.map(id=>{const c=CH[id],k=G.dex[id];return k?`<div class="tag" style="cursor:default"><div class="tt">${av(id,G.gone[id]&&G.gone[id].dead?'dead':'')}<div><b class="rn ${c.g}">${esc(c.n)}</b><small>${esc(c.o)} · ${esc(c.job)}</small></div></div><div class="chips">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}</div><small>${esc(c.sk.n)}：${esc(c.sk.d)}</small></div>`:`<div class="tag res" style="cursor:default"><div class="tt"><div class="av r-${c.g}" style="font-size:20px">？<span>${c.g}</span></div><div><b>？？？</b><small>未遇見</small></div></div></div>`}).join('')}</div>`}).join('')}`;
-    $('#p1').onclick=()=>{spin();setTimeout(()=>pull(1),500)};
-    $('#p10').onclick=()=>{spin();setTimeout(()=>pull(10),500)};
-  }else{
-    const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].bind).sort((a,b)=>RANK.indexOf(ITEMS[a].r)-RANK.indexOf(ITEMS[b].r));
-    const own=k=>(G.inv[k]||0)+G.units.filter(u=>u.eq&&Object.values(u.eq).includes(k)).length;
-    $('#main').innerHTML=head+`
-    <div class="radio">
-      <div class="dial airdrop"><div class="crate"><span>AIRDROP</span></div></div>
-      <div class="stack">
-        <h2>物資空投</h2>
-        <p class="muted" style="margin:0;max-width:52ch">用電池換軍方空投坐標。空投係裝備最主要嘅來源，傳奇角色嘅專屬裝備（UR）只可以喺度或者副本搵到。集齊一套專屬裝備，佢會覺醒套裝技能。</p>
+      <div class="stack"><h2>緊急廣播${tip('抽到新陣營嘅角色會解鎖對應副本。\n重複角色會突破 +1★。')}</h2><p>用電池向全城廣播，搵新嘅倖存者。</p>
+        <div class="row"><button class="btn" id="p1">抽 1 次 · 100 電池</button><button class="btn pri" id="p10">抽 10 次 · 900 電池</button></div>
+        <p class="muted">十連保證 SR 以上。再抽 ${Math.max(0,50-G.pity)} 次內必出 SSR。</p>${rates(RATES)}</div></section>`,
+    gear:()=>`<section class="panel radio">
+      <div class="dial airdrop"><div class="crate"><span>空投</span></div></div>
+      <div class="stack"><h2>物資空投${tip('UR 專屬裝備只可以喺呢度或者副本搵到。\n集齊一套會覺醒套裝技能。')}</h2><p>用電池換空投坐標，攞新裝備。</p>
         <div class="row"><button class="btn" id="g1">開 1 箱 · 80 電池</button><button class="btn pri" id="g10">開 10 箱 · 720 電池</button></div>
-        <p class="muted" style="margin:0;font-size:12px">10 連保證 SR 以上 · 50 次保底 SSR（${G.gpity||0}/50）</p>
-        <div class="rates">${IRATES.map(([g,p])=>`<div class="rate"><b>${rk(g)}</b><span>${p}%</span></div>`).join('')}</div>
-      </div>
-    </div>
-    <div class="secth"><h2>專屬套裝</h2></div>
-    <div class="inv">${Object.keys(SETS).map(k=>{const S=SETS[k];return `<div class="invi"><div class="row" style="justify-content:space-between"><b>${esc(S.n)}</b><span class="muted" style="font-size:12px">${esc(CH[S.owner].n)}</span></div><div style="font-size:12px">${esc(S.d)}</div><div class="chips">${S.items.map(i=>`<span class="chip ${own(i)?'good':''}">${esc(ITEMS[i].n)}</span>`).join('')}</div></div>`}).join('')}</div>
-    <div class="secth"><h2>裝備圖鑑</h2><span class="muted type">${keys.filter(own).length}/${keys.length}</span></div>
-    <div class="inv">${keys.map(k=>{const it=ITEMS[k],o=own(k);return `<div class="invi ${o?'':'off'}"><div class="row" style="justify-content:space-between"><b>${rk(it.r)} ${o?esc(it.n):'？？？'}</b><span class="chip">${SLOTS[it.slot]} · 重 ${it.w}</span></div>${o?`<div style="font-size:12px">${esc(itemFx(null,it))}</div>`:''}</div>`}).join('')}</div>`;
-    $('#g1').onclick=()=>pullGear(1);$('#g10').onclick=()=>pullGear(10);
-  }
+        <p class="muted">十連保證 SR 以上。再開 ${Math.max(0,50-(G.gpity||0))} 箱內必出 SSR。</p>${rates(IRATES)}</div></section>`,
+    dex:()=>RANK.map(g=>{const ids=CH_RAW.filter(r=>r[2]===g).map(r=>r[0]);if(!ids.length)return '';
+      return `<div class="dexh">${rk(g)}<span class="muted">${ids.filter(i=>G.dex[i]).length}/${ids.length}</span></div><div class="dexg">${ids.map(id=>G.dex[id]?`<button class="ngav" data-dex="${id}"><span class="chead r-${g}">${fig({id},null,true)}</span><b class="rn ${g}">${esc(CH[id].n.split(' ')[0])}</b></button>`:'<span class="ngav unk"><span class="chead">？</span></span>').join('')}</div>`}).join(''),
+    gdex:()=>`<h2>專屬套裝</h2><div class="inv">${Object.values(SETS).map(S=>`<div class="invi"><b>${esc(S.n)}</b><small class="muted">${esc(CH[S.owner].n)}：${esc(S.d)}</small><div class="chips">${S.items.map(i=>`<span class="chip ${ownItem(i)?'good':''}">${esc(ITEMS[i].n)}</span>`).join('')}</div></div>`).join('')}</div>
+      <h2>裝備 <span class="muted">${keys.filter(ownItem).length}/${keys.length}</span></h2><div class="inv">${keys.filter(ownItem).map(k=>{const it=ITEMS[k];return `<div class="invi"><b>${rk(it.r)} ${esc(it.n)}</b><small class="muted">${SLOTS[it.slot]} · 重 ${it.w} · ${esc(itemFx(null,it))}</small></div>`}).join('')||'<p class="muted">未有裝備。</p>'}</div>`
+  };
+  $('#main').innerHTML=`<div class="subtabs">${Object.keys(RTABS).map(k=>`<button data-rt="${k}" aria-pressed="${RTAB===k}">${RTABS[k]}</button>`).join('')}</div>${page[RTAB]()}`;
+  if(RTAB==='char'){$('#p1').onclick=()=>{spin();setTimeout(()=>pull(1),500)};$('#p10').onclick=()=>{spin();setTimeout(()=>pull(10),500)}}
+  if(RTAB==='gear'){$('#g1').onclick=()=>pullGear(1);$('#g10').onclick=()=>pullGear(10)}
+  document.querySelectorAll('[data-dex]').forEach(b=>b.onclick=()=>openDex(b.dataset.dex));
   document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RTAB=b.dataset.rt;render()});
 }
-function go(v){VIEW=v;SEL=null;render();window.scrollTo(0,0)}
+function openDex(id){
+  const c=CH[id],g=G.gone[id];
+  modal(`<div class="modal dismiss"><div class="mhead"><h2 class="rn ${c.g}">${esc(c.n)}</h2><button class="btn sm" id="cx">關閉</button></div>
+    <p>${rk(c.g)} ${esc(c.o)} · ${esc(c.job)}${g?`（${g.dead?'已犧牲':'已離開'}）`:''}</p><div class="chips">${c.fa.map(f=>`<span class="chip">${FA[f]}</span>`).join('')}</div>
+    <p><b>${esc(c.sk.n)}</b>：${esc(c.sk.d)}</p><p class="muted">${esc(c.bio)}</p></div>`,()=>{$('#cx').onclick=closeOv});
+}
+function go(v){VIEW=v==='more'?'ach':v;SEL=null;render();window.scrollTo(0,0)}
 
 /* ---------- 自動配裝（覆寫） ----------
    1. 專屬裝備優先俾主人（由背包或者其他人身上攞返）

@@ -62,7 +62,7 @@ Object.assign(EV,{
 
 有人喺城頭升起一面用床單整嘅旗。遠處，其他倖存者嘅據點都相繼升旗回應。
 
-末日冇完。但人類喺入面起咗一座城。`,opts:[{l:'完',fx:()=>{G.over='fortress';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍，招募咗 ${Object.keys(G.dex).length} 個倖存者。\n\n喺設定可以開始新一局。`}}]},
+末日冇完。但人類喺入面起咗一座城。`,opts:[{l:'完',fx:()=>{G.over='fortress';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍，招募咗 ${Object.keys(G.dex).length} 個倖存者。\n\n喺「更多」可以開始新一局。`}}]},
  dun_open:{story:1,t:'副本解鎖',pre:c=>DUNBYID[c.d]?c:null,txt:c=>{const d=DUNBYID[c.d];return `${CH[c.by].n} 加入之後，帶嚟一段只有${FA[d.key]}中人先知道嘅往事。
 
 「${d.n}」已經可以喺搜括地點揀。

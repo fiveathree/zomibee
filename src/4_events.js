@@ -126,14 +126,14 @@ const EV={
 
 你用最後嘅電池，向全城廣播藥方。
 
-三日後，天空第一次出現直升機。`,opts:[{l:'完',fx:()=>{G.over='cure';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺設定可以開始新一局。`}}]},
+三日後，天空第一次出現直升機。`,opts:[{l:'完',fx:()=>{G.over='cure';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺「更多」可以開始新一局。`}}]},
  end_fort:{story:1,end:'fort',t:'結局 · 堡壘',txt:()=>`第六十日。
 
 解藥未出現，救援都未出現。但你哋仲喺度。
 
 商場變成咗一座小鎮：有菜園、有診所、有人夜晚喺天台唱歌。附近嘅倖存者開始搬過嚟。
 
-末日冇完。但你哋已經學識喺入面生活。`,opts:[{l:'完',fx:()=>{G.over='fort';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺設定可以開始新一局。`}}]},
+末日冇完。但你哋已經學識喺入面生活。`,opts:[{l:'完',fx:()=>{G.over='fort';return `你哋撐咗 ${G.day-1} 日，擊退咗 ${G.kills} 隻喪屍。\n\n喺「更多」可以開始新一局。`}}]},
  cleared:{t:'清場完成',pre:c=>c.loc&&BASES[c.loc]&&G.base!==c.loc?c:null,txt:c=>{const b=BASES[c.loc];return `${b.n}入面最後一隻喪屍倒低咗。
 
 呢度可以做新據點：床位 ${b.beds}（而家 ${bedCap(G)}）、基本圍牆 ${b.wall}（而家 ${BS(G).wall}）。

@@ -4,7 +4,7 @@
   pip install playwright && playwright install chromium
   sh build.sh && python3 tests/smoke.py
 """
-import pathlib, sys
+import json, pathlib, re, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -15,6 +15,11 @@ def check(name, cond, extra=''):
     global ok
     print(('PASS ' if cond else 'FAIL ') + name, extra)
     ok = ok and bool(cond)
+
+# 同名函數：後面嗰個會靜靜雞蓋過前面，改錯舊版就冇效果
+names = re.findall(r'(?m)^function (\w+)\(', ''.join(f.read_text(encoding='utf-8') for f in (ROOT / 'src').glob('*.js')))
+dup = sorted({n for n in names if names.count(n) > 1})
+check('冇重複函數（有就刪走舊嗰個）', not dup, dup)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -61,6 +66,29 @@ with sync_playwright() as p:
         check(f'[{vw}] 模擬 60 日', pg.evaluate('G.day') > 30, pg.evaluate('G.day'))
         for v in ['base', 'crew', 'radio', 'ach', 'log', 'menu']:
             pg.evaluate(f"go('{v}')"); pg.wait_for_timeout(80)
+        # 出錯要完全還原：結算中途同事件選項
+        r = pg.evaluate("""()=>{G.queue=[];save();const a=JSON.stringify(G),s=localStorage.zomibee_v1,o=simOutposts;
+          simOutposts=()=>{throw new Error('測試')};go('base');doEnd();simOutposts=o;const dlg=!!$('.errbox');closeOv();
+          return [dlg,JSON.stringify(G)===a,localStorage.zomibee_v1===s]}""")
+        check(f'[{vw}] 結算出錯完全還原', all(r), r)
+        errs[:] = [e for e in errs if '測試' not in e]
+        # 儲存失敗要出警告，成功之後要消失
+        r = pg.evaluate("""()=>{const f=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new Error('滿')};save();const a=$('#savewarn').hidden;Storage.prototype.setItem=f;save();return [a,$('#savewarn').hidden]}""")
+        check(f'[{vw}] 儲存失敗有警告', r == [False, True], r)
+        # 角色面板直接調去分部（手機唔使拖）
+        r = pg.evaluate("""()=>{const id=Object.keys(G.outposts)[0],u=G.units.find(x=>!isAnimal(x)&&!x.inf&&!x.iso);if(!id)return null;
+          opMembers(G,id).forEach(x=>x.op=null);u.act=false;u.op=null;openUnit(u.id);const m=$('#mv');m.value=id;m.dispatchEvent(new Event('change'));const ok=u.op===id;closeOv();return ok}""")
+        check(f'[{vw}] 角色面板調去分部', r in (True, None), r)
+        # 轉分頁唔可以郁：開局視窗、分配人手、角色面板
+        r = pg.evaluate("""()=>{const pos=(open,tabs)=>{open();const n=document.querySelectorAll(tabs).length,o=new Set();
+            for(let i=0;i<n;i++){document.querySelectorAll(tabs)[i].click();const t=document.querySelector(tabs).getBoundingClientRect(),m=$('#ovroot .modal').getBoundingClientRect();o.add([t.top,m.height].map(Math.round).join())}closeOv();return o.size};
+          return [pos(openNewGame,'[data-st]'),pos(openBulk,'[data-bt]'),pos(()=>openUnit(G.units[0].id),'[data-sht]')]}""")
+        check(f'[{vw}] 彈窗轉分頁唔會郁', r == [1, 1, 1], r)
+        # 字唔可以細過 12px、唔可以左右爆版
+        for v in ['base', 'crew', 'radio', 'ach', 'log', 'menu']:
+            r = pg.evaluate("""v=>{go(v);const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),o=[];while(w.nextNode()){const e=w.currentNode.parentElement;if(w.currentNode.textContent.trim()&&!e.closest('script,style,svg')&&e.offsetWidth&&parseFloat(getComputedStyle(e).fontSize)<12)o.push(e.className)}
+              return [[...new Set(o)],document.documentElement.scrollWidth-innerWidth]}""", v)
+            check(f'[{vw}] {v} 字級同闊度', not r[0] and r[1] <= 0, r)
         if vw > 900:
             # 一版睇晒：據點頁同倖存者頁唔可以捲（用家講過好多次）
             pg.evaluate("""()=>{const cap=bedCap(G);let n=act(G).filter(u=>!isAnimal(u)).length;G.units.forEach(u=>{if(!u.act&&!isAnimal(u)&&n<cap){u.act=true;u.op=null;u.job=bestJob(u);n++}});autoAssign()}""")
