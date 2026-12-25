@@ -1,4 +1,4 @@
-/* ================= 成就獎章、致敬劇本 ================= */
+/* ================= 成就獎章、番外劇本 ================= */
 /* 劇本專屬裝備 */
 Object.assign(ITEMS,{
  peachsword:{n:'桃木劍',slot:'weapon',w:3,k:'sword',r:'SSR',job:{guard:.35},def:6,aff:['s_mao','s_zhongkui','r_tang'],d:'義莊劇本：斬殭屍專用'},
@@ -12,13 +12,13 @@ Object.assign(ITEMS,{
  warrig:{n:'改裝戰車',slot:'tool',w:0,k:'pack',r:'SSR',job:{scav:.3},loot:.6,risk:.8,d:'末日公路：V8 引擎，車頭焊住尖刺'}
 });
 ['peachsword','inkline','shotgun','herbmix','hellrune','soulgem','staticradio','gasmask','warrig'].forEach(k=>ITEM_BY_R[ITEMS[k].r].push(k));
-/* 致敬劇本（原創故事，風格參考經典遊戲同電影） */
+/* 番外劇本（原創故事） */
 const SCRIPTS=[
  {id:'x_yizhuang',n:'劇本 · 義莊驚魂',genre:'港產殭屍片風',bonus:['宗','鬼'],dg:.45,loot:{bat:1.4,med:.8,food:.6},mortal:{risk:1.4,san:7},items:['inkline','peachsword','armguard'],prize:'peachsword',
   st:['城郊義莊入面排滿棺材，每副都貼住黃符。今晚有幾張符，被風吹甩咗。','啲殭屍伸直雙手跳出嚟，閉氣就睇唔到你。糯米、墨斗、黑狗血——師傅教落嘅嘢全部用得著。','天光雞啼，最後一隻殭屍倒返入棺材。你喺神枱下面搵到師傅留低嘅法器。']},
- {id:'x_mansion',n:'劇本 · 洋館驚魂',genre:'生化恐怖風',bonus:['軍','醫'],dg:.55,loot:{ammo:1.6,med:1.4,bat:1},mortal:{risk:1.2,san:5},items:['herbmix','shotgun','pistol'],prize:'shotgun',
+ {id:'x_mansion',n:'劇本 · 洋館驚魂',genre:'古宅恐怖風',bonus:['軍','醫'],dg:.55,loot:{ammo:1.6,med:1.4,bat:1},mortal:{risk:1.2,san:5},items:['herbmix','shotgun','pistol'],prize:'shotgun',
   st:['山上有座洋館，屬於「天穹製藥」嘅前主席。大堂地板上有一串血腳印，通往二樓。','書房嘅暗格打開，入面係一個地下實驗室。玻璃缸入面浸住嘅嘢，仲識得郁。','實驗室自毀倒數開始。你哋喺最後一刻衝出洋館，帶走咗研究資料同武器。']},
- {id:'x_hell',n:'劇本 · 地獄魔窟',genre:'暗黑刷寶風',bonus:['宗','神','魔'],dg:.62,loot:{core:1,bat:2},mortal:{risk:1.5,san:8},items:['hellrune','soulgem','assault','vest','chainsaw','katana'],prize:'soulgem',
+ {id:'x_hell',n:'劇本 · 地獄魔窟',genre:'地牢尋寶風',bonus:['宗','神','魔'],dg:.62,loot:{core:1,bat:2},mortal:{risk:1.5,san:8},items:['hellrune','soulgem','assault','vest','chainsaw','katana'],prize:'soulgem',
   st:['教堂地下有條石級，一路向下，牆上嘅火把自己燒起。第一層，屍群入面混住長角嘅嘢。','第五層。每殺一隻精英怪，地上就跌出一堆發光嘅裝備。你哋開始明白點解有人會一直落去。','最底層，魔王倒低嗰刻，成個魔窟震動。地上嘅暗金光芒，係你哋見過最靚嘅戰利品。']},
  {id:'x_fog',n:'劇本 · 霧鎮',genre:'心理恐怖風',bonus:['宗','鬼','仙'],dg:.5,loot:{bat:1.6,med:1},mortal:{risk:1.3,san:10},items:['staticradio','torch','medkit'],prize:'staticradio',
   st:['公路盡頭有個被濃霧包住嘅小鎮。路牌寫住「歡迎回來」，但你哋從來冇嚟過。','警報聲一響，四周嘅牆壁剝落，露出鏽鐵同血跡。收音機嘅雜訊越嚟越大聲。','霧散咗。原來每個人喺霧入面見到嘅，都係自己最驚嘅嘢。行出嚟嘅人，好似輕鬆咗。']},
@@ -88,10 +88,10 @@ function checkAch(){
 }
 function rAch(){
   G.ach=G.ach||{};const n=ACH.filter(a=>G.ach[a.id]).length,M=meta(),nm2=ACH.filter(a=>G.ach[a.id]||(M.ach||{})[a.id]).length;
-  $('#main').innerHTML=`${moreTabs()}<div class="secth"><h2>成就獎章${tip('達成條件會自動頒發。部分獎章會解鎖致敬劇本。\n每完成一章，另外送 900 電池。')}</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
+  $('#main').innerHTML=`${moreTabs()}<div class="secth"><h2>成就獎章${tip('達成條件會自動頒發。部分獎章會解鎖番外劇本。\n每完成一章，另外送 900 電池。')}</h2><span class="muted type">今局 ${n}/${ACH.length} · 永久 ${nm2}/${ACH.length}${M.wins?` · 通關 ${M.wins} 次`:''}</span></div>
   <div class="achs">${ACH.map(a=>{const d=G.ach[a.id];const rw=[Object.keys(a.r).map(k=>`${RES[k].n} ${a.r[k]}`).join('、'),a.gear?`${a.gear} 裝備`:'',a.unlock?`劇本「${G.scrMap?'亂數':DUNBYID[achUnl(a)].n.replace('劇本 · ','')}」`:''].filter(Boolean).join('、');
     const old=!d&&M.ach&&M.ach[a.id];return `<div class="ach ${d?'got':old?'old':''}"><div class="medal">${d||old?'★':'☆'}</div><div style="min-width:0"><b>${esc(a.n)}</b><div class="muted" style="font-size:12px">${esc(a.d)}</div><div style="font-size:12px;color:var(--sodium2)">${d?`第 ${d} 日獲得 · `:old?'以前攞過，今局達成會再攞獎勵 · ':''}獎勵：${esc(rw)}</div></div></div>`}).join('')}</div>
-  <div class="secth"><h2>致敬劇本</h2></div>
+  <div class="secth"><h2>番外劇本</h2></div>
   <div class="inv">${SCRIPTS.map(d=>{const on=G.dun[d.id];const a=ACH.find(x=>achUnl(x)===d.id);return `<div class="invi ${on?'':'off'}"><div class="row" style="justify-content:space-between"><b>${esc(d.n)}</b><span class="chip">${esc(d.genre)}</span></div><div style="font-size:12px">${on?`${(G.clear[d.id]||0)>=100?'✓ 已完成':'進度 '+Math.round(G.clear[d.id]||0)+'%'} · 加成：${d.bonus.map(f=>FA[f]).join('、')}`:`解鎖條件：獎章「${esc(a.n)}」（${esc(a.d)}）`}</div></div>`}).join('')}</div>`;
   bindMore();
 }

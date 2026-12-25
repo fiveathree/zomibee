@@ -1,5 +1,5 @@
 /* ================= 多周目：永久獎章、通關記錄、特別開局、章節同劇本亂數、過場畫面 ================= */
-/* 天崩開局專屬角色（致敬經典末日電影，原創名字）：唔入抽卡池，亦唔計圖鑑 */
+/* 天崩開局專屬角色（原創角色）：唔入抽卡池，亦唔計圖鑑 */
 const LONE='q_lone',LONEDOG='q_dog';
 CH[LONE]={id:LONE,n:'韋恩中校',g:'UR',o:'紐約',job:'軍方病毒學家 · 孤城最後一人',s:[18,15,16,14,22,9,22],tr:['legend','loner'],
   sk:{n:'孤城研究',d:'醫療 ×1.6、保安 +30%，解藥研究 ×2，幾乎唔會被咬，夜間防禦 +10，意志跌得慢一半'},fx:{job:{medic:1.6,guard:1.3},research:2,bite:.2,def:10,sanDecay:.5},
@@ -27,7 +27,7 @@ const RESTORE86=['k100','k1000','d8','d30','safe15','p10','p20','move','fac','fa
 function restoreAch(ids){const m=meta();m.ach=m.ach||{};let n=0;ids.forEach(k=>{if(ACHBY[k]&&!m.ach[k]){m.ach[k]=1;n++}});try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}return n}
 /* 兌換碼解鎖全部開局玩法（唔計通關次數） */
 function unlockModes(){const m=meta();if(m.unlock)return false;m.unlock=1;try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}return true}
-/* 獎章解鎖邊個致敬劇本：亂數局用 G.scrMap */
+/* 獎章解鎖邊個番外劇本：亂數局用 G.scrMap */
 const achUnl=a=>a.unlock&&((G.scrMap&&G.scrMap[a.id])||a.unlock);
 
 /* ---------- 開新一局 ---------- */
@@ -78,7 +78,7 @@ function openNewGame(){
         <div class="nginfo" id="nginfo">${info(C[C.length-1])}</div></div>
       <div class="ngmods ${won?'':'off'}"><span class="lbl">難度</span>${Object.keys(DIFF).map(k=>`<button class="chip ${diff===k?'pk':''}" data-diff="${k}" ${won||k==='normal'?'':'disabled'}>${DIFF[k].n}${DIFF[k].d?` <small>${DIFF[k].d}</small>`:''}</button>`).join('')}
         <span class="lbl" style="margin-left:10px">開局物資</span><button class="chip ${rich?'':'pk'}" data-rich="0">正常</button><button class="chip ${rich?'pk':''}" data-rich="1" ${won?'':'disabled'}>富足 <small>物資 ×2–3、電池 +3000</small></button></div>
-      <label class="ngshuf ${won?'':'off'}"><input type="checkbox" id="ngshuf" ${shuffle?'checked':''} ${won?'':'disabled'}><span>章節同致敬劇本亂數<small>第一章同最後兩章固定，中間十章同六個致敬劇本嘅解鎖次序打亂${won?'':'（贏一局解鎖）'}</small></span></label>
+      <label class="ngshuf ${won?'':'off'}"><input type="checkbox" id="ngshuf" ${shuffle?'checked':''} ${won?'':'disabled'}><span>章節同番外劇本亂數<small>第一章同最後兩章固定，中間十章同六個番外劇本嘅解鎖次序打亂${won?'':'（贏一局解鎖）'}</small></span></label>
       <div class="row"><button class="btn sm" id="cx">取消</button>${lock?'<span class="muted" style="font-size:12px;margin-left:auto">贏一局或者用兌換碼解鎖呢個開局</span>':''}<button class="btn pri" id="ngo" style="margin-left:${lock?'8px':'auto'}" ${ok?'':'disabled'}>開始新一局</button></div></div>`,()=>{
       $('#cx').onclick=closeOv;
       const ni=$('#nginfo');
@@ -97,10 +97,10 @@ function openNewGame(){
   draw();
 }
 
-/* ---------- 過場畫面：每一章、每個致敬劇本開始時播 ---------- */
+/* ---------- 過場畫面：每一章、每個番外劇本開始時播 ---------- */
 function chapCard(c,next){
   let h;
-  if(c.d){const d=DUNBYID[c.d];h={no:'致敬劇本',t:d.n.replace('劇本 · ',''),src:d.genre,p:d.st[0],goal:`完成可以攞「${ITEMS[d.prize].n}」`}}
+  if(c.d){const d=DUNBYID[c.d];h={no:'番外劇本',t:d.n.replace('劇本 · ',''),src:d.genre,p:d.st[0],goal:`完成可以攞「${ITEMS[d.prize].n}」`}}
   else{const x=CHAPS[stN(G,c.pos)-1];h={no:`第${CNUM[c.pos-1]}章${G.order?' · 亂數':''}`,t:x.t,src:x.src,p:x.p,goal:'目標：'+x.goal}}
   $('#ovroot').innerHTML=`<div class="chcard" role="dialog" aria-modal="true" tabindex="-1"><div class="cc-in"><div class="cc-no">${esc(h.no)}</div><h1 class="cc-t">${esc(h.t)}</h1><div class="cc-src">${esc(h.src)}</div><p class="cc-p">${esc(h.p)}</p><div class="cc-goal">${esc(h.goal)}</div><div class="cc-tap">撳任何地方繼續</div></div></div>`;
   const el=$('#ovroot .chcard'),done=()=>{$('#ovroot').innerHTML='';next()};
@@ -112,7 +112,7 @@ function chapCard(c,next){
   if(q&&q.id==='script_open'&&q.c&&!q.c.carded&&DUNBYID[q.c.d]){q.c.carded=1;save();return chapCard({d:q.c.d},showQueue)}
   _q();
   if(!G.queue.length&&G.flags.finalWon&&!G.flags.winShown&&!$('#ovroot').innerHTML){G.flags.winShown=1;save();
-    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣營開局、天崩開局）同章節、致敬劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
+    modal(`<div class="modal paper"><div class="eyebrow">通關</div><h2>你贏咗呢一局</h2><div class="story">已經通關 ${meta().wins||1} 次。\n\n解鎖咗：特別開局（傳奇助陣、同陣營開局、天崩開局）同章節、番外劇本亂數。獎章會永久保留。</div><div class="row"><button class="btn sm" id="cx">繼續睇吓</button><button class="btn pri" id="ngw" style="margin-left:auto">開新一局</button></div></div>`,()=>{$('#cx').onclick=closeOv;$('#ngw').onclick=openNewGame})}
 }}
 
 /* ---------- 天崩開局規則：最後一章之前冇人、冇動物加入（抽卡、事件、劇情都唔得）；韋恩中校同阿灰唔會自己走 ---------- */

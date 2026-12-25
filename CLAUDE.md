@@ -34,7 +34,7 @@ README.md       ← 玩家介紹
 | `6_fig.js` | SVG 人物：`LOOK`（髮型、髮色、衫色、膚色、配件）、`fig(u,job,bust)`、`animalSVG`、`av()`、`tok()` |
 | `6b_cast.js` | 第二批 47 個角色 `CAST2`（每行最後一欄係陣營字）、佢哋嘅 `LOOK`、寵物顏色 `PETC` |
 | `7_gear.js` `7b_more.js` | 裝備 `ITEMS`、稀有度、專屬套裝 `SETS`、裝備抽獎 `pullGear`、廣播頁 `rRadio`、`autoEquip`、`go` |
-| `8_ach.js` | 獎章 `ACH`、致敬劇本 `SCRIPTS`、`render` 覆寫（加入 ach 頁） |
+| `8_ach.js` | 獎章 `ACH`、番外劇本 `SCRIPTS`、`render` 覆寫（加入 ach 頁） |
 | `8b_layout.js` | 據點頁 `rBase`、平面圖拖人 `startDrag`、`fitPlan`（電腦版一版睇晒）。右邊 `sideBase`：撳人顯示狀態，冇揀人就列出 `todoList()`「今日要處理」。`openStory`、`openBaseInfo` 放次要資料 |
 | `8c_outpost.js` | 分部基本：`opMembers`、`reserveFree`、`opRoles`，同 `op_trade`/`op_help`/`op_raid`/`op_rebel` 事件 |
 | `9a_char.js` | Diablo 式角色面板 `openUnit`（「調去」用 `crewMove`，可以設立新分部）、槍械精通 `GUNNERS`、綁定裝備 `BOUND`、修仙 `cultDaily`、舊存檔背包轉換 `unpackBags` |
@@ -64,7 +64,7 @@ README.md       ← 玩家介紹
 | 欄位 | 內容 |
 |---|---|
 | `day`、`ch` | 日數同第幾章（難度、日數跟佢）。`chDay` 記每章開始日。亂數局有 `order`（第幾章 → 講邊個故事），一律用 `stN(g,pos)`、`curChap(g)`、`reached(g,n)`、`posOf(g,n)`，唔好直接用 `CHAPS[g.ch-1]` 或者 `l.ch<=g.ch` |
-| `scrMap`、`mode` | 亂數局：獎章 → 解鎖邊個致敬劇本（用 `achUnl(a)`）；特別開局種類 |
+| `scrMap`、`mode` | 亂數局：獎章 → 解鎖邊個番外劇本（用 `achUnl(a)`）；特別開局種類 |
 | `res` | food、water、med、parts、ammo、bat（電池＝抽卡貨幣）、core（晶核）、serum |
 | `fort`、`fac` | 圍牆值同設施等級 |
 | `base` | 主據點 id |
